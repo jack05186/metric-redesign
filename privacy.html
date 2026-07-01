@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#7c5cfc">
+    <title>Privacy Policy - MetricVault AI</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/icon-192.svg">
+    <link rel="apple-touch-icon" href="/icon-192.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F9F8FF;
+            --surface: #FFFFFF;
+            --surface-hover: #F0ECFE;
+            --border: rgba(124,92,252,0.1);
+            --border-hover: rgba(124,92,252,0.2);
+            --text: #1A1033;
+            --text-secondary: #6B5FA0;
+            --text-tertiary: #8B7EB8;
+            --gold: #D4A853;
+            --gold-light: #E8D9A0;
+            --gold-dim: rgba(212,168,83,0.1);
+            --purple: #7c5cfc;
+            --purple-light: #9B6FE8;
+            --purple-dim: rgba(124,92,252,0.1);
+            --pink: #D946A8;
+            --navy: #1A1033;
+            --navy-light: #2D1F5E;
+            --emerald: #0EA574;
+            --emerald-dim: rgba(14,165,116,0.1);
+            --gradient: linear-gradient(135deg, #D946A8, #7c5cfc);
+            --gradient-text: linear-gradient(135deg, #7c5cfc, #D946A8);
+            --gradient-navy: linear-gradient(135deg, #1A1033, #2D1F5E);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            --font-heading: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 8px;
+            --shadow-sm: 0 2px 8px rgba(124,92,252,0.06);
+            --shadow-md: 0 8px 30px rgba(124,92,252,0.08);
+            --shadow-lg: 0 20px 60px rgba(124,92,252,0.12);
+        }
+
+        [data-theme="dark"] {
+            --bg: #060d1f;
+            --surface: #0c1629;
+            --surface-hover: #111d33;
+            --border: rgba(255,255,255,0.08);
+            --border-hover: rgba(255,255,255,0.15);
+            --text: #FFFFFF;
+            --text-secondary: #a0aec0;
+            --text-tertiary: #718096;
+            --gold: #D4A853;
+            --gold-light: #E8D9A0;
+            --gold-dim: rgba(212,168,83,0.15);
+            --purple: #7c5cfc;
+            --purple-light: #9B82FC;
+            --purple-dim: rgba(124,92,252,0.15);
+            --pink: #D946A8;
+            --navy: #060d1f;
+            --navy-light: #0f1a30;
+            --emerald: #00d1b2;
+            --emerald-dim: rgba(0,209,178,0.15);
+            --gradient: linear-gradient(135deg, #00d1b2, #00b4d8);
+            --gradient-text: linear-gradient(135deg, #00d1b2, #00b4d8);
+            --gradient-navy: linear-gradient(135deg, #0a1225, #0f1a30);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.3);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(124, 92, 252, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 40px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .language-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text);
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: var(--radius-xs);
+            transition: background 0.3s ease;
+        }
+
+        .language-button:hover {
+            background: var(--gold-dim);
+        }
+
+        .language-button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            min-width: 100px;
+            margin-top: 8px;
+            box-shadow: var(--shadow-md);
+            display: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .language-dropdown.active {
+            display: block;
+        }
+
+        .language-option {
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .language-option:hover {
+            background: var(--gold-dim);
+        }
+
+        .language-option.active {
+            background: var(--gold-dim);
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Content */
+        .content {
+            flex: 1;
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 48px;
+        }
+
+        .page-title {
+            font-family: var(--font-heading);
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-heading {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 16px;
+            margin-top: 32px;
+        }
+
+        .section-heading:first-child {
+            margin-top: 0;
+        }
+
+        .section-content {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .section-content p {
+            margin-bottom: 16px;
+        }
+
+        .section-content ul {
+            list-style: none;
+            margin-left: 0;
+            margin-bottom: 16px;
+        }
+
+        .section-content li {
+            padding-left: 24px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .section-content li::before {
+            content: '•';
+            position: absolute;
+            left: 8px;
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        .section-content strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .section-content a {
+            color: var(--purple);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .section-content a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .contact-info {
+            background: var(--purple-dim);
+            padding: 24px;
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--purple);
+            margin-top: 24px;
+        }
+
+        .contact-info strong {
+            color: var(--text);
+        }
+
+        /* Footer */
+        .page-footer {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .footer-link {
+            color: var(--purple);
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-link:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            nav {
+                padding: 16px 20px;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            .section-heading {
+                font-size: 20px;
+            }
+
+            .content {
+                padding: 40px 20px;
+            }
+        }
+
+        /* PWA Install Banner */
+        .install-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #7c5cfc 0%, #D946A8 100%);
+            color: white;
+            padding: 16px 24px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1001;
+            animation: slideDown 0.4s ease-out;
+            box-shadow: 0 4px 12px rgba(124, 92, 252, 0.3);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .install-banner.show {
+            display: flex;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .install-banner-text {
+            flex: 1;
+            min-width: 200px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .install-banner-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .install-btn {
+            background: white;
+            color: #7c5cfc;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .install-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .install-close {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            transition: all 0.3s ease;
+        }
+
+        .install-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 640px) {
+            .install-banner {
+                flex-direction: column;
+                padding: 12px;
+            }
+
+            .install-banner-text {
+                text-align: center;
+                font-size: 13px;
+            }
+
+            .install-banner-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .install-btn {
+                flex: 1;
+                max-width: 200px;
+            }
+        }
+
+        body.install-banner-active {
+            padding-top: 56px;
+        }
+    </style>
+<!-- Open Graph + Twitter share image -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://metricvaultai.com/">
+<meta property="og:title" content="MetricVault AI — SEO + AI search intelligence">
+<meta property="og:description" content="Watch your brand across Google, ChatGPT, Gemini, and Perplexity. 30+ tools, one workspace, from $19/mo.">
+<meta property="og:image" content="https://metricvaultai.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://metricvaultai.com/">
+<meta name="twitter:title" content="MetricVault AI — SEO + AI search intelligence">
+<meta name="twitter:description" content="Watch your brand across Google, ChatGPT, Gemini, and Perplexity. 30+ tools, one workspace.">
+<meta name="twitter:image" content="https://metricvaultai.com/og-image.png">
+</head>
+<body>
+    <!-- PWA Install Banner -->
+    <div id="installBanner" class="install-banner">
+        <div class="install-banner-text" id="bannerText">Get the MetricVault AI App - Install for the best experience</div>
+        <div class="install-banner-actions">
+            <button class="install-btn" id="installBtn">Install</button>
+            <button class="install-close" id="dismissBtn">&times;</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <nav>
+            <a href="/" class="logo" data-i18n="logo">MetricVault AI</a>
+            <div class="language-switcher">
+                <button class="language-button" id="langButton">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span id="langCode">EN</span>
+                </button>
+                <div class="language-dropdown" id="langDropdown">
+                    <button class="language-option active" data-lang="en" data-i18n="lang-en">English</button>
+                    <button class="language-option" data-lang="es" data-i18n="lang-es">Español</button>
+                    <button class="language-option" data-lang="fr" data-i18n="lang-fr">Français</button>
+                    <button class="language-option" data-lang="pt" data-i18n="lang-pt">Português</button>
+                    <button class="language-option" data-lang="de" data-i18n="lang-de">Deutsch</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="content">
+            <div class="page-header">
+                <h1 class="page-title" data-i18n="privacy-title">Privacy Policy</h1>
+                <p class="page-subtitle" data-i18n="privacy-updated">Last updated: March 2026</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading" data-i18n="privacy-section-1">Information We Collect</h2>
+                <div class="section-content">
+                    <p data-i18n="privacy-1-1">We collect information you provide directly to us, such as when you create an account, subscribe to our service, or contact us for support. This includes:</p>
+                    <ul>
+                        <li data-i18n="privacy-1-2">Name and email address</li>
+                        <li data-i18n="privacy-1-3">Payment and billing information</li>
+                        <li data-i18n="privacy-1-4">Account preferences and settings</li>
+                        <li data-i18n="privacy-1-5">Communications and support requests</li>
+                        <li data-i18n="privacy-1-6">Usage data and analytics</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading" data-i18n="privacy-section-2">How We Use Your Information</h2>
+                <div class="section-content">
+                    <p data-i18n="privacy-2-1">We use the information we collect to:</p>
+                    <ul>
+                        <li data-i18n="privacy-2-2">Provide, maintain, and improve our services</li>
+                        <li data-i18n="privacy-2-3">Process transactions and send related information</li>
+                        <li data-i18n="privacy-2-4">Send promotional communications (with your consent)</li>
+                        <li data-i18n="privacy-2-5">Respond to your inquiries and support requests</li>
+                        <li data-i18n="privacy-2-6">Monitor and analyze trends, usage, and activities</li>
+                        <li data-i18n="privacy-2-7">Comply with legal obligations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading" data-i18n="privacy-section-3">Data Storage & Security</h2>
+                <div class="section-content">
+                    <p data-i18n="privacy-3-1">We implement comprehensive security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. Your data is encrypted in transit and at rest using industry-standard protocols. We use Supabase for secure data storage with end-to-end encryption and regular security audits.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading" data-i18n="privacy-section-4">Cookies</h2>
+                <div class="section-content">
+                    <p data-i18n="privacy-4-1">We use cookies and similar tracking technologies to enhance your experience, remember your preferences, and understand how you use our service. You can control cookie settings through your browser, though disabling cookies may affect functionality.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading" data-i18n="privacy-section-5">Third-Party Services</h2>
+                <div class="section-content">
+                    <p data-i18n="privacy-5-1">We use the following third-party services that may collect or process your information:</p>
+                    <ul>
+                        <li><strong data-i18n="privacy-5-2">Stripe:</strong> <span data-i18n="privacy-5-2-desc">Payment processing and billing management</span></li>
+                        <li><strong data-i18n="privacy-5-3">Supabase:</strong> <span data-i18n="privacy-5-3-desc">Database hosting and user authentication</span></li>
+                        <li><strong data-i18n="privacy-5-4">OpenAI:</strong> <span data-i18n="privacy-5-4-desc">AI model processing for analytics</span></li>
+                        <li><strong data-i18n="privacy-5-5">Google:</strong> <span data-i18n="privacy-5-5-desc">Analytics and authentication services</span></li>
+                    </ul>
+                    <p style="margin-top: 16px;" data-i18n="privacy-5-6">Each service has its own privacy policy that governs their use of your data.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading" data-i18n="privacy-section-6">Your Rights</h2>
+                <div class="section-content">
+                    <p data-i18n="privacy-6-1">Depending on your location, you may have rights regarding your personal information, including:</p>
+                    <ul>
+                        <li data-i18n="privacy-6-2">Right to access your personal data</li>
+                        <li data-i18n="privacy-6-3">Right to correct inaccurate information</li>
+                        <li data-i18n="privacy-6-4">Right to request deletion of your data</li>
+                        <li data-i18n="privacy-6-5">Right to withdraw consent</li>
+                        <li data-i18n="privacy-6-6">Right to data portability</li>
+                    </ul>
+                    <p style="margin-top: 16px;" data-i18n="privacy-6-7">To exercise these rights, please contact us using the information provided below.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading" data-i18n="privacy-section-7">Data Retention</h2>
+                <div class="section-content">
+                    <p data-i18n="privacy-7-1">We retain your personal information for as long as necessary to provide our services and comply with legal obligations. When you delete your account, we remove your personal data within 30 days, except where retention is required by law.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading" data-i18n="privacy-section-8">Changes to This Policy</h2>
+                <div class="section-content">
+                    <p data-i18n="privacy-8-1">We may update this privacy policy from time to time. We will notify you of significant changes by posting the new policy on this page and updating the "Last updated" date. Your continued use of the service following such modifications constitutes your acceptance of the updated policy.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading" data-i18n="privacy-section-9">Contact Us</h2>
+                <div class="section-content">
+                    <p data-i18n="privacy-9-1">If you have questions about this privacy policy or our privacy practices, please contact us at:</p>
+                    <div class="contact-info">
+                        <p><strong>MetricVault AI</strong></p>
+                        <p><strong data-i18n="privacy-contact-email">Email:</strong> <a href="mailto:support@metricvaultai.com">support@metricvaultai.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <a href="/" class="footer-link" data-i18n="privacy-back-home">Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // i18n translations
+        const translations = {
+            en: {
+                logo: 'MetricVault AI',
+                'lang-en': 'English',
+                'lang-es': 'Español',
+                'lang-fr': 'Français',
+                'lang-pt': 'Português',
+                'lang-de': 'Deutsch',
+                'privacy-title': 'Privacy Policy',
+                'privacy-updated': 'Last updated: March 2026',
+                'privacy-section-1': 'Information We Collect',
+                'privacy-1-1': 'We collect information you provide directly to us, such as when you create an account, subscribe to our service, or contact us for support. This includes:',
+                'privacy-1-2': 'Name and email address',
+                'privacy-1-3': 'Payment and billing information',
+                'privacy-1-4': 'Account preferences and settings',
+                'privacy-1-5': 'Communications and support requests',
+                'privacy-1-6': 'Usage data and analytics',
+                'privacy-section-2': 'How We Use Your Information',
+                'privacy-2-1': 'We use the information we collect to:',
+                'privacy-2-2': 'Provide, maintain, and improve our services',
+                'privacy-2-3': 'Process transactions and send related information',
+                'privacy-2-4': 'Send promotional communications (with your consent)',
+                'privacy-2-5': 'Respond to your inquiries and support requests',
+                'privacy-2-6': 'Monitor and analyze trends, usage, and activities',
+                'privacy-2-7': 'Comply with legal obligations',
+                'privacy-section-3': 'Data Storage & Security',
+                'privacy-3-1': 'We implement comprehensive security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. Your data is encrypted in transit and at rest using industry-standard protocols. We use Supabase for secure data storage with end-to-end encryption and regular security audits.',
+                'privacy-section-4': 'Cookies',
+                'privacy-4-1': 'We use cookies and similar tracking technologies to enhance your experience, remember your preferences, and understand how you use our service. You can control cookie settings through your browser, though disabling cookies may affect functionality.',
+                'privacy-section-5': 'Third-Party Services',
+                'privacy-5-1': 'We use the following third-party services that may collect or process your information:',
+                'privacy-5-2': 'Stripe',
+                'privacy-5-2-desc': 'Payment processing and billing management',
+                'privacy-5-3': 'Supabase',
+                'privacy-5-3-desc': 'Database hosting and user authentication',
+                'privacy-5-4': 'OpenAI',
+                'privacy-5-4-desc': 'AI model processing for analytics',
+                'privacy-5-5': 'Google',
+                'privacy-5-5-desc': 'Analytics and authentication services',
+                'privacy-5-6': 'Each service has its own privacy policy that governs their use of your data.',
+                'privacy-section-6': 'Your Rights',
+                'privacy-6-1': 'Depending on your location, you may have rights regarding your personal information, including:',
+                'privacy-6-2': 'Right to access your personal data',
+                'privacy-6-3': 'Right to correct inaccurate information',
+                'privacy-6-4': 'Right to request deletion of your data',
+                'privacy-6-5': 'Right to withdraw consent',
+                'privacy-6-6': 'Right to data portability',
+                'privacy-6-7': 'To exercise these rights, please contact us using the information provided below.',
+                'privacy-section-7': 'Data Retention',
+                'privacy-7-1': 'We retain your personal information for as long as necessary to provide our services and comply with legal obligations. When you delete your account, we remove your personal data within 30 days, except where retention is required by law.',
+                'privacy-section-8': 'Changes to This Policy',
+                'privacy-8-1': 'We may update this privacy policy from time to time. We will notify you of significant changes by posting the new policy on this page and updating the "Last updated" date. Your continued use of the service following such modifications constitutes your acceptance of the updated policy.',
+                'privacy-section-9': 'Contact Us',
+                'privacy-9-1': 'If you have questions about this privacy policy or our privacy practices, please contact us at:',
+                'privacy-contact-email': 'Email:',
+                'privacy-back-home': 'Back to Home'
+            },
+            es: {
+                logo: 'MetricVault AI',
+                'lang-en': 'English',
+                'lang-es': 'Español',
+                'lang-fr': 'Français',
+                'lang-pt': 'Português',
+                'lang-de': 'Deutsch',
+                'privacy-title': 'Política de Privacidad',
+                'privacy-updated': 'Última actualización: Marzo 2026',
+                'privacy-section-1': 'Información que Recopilamos',
+                'privacy-1-1': 'Recopilamos información que nos proporcionas directamente, como cuando creas una cuenta, te suscribes a nuestro servicio o nos contactas para soporte. Esto incluye:',
+                'privacy-1-2': 'Nombre y dirección de correo',
+                'privacy-1-3': 'Información de pago y facturación',
+                'privacy-1-4': 'Preferencias y configuración de cuenta',
+                'privacy-1-5': 'Comunicaciones y solicitudes de soporte',
+                'privacy-1-6': 'Datos de uso y análisis',
+                'privacy-section-2': 'Cómo Usamos Tu Información',
+                'privacy-2-1': 'Usamos la información que recopilamos para:',
+                'privacy-2-2': 'Proporcionar, mantener y mejorar nuestros servicios',
+                'privacy-2-3': 'Procesar transacciones y enviar información relacionada',
+                'privacy-2-4': 'Enviar comunicaciones promocionales (con tu consentimiento)',
+                'privacy-2-5': 'Responder a tus consultas y solicitudes de soporte',
+                'privacy-2-6': 'Monitorear y analizar tendencias, uso y actividades',
+                'privacy-2-7': 'Cumplir con obligaciones legales',
+                'privacy-section-3': 'Almacenamiento de Datos y Seguridad',
+                'privacy-3-1': 'Implementamos medidas de seguridad integrales para proteger tu información personal de acceso, alteración, divulgación o destrucción no autorizados. Tus datos se cifran en tránsito y en reposo utilizando protocolos estándar de la industria. Usamos Supabase para almacenamiento seguro de datos con cifrado de extremo a extremo y auditorías de seguridad periódicas.',
+                'privacy-section-4': 'Cookies',
+                'privacy-4-1': 'Utilizamos cookies y tecnologías de seguimiento similares para mejorar tu experiencia, recordar tus preferencias y entender cómo usas nuestro servicio. Puedes controlar la configuración de cookies a través de tu navegador, aunque deshabilitar las cookies puede afectar la funcionalidad.',
+                'privacy-section-5': 'Servicios de Terceros',
+                'privacy-5-1': 'Utilizamos los siguientes servicios de terceros que pueden recopilar o procesar tu información:',
+                'privacy-5-2': 'Stripe',
+                'privacy-5-2-desc': 'Procesamiento de pagos y gestión de facturación',
+                'privacy-5-3': 'Supabase',
+                'privacy-5-3-desc': 'Hosting de base de datos y autenticación de usuario',
+                'privacy-5-4': 'OpenAI',
+                'privacy-5-4-desc': 'Procesamiento de modelos de IA para análisis',
+                'privacy-5-5': 'Google',
+                'privacy-5-5-desc': 'Servicios de análisis y autenticación',
+                'privacy-5-6': 'Cada servicio tiene su propia política de privacidad que rige su uso de tus datos.',
+                'privacy-section-6': 'Tus Derechos',
+                'privacy-6-1': 'Dependiendo de tu ubicación, puedes tener derechos sobre tu información personal, incluyendo:',
+                'privacy-6-2': 'Derecho a acceder a tus datos personales',
+                'privacy-6-3': 'Derecho a corregir información inexacta',
+                'privacy-6-4': 'Derecho a solicitar la eliminación de tus datos',
+                'privacy-6-5': 'Derecho a retirar el consentimiento',
+                'privacy-6-6': 'Derecho a la portabilidad de datos',
+                'privacy-6-7': 'Para ejercer estos derechos, contáctanos utilizando la información proporcionada a continuación.',
+                'privacy-section-7': 'Retención de Datos',
+                'privacy-7-1': 'Retenemos tu información personal durante el tiempo necesario para proporcionar nuestros servicios y cumplir con obligaciones legales. Cuando eliminas tu cuenta, eliminamos tus datos personales dentro de 30 días, excepto donde la retención es requerida por ley.',
+                'privacy-section-8': 'Cambios en Esta Política',
+                'privacy-8-1': 'Podemos actualizar esta política de privacidad de vez en cuando. Te notificaremos de cambios significativos publicando la nueva política en esta página y actualizando la fecha de "Última actualización". Tu uso continuo del servicio después de tales modificaciones constituye tu aceptación de la política actualizada.',
+                'privacy-section-9': 'Contáctanos',
+                'privacy-9-1': 'Si tienes preguntas sobre esta política de privacidad o nuestras prácticas de privacidad, contáctanos en:',
+                'privacy-contact-email': 'Correo:',
+                'privacy-back-home': 'Volver a Inicio'
+            },
+            fr: {
+                logo: 'MetricVault AI',
+                'lang-en': 'English',
+                'lang-es': 'Español',
+                'lang-fr': 'Français',
+                'lang-pt': 'Português',
+                'lang-de': 'Deutsch',
+                'privacy-title': 'Politique de Confidentialité',
+                'privacy-updated': 'Dernière mise à jour : Mars 2026',
+                'privacy-section-1': 'Informations que nous collectons',
+                'privacy-1-1': 'Nous collectons les informations que vous nous fournissez directement, par exemple lorsque vous créez un compte, vous vous abonnez à notre service ou nous contactez pour obtenir de l\'aide. Cela inclut :',
+                'privacy-1-2': 'Nom et adresse e-mail',
+                'privacy-1-3': 'Informations de paiement et de facturation',
+                'privacy-1-4': 'Préférences et paramètres du compte',
+                'privacy-1-5': 'Communications et demandes d\'assistance',
+                'privacy-1-6': 'Données d\'utilisation et d\'analyse',
+                'privacy-section-2': 'Comment nous utilisons vos informations',
+                'privacy-2-1': 'Nous utilisons les informations que nous collectons pour :',
+                'privacy-2-2': 'Fournir, maintenir et améliorer nos services',
+                'privacy-2-3': 'Traiter les transactions et envoyer les informations associées',
+                'privacy-2-4': 'Envoyer des communications promotionnelles (avec votre consentement)',
+                'privacy-2-5': 'Répondre à vos questions et demandes d\'assistance',
+                'privacy-2-6': 'Surveiller et analyser les tendances, l\'utilisation et les activités',
+                'privacy-2-7': 'Respecter les obligations légales',
+                'privacy-section-3': 'Stockage et sécurité des données',
+                'privacy-3-1': 'Nous mettons en œuvre des mesures de sécurité complètes pour protéger vos informations personnelles contre tout accès, altération, divulgation ou destruction non autorisés. Vos données sont chiffrées en transit et au repos à l\'aide de protocoles standards de l\'industrie. Nous utilisons Supabase pour un stockage sécurisé des données avec chiffrement de bout en bout et des audits de sécurité réguliers.',
+                'privacy-section-4': 'Cookies',
+                'privacy-4-1': 'Nous utilisons des cookies et des technologies de suivi similaires pour améliorer votre expérience, mémoriser vos préférences et comprendre comment vous utilisez notre service. Vous pouvez contrôler les paramètres des cookies via votre navigateur, bien que la désactivation des cookies puisse affecter la fonctionnalité.',
+                'privacy-section-5': 'Services tiers',
+                'privacy-5-1': 'Nous utilisons les services tiers suivants qui peuvent collecter ou traiter vos informations :',
+                'privacy-5-2': 'Stripe',
+                'privacy-5-2-desc': 'Traitement des paiements et gestion de la facturation',
+                'privacy-5-3': 'Supabase',
+                'privacy-5-3-desc': 'Hébergement de base de données et authentification des utilisateurs',
+                'privacy-5-4': 'OpenAI',
+                'privacy-5-4-desc': 'Traitement du modèle IA pour l\'analyse',
+                'privacy-5-5': 'Google',
+                'privacy-5-5-desc': 'Services d\'analyse et d\'authentification',
+                'privacy-5-6': 'Chaque service a sa propre politique de confidentialité qui régit son utilisation de vos données.',
+                'privacy-section-6': 'Vos droits',
+                'privacy-6-1': 'En fonction de votre localisation, vous pouvez avoir des droits concernant vos informations personnelles, notamment :',
+                'privacy-6-2': 'Droit d\'accès à vos données personnelles',
+                'privacy-6-3': 'Droit de corriger les informations inexactes',
+                'privacy-6-4': 'Droit de demander la suppression de vos données',
+                'privacy-6-5': 'Droit de retirer votre consentement',
+                'privacy-6-6': 'Droit à la portabilité des données',
+                'privacy-6-7': 'Pour exercer ces droits, veuillez nous contacter en utilisant les informations fournies ci-dessous.',
+                'privacy-section-7': 'Rétention des données',
+                'privacy-7-1': 'Nous conservons vos informations personnelles aussi longtemps que nécessaire pour fournir nos services et respecter les obligations légales. Lorsque vous supprimez votre compte, nous supprimons vos données personnelles dans les 30 jours, sauf si la rétention est requise par la loi.',
+                'privacy-section-8': 'Modifications de cette politique',
+                'privacy-8-1': 'Nous pouvons mettre à jour cette politique de confidentialité de temps à autre. Nous vous informerons des modifications importantes en publiant la nouvelle politique sur cette page et en mettant à jour la date de "Dernière mise à jour". L\'utilisation continue du service suite à ces modifications constitue votre acceptation de la politique mise à jour.',
+                'privacy-section-9': 'Nous contacter',
+                'privacy-9-1': 'Si vous avez des questions sur cette politique de confidentialité ou nos pratiques de confidentialité, veuillez nous contacter à :',
+                'privacy-contact-email': 'E-mail :',
+                'privacy-back-home': 'Retour à l\'accueil'
+            },
+            pt: {
+                logo: 'MetricVault AI',
+                'lang-en': 'English',
+                'lang-es': 'Español',
+                'lang-fr': 'Français',
+                'lang-pt': 'Português',
+                'lang-de': 'Deutsch',
+                'privacy-title': 'Política de Privacidade',
+                'privacy-updated': 'Última atualização: Março de 2026',
+                'privacy-section-1': 'Informações que Coletamos',
+                'privacy-1-1': 'Coletamos informações que você fornece diretamente a nós, por exemplo, quando cria uma conta, se inscreve em nosso serviço ou nos contata para obter suporte. Isto inclui:',
+                'privacy-1-2': 'Nome e endereço de e-mail',
+                'privacy-1-3': 'Informações de pagamento e faturamento',
+                'privacy-1-4': 'Preferências e configurações de conta',
+                'privacy-1-5': 'Comunicações e solicitações de suporte',
+                'privacy-1-6': 'Dados de uso e análise',
+                'privacy-section-2': 'Como Usamos Suas Informações',
+                'privacy-2-1': 'Usamos as informações que coletamos para:',
+                'privacy-2-2': 'Fornecer, manter e melhorar nossos serviços',
+                'privacy-2-3': 'Processar transações e enviar informações relacionadas',
+                'privacy-2-4': 'Enviar comunicações promocionais (com seu consentimento)',
+                'privacy-2-5': 'Responder às suas dúvidas e solicitações de suporte',
+                'privacy-2-6': 'Monitorar e analisar tendências, uso e atividades',
+                'privacy-2-7': 'Cumprir obrigações legais',
+                'privacy-section-3': 'Armazenamento e Segurança de Dados',
+                'privacy-3-1': 'Implementamos medidas de segurança abrangentes para proteger suas informações pessoais contra acesso, alteração, divulgação ou destruição não autorizada. Seus dados são criptografados em trânsito e em repouso usando protocolos padrão da indústria. Usamos Supabase para armazenamento seguro de dados com criptografia de ponta a ponta e auditorias de segurança regulares.',
+                'privacy-section-4': 'Cookies',
+                'privacy-4-1': 'Usamos cookies e tecnologias de rastreamento semelhantes para aprimorar sua experiência, lembrar suas preferências e entender como você usa nosso serviço. Você pode controlar as configurações de cookies através do seu navegador, embora desabilitar cookies possa afetar a funcionalidade.',
+                'privacy-section-5': 'Serviços de Terceiros',
+                'privacy-5-1': 'Usamos os seguintes serviços de terceiros que podem coletar ou processar suas informações:',
+                'privacy-5-2': 'Stripe',
+                'privacy-5-2-desc': 'Processamento de pagamentos e gerenciamento de faturamento',
+                'privacy-5-3': 'Supabase',
+                'privacy-5-3-desc': 'Hospedagem de banco de dados e autenticação de usuários',
+                'privacy-5-4': 'OpenAI',
+                'privacy-5-4-desc': 'Processamento do modelo de IA para análise',
+                'privacy-5-5': 'Google',
+                'privacy-5-5-desc': 'Serviços de análise e autenticação',
+                'privacy-5-6': 'Cada serviço possui sua própria política de privacidade que governa o uso de suas informações.',
+                'privacy-section-6': 'Seus Direitos',
+                'privacy-6-1': 'Dependendo de sua localização, você pode ter direitos sobre suas informações pessoais, incluindo:',
+                'privacy-6-2': 'Direito de acessar seus dados pessoais',
+                'privacy-6-3': 'Direito de corrigir informações imprecisas',
+                'privacy-6-4': 'Direito de solicitar a exclusão de seus dados',
+                'privacy-6-5': 'Direito de revogar seu consentimento',
+                'privacy-6-6': 'Direito de portabilidade de dados',
+                'privacy-6-7': 'Para exercer esses direitos, entre em contato conosco usando as informações fornecidas abaixo.',
+                'privacy-section-7': 'Retenção de Dados',
+                'privacy-7-1': 'Retemos suas informações pessoais pelo tempo necessário para fornecer nossos serviços e cumprir obrigações legais. Quando você exclui sua conta, removemos seus dados pessoais dentro de 30 dias, exceto quando a retenção é exigida por lei.',
+                'privacy-section-8': 'Alterações nesta Política',
+                'privacy-8-1': 'Podemos atualizar esta política de privacidade de tempos em tempos. Notificaremos você sobre mudanças significativas publicando a nova política nesta página e atualizando a data de "Última atualização". Seu uso contínuo do serviço após tais modificações constitui sua aceitação da política atualizada.',
+                'privacy-section-9': 'Entre em Contato',
+                'privacy-9-1': 'Se você tiver dúvidas sobre esta política de privacidade ou nossas práticas de privacidade, entre em contato conosco em:',
+                'privacy-contact-email': 'E-mail:',
+                'privacy-back-home': 'Voltar para Início'
+            },
+            de: {
+                logo: 'MetricVault AI',
+                'lang-en': 'English',
+                'lang-es': 'Español',
+                'lang-fr': 'Français',
+                'lang-pt': 'Português',
+                'lang-de': 'Deutsch',
+                'privacy-title': 'Datenschutzrichtlinie',
+                'privacy-updated': 'Letzte Aktualisierung: März 2026',
+                'privacy-section-1': 'Informationen, die wir sammeln',
+                'privacy-1-1': 'Wir sammeln Informationen, die Sie uns direkt bereitstellen, wenn Sie beispielsweise ein Konto erstellen, sich für unseren Service anmelden oder uns um Unterstützung bitten. Dies umfasst:',
+                'privacy-1-2': 'Name und E-Mail-Adresse',
+                'privacy-1-3': 'Zahlungs- und Rechnungsinformationen',
+                'privacy-1-4': 'Kontoeinstellungen und Präferenzen',
+                'privacy-1-5': 'Kommunikation und Supportanfragen',
+                'privacy-1-6': 'Nutzungsdaten und Analysen',
+                'privacy-section-2': 'Wie wir Ihre Informationen nutzen',
+                'privacy-2-1': 'Wir verwenden die gesammelten Informationen zu folgenden Zwecken:',
+                'privacy-2-2': 'Bereitstellung, Wartung und Verbesserung unserer Dienste',
+                'privacy-2-3': 'Verarbeitung von Transaktionen und Versand von Informationen',
+                'privacy-2-4': 'Versand von Werbekommunikation (mit Ihrer Zustimmung)',
+                'privacy-2-5': 'Beantwortung Ihrer Anfragen und Supportanfragen',
+                'privacy-2-6': 'Überwachung und Analyse von Trends, Nutzung und Aktivitäten',
+                'privacy-2-7': 'Einhaltung gesetzlicher Verpflichtungen',
+                'privacy-section-3': 'Datenspeicherung und Sicherheit',
+                'privacy-3-1': 'Wir implementieren umfassende Sicherheitsmaßnahmen zum Schutz Ihrer persönlichen Daten vor unbefugtem Zugriff, Änderung, Offenlegung oder Vernichtung. Ihre Daten werden während der Übertragung und im Ruhezustand mit Industriestandard-Protokollen verschlüsselt. Wir verwenden Supabase für sichere Datenspeicherung mit End-to-End-Verschlüsselung und regelmäßigen Sicherheitsprüfungen.',
+                'privacy-section-4': 'Cookies',
+                'privacy-4-1': 'Wir verwenden Cookies und ähnliche Tracking-Technologien, um Ihr Erlebnis zu verbessern, Ihre Vorlieben zu speichern und zu verstehen, wie Sie unseren Service nutzen. Sie können Cookie-Einstellungen über Ihren Browser steuern, obwohl das Deaktivieren von Cookies die Funktionalität beeinträchtigen kann.',
+                'privacy-section-5': 'Drittanbieter-Services',
+                'privacy-5-1': 'Wir verwenden die folgenden Drittanbieter-Services, die Ihre Informationen erfassen oder verarbeiten können:',
+                'privacy-5-2': 'Stripe',
+                'privacy-5-2-desc': 'Zahlungsverarbeitung und Rechnungsverwaltung',
+                'privacy-5-3': 'Supabase',
+                'privacy-5-3-desc': 'Datenbankhosting und Benutzerauthentifizierung',
+                'privacy-5-4': 'OpenAI',
+                'privacy-5-4-desc': 'KI-Modellverarbeitung für Analysen',
+                'privacy-5-5': 'Google',
+                'privacy-5-5-desc': 'Analyse- und Authentifizierungsdienste',
+                'privacy-5-6': 'Jeder Service hat seine eigene Datenschutzrichtlinie, die die Nutzung Ihrer Daten regelt.',
+                'privacy-section-6': 'Ihre Rechte',
+                'privacy-6-1': 'Je nach Ihrem Standort haben Sie möglicherweise Rechte bezüglich Ihrer persönlichen Informationen, einschließlich:',
+                'privacy-6-2': 'Recht auf Zugriff auf Ihre persönlichen Daten',
+                'privacy-6-3': 'Recht auf Korrektur fehlerhafter Informationen',
+                'privacy-6-4': 'Recht auf Löschung Ihrer Daten',
+                'privacy-6-5': 'Recht zum Widerruf der Zustimmung',
+                'privacy-6-6': 'Recht auf Datenportabilität',
+                'privacy-6-7': 'Um diese Rechte auszuüben, kontaktieren Sie uns bitte unter den unten angegebenen Informationen.',
+                'privacy-section-7': 'Datenspeicherung',
+                'privacy-7-1': 'Wir speichern Ihre persönlichen Daten so lange wie nötig, um unsere Services bereitzustellen und gesetzliche Verpflichtungen zu erfüllen. Wenn Sie Ihr Konto löschen, entfernen wir Ihre persönlichen Daten innerhalb von 30 Tagen, außer wo Aufbewahrung gesetzlich erforderlich ist.',
+                'privacy-section-8': 'Änderungen dieser Richtlinie',
+                'privacy-8-1': 'Wir können diese Datenschutzrichtlinie von Zeit zu Zeit aktualisieren. Wir werden Sie über erhebliche Änderungen durch Veröffentlichung der neuen Richtlinie auf dieser Seite und Aktualisierung des Datums "Letzte Aktualisierung" benachrichtigen. Ihre Fortsetzung der Nutzung des Service nach solchen Änderungen stellt Ihre Akzeptanz der aktualisierten Richtlinie dar.',
+                'privacy-section-9': 'Kontaktieren Sie uns',
+                'privacy-9-1': 'Wenn Sie Fragen zu dieser Datenschutzrichtlinie oder unseren Datenschutzpraktiken haben, kontaktieren Sie uns bitte unter:',
+                'privacy-contact-email': 'E-Mail:',
+                'privacy-back-home': 'Zurück zur Startseite'
+            }
+        };
+
+        let currentLanguage = localStorage.getItem('language') || 'en';
+
+        // Translate text
+        function updateTranslations(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (key.startsWith('*')) {
+                    el.placeholder = translations[lang][key.substring(1)] || translations[lang][key];
+                } else {
+                    el.textContent = translations[lang][key] || el.textContent;
+                }
+            });
+        }
+
+        // Language switcher
+        document.getElementById('langButton').addEventListener('click', () => {
+            document.getElementById('langDropdown').classList.toggle('active');
+        });
+
+        document.querySelectorAll('[data-lang]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.getAttribute('data-lang');
+                currentLanguage = lang;
+                localStorage.setItem('language', lang);
+                document.getElementById('langCode').textContent = lang.toUpperCase();
+                document.querySelectorAll('[data-lang]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('langDropdown').classList.remove('active');
+                updateTranslations(lang);
+            });
+        });
+
+        // Initialize language
+        updateTranslations(currentLanguage);
+        document.getElementById('langCode').textContent = currentLanguage.toUpperCase();
+        const activeLangBtn = document.querySelector(`[data-lang="${currentLanguage}"]`);
+        if (activeLangBtn) activeLangBtn.classList.add('active');
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.language-switcher')) {
+                document.getElementById('langDropdown').classList.remove('active');
+            }
+        });
+
+        // Theme Toggle
+        const savedTheme = localStorage.getItem('mv-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        // PWA Install Banner
+        let deferredPrompt;
+        const installBanner = document.getElementById('installBanner');
+        const installBtn = document.getElementById('installBtn');
+        const dismissBtn = document.getElementById('dismissBtn');
+        const bannerText = document.getElementById('bannerText');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallBanner();
+        });
+
+        function showInstallBanner() {
+            const dismissed = sessionStorage.getItem('install-banner-dismissed');
+            if (!dismissed) {
+                installBanner.classList.add('show');
+                document.body.classList.add('install-banner-active');
+            }
+        }
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    deferredPrompt = null;
+                    installBanner.classList.remove('show');
+                    document.body.classList.remove('install-banner-active');
+                }
+            }
+        });
+
+        dismissBtn.addEventListener('click', () => {
+            sessionStorage.setItem('install-banner-dismissed', 'true');
+            installBanner.classList.remove('show');
+            document.body.classList.remove('install-banner-active');
+        });
+
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        if (isMobile && !deferredPrompt) {
+            bannerText.textContent = 'Add MetricVault AI to your Home Screen for the best experience';
+            setTimeout(showInstallBanner, 2000);
+        }
+    </script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((reg) => {
+                        console.log('Service Worker registered successfully:', reg);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+
+                setInterval(() => {
+                    navigator.serviceWorker.getRegistrations().then((registrations) => {
+                        registrations.forEach((reg) => {
+                            reg.update();
+                        });
+                    });
+                }, 60000);
+            });
+
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                console.log('New Service Worker activated');
+            });
+        }
+    </script>
+</body>
+</html>

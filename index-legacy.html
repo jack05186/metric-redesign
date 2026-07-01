@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#7c5cfc">
+  <title>MetricVault — SEO on autopilot for SaaS founders</title>
+  <meta name="description" content="A senior SEO analyst (AI) on call 24/7. Runs audits, writes articles, watches competitors — so you can focus on your product.">
+  <meta property="og:title" content="MetricVault — SEO on autopilot for SaaS founders">
+  <meta property="og:description" content="Ship SEO that actually moves your MRR. 3 AI analyses on first login, zero SEO jargon.">
+  <meta property="og:image" content="/icon-512.svg">
+  <!-- Cloudflare Web Analytics -->
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "939c9fce56364a7b9890acd7efda278d"}'></script>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/icon-192.svg">
+  <link rel="apple-touch-icon" href="/icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V017EY3L40"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V017EY3L40');
+  </script>
+  <style>
+    :root {
+        --bg: #F7F5FF;
+        --surface: #FFFFFF;
+        --surface-hover: #F0ECFE;
+        --border: rgba(124,92,252,0.08);
+        --border-hover: rgba(124,92,252,0.18);
+        --text: #1A1033;
+        --text-secondary: #5B4F8A;
+        --text-tertiary: #8B7EB8;
+        --gold: #C49A3C;
+        --gold-light: #E8D9A0;
+        --gold-dim: rgba(196,154,60,0.1);
+        --purple: #7c5cfc;
+        --purple-light: #9B6FE8;
+        --purple-dim: rgba(124,92,252,0.08);
+        --pink: #D946A8;
+        --navy: #1A1033;
+        --navy-light: #2D1F5E;
+        --emerald: #0EA574;
+        --emerald-dim: rgba(14,165,116,0.08);
+        --gradient: linear-gradient(135deg, #7c5cfc, #D946A8);
+        --gradient-text: linear-gradient(135deg, #7c5cfc, #D946A8);
+        --gradient-navy: linear-gradient(135deg, #1A1033, #2D1F5E);
+        --font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+        --font-heading: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        --radius: 16px;
+        --radius-sm: 10px;
+        --radius-xs: 8px;
+        --nav-h: 72px;
+        --max-w: 1200px;
+        --shadow-sm: 0 2px 8px rgba(124,92,252,0.05);
+        --shadow-md: 0 8px 24px rgba(124,92,252,0.08);
+        --shadow-lg: 0 16px 48px rgba(124,92,252,0.12);
+    }
+
+    [data-theme="dark"] {
+        --bg: #0a0a1a;
+        --surface: rgba(255,255,255,0.04);
+        --surface-hover: rgba(255,255,255,0.07);
+        --border: rgba(124,92,252,0.12);
+        --border-hover: rgba(124,92,252,0.25);
+        --text: #e2e8f0;
+        --text-secondary: rgba(255,255,255,0.6);
+        --text-tertiary: rgba(255,255,255,0.35);
+        --gold: #D4A853;
+        --gold-light: #fbbf24;
+        --gold-dim: rgba(212,168,83,0.15);
+        --purple: #7c5cfc;
+        --purple-light: #a78bfa;
+        --purple-dim: rgba(124,92,252,0.15);
+        --pink: #D946A8;
+        --navy: #0a0a1a;
+        --navy-light: #12122a;
+        --emerald: #22c55e;
+        --emerald-dim: rgba(34,197,94,0.12);
+        --gradient: linear-gradient(135deg, #7c5cfc, #D946A8);
+        --gradient-text: linear-gradient(135deg, #7c5cfc, #D946A8);
+        --gradient-navy: linear-gradient(135deg, #0a0a1a, #12122a);
+        --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+        --shadow-md: 0 8px 30px rgba(0,0,0,0.35);
+        --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    [data-theme="dark"] body::before {
+        content: ''; position: fixed; top: -100px; left: -100px; width: 400px; height: 400px;
+        background: linear-gradient(135deg, #7c5cfc, #a855f7); border-radius: 50%; filter: blur(80px); opacity: 0.3; z-index: 0; pointer-events: none;
+    }
+    [data-theme="dark"] body::after {
+        content: ''; position: fixed; bottom: -50px; right: -50px; width: 350px; height: 350px;
+        background: linear-gradient(135deg, #D946A8, #ec4899); border-radius: 50%; filter: blur(80px); opacity: 0.25; z-index: 0; pointer-events: none;
+    }
+    [data-theme="light"] body::before {
+        content: ''; position: fixed; top: -120px; left: -80px; width: 380px; height: 380px;
+        background: linear-gradient(135deg, #7c5cfc, #a78bfa); border-radius: 50%; filter: blur(100px); opacity: 0.07; z-index: 0; pointer-events: none;
+    }
+    [data-theme="light"] body::after {
+        content: ''; position: fixed; bottom: -80px; right: -60px; width: 320px; height: 320px;
+        background: linear-gradient(135deg, #D946A8, #f0abfc); border-radius: 50%; filter: blur(100px); opacity: 0.06; z-index: 0; pointer-events: none;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-bottom: 1px solid transparent;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      border-bottom-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] nav, [data-theme="dark"] .nav {
+        background: rgba(10,10,26,0.7) !important;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(124,92,252,0.1);
+    }
+    /* Russell N3 round 14: explicit nav link contrast in dark mode (defeats mobile.css --text-secondary:#666 override) */
+    [data-theme="dark"] .nav-center a,
+    [data-theme="dark"] nav a,
+    [data-theme="dark"] .nav a {
+        color: rgba(255,255,255,0.85) !important;
+    }
+    [data-theme="dark"] .nav-center a:hover,
+    [data-theme="dark"] nav a:hover {
+        color: var(--gold, #D4A853) !important;
+    }
+    [data-theme="dark"] .nav-right a,
+    [data-theme="dark"] .nav-right button,
+    [data-theme="dark"] [class*="nav"] [class*="login"],
+    [data-theme="dark"] [class*="nav"] [class*="signup"] {
+        color: #ffffff !important;
+    }
+    /* N3 brute-force: ID selector + multiple chained selectors so this beats anything */
+    html[data-theme="dark"] body #nav a,
+    html[data-theme="dark"] body #nav .nav-center a,
+    html[data-theme="dark"] body nav.nav .nav-center a,
+    html[data-theme="dark"] #nav a,
+    html[data-theme="dark"] #nav .nav-center a {
+        color: #ffffff !important;
+        opacity: 0.9;
+    }
+    html[data-theme="dark"] body #nav a:hover,
+    html[data-theme="dark"] body #nav .nav-center a:hover {
+        color: var(--gold, #D4A853) !important;
+        opacity: 1;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      padding: 0 24px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-center a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-center a:hover {
+      color: var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lang-switcher {
+      position: relative;
+    }
+
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      transition: all 0.3s ease;
+    }
+
+    .lang-toggle:hover {
+      background: var(--gold);
+      color: var(--surface);
+    }
+
+    .lang-toggle svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      display: none;
+      min-width: 140px;
+      z-index: 1001;
+      overflow: hidden;
+    }
+
+    .lang-dropdown.active {
+      display: block;
+    }
+
+    .lang-option {
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .lang-option:hover {
+      background: var(--surface-hover);
+      color: var(--gold);
+    }
+
+    .lang-option.active {
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-button.secondary {
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .nav-button.secondary:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .nav-button.primary {
+      background: var(--gradient);
+      color: #ffffff;
+      border: none;
+    }
+
+    .nav-button.primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .hero {
+      padding-top: calc(var(--nav-h) + 80px);
+      padding-bottom: 80px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 32px;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .hero-badge::before {
+      content: '✨';
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      color: var(--text);
+      animation: slideUp 0.8s ease-out 0.1s both;
+    }
+
+    .hero h1 .highlight {
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      animation: slideUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: slideUp 0.8s ease-out 0.3s both;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--text-tertiary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stats {
+      padding: 60px 0;
+      background: var(--surface);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 700;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .logos-section {
+      padding: 60px 0;
+      background: var(--bg);
+    }
+
+    .logos-header {
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+
+    .logo-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      height: 60px;
+    }
+
+    .logo-item:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo-item img {
+      max-width: 100%;
+      max-height: 100%;
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+
+    .logo-item:hover img {
+      opacity: 1;
+    }
+
+    .features {
+      padding: 80px 0;
+      background: var(--surface);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gold);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--gold-dim);
+      border-radius: var(--radius-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .demo {
+      padding: 80px 0;
+      background: var(--bg);
+    }
+
+    .demo-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .demo-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .demo-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-tab {
+      padding: 12px 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 13px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .demo-tab::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .demo-tab.active {
+      color: var(--gold);
+    }
+
+    .demo-tab.active::after {
+      opacity: 1;
+    }
+
+    .demo-pane {
+      display: none;
+    }
+
+    .demo-pane.active {
+      display: block;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .demo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .demo-input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .demo-input-group input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      font-size: 13px;
+      font-family: var(--font);
+    }
+
+    .demo-input-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .demo-button {
+      padding: 10px 16px;
+      background: var(--gradient);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .demo-button:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .demo-result {
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius-xs);
+      padding: 16px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .demo-list {
+      list-style: none;
+    }
+
+    .demo-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .demo-list li:last-child {
+      border-bottom: none;
+    }
+
+    .demo-toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .toggle-switch {
+      width: 32px;
+      height: 18px;
+      background: var(--border);
+      border-radius: 9px;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .toggle-switch.active {
+      background: var(--gold);
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: left 0.3s ease;
+    }
+
+    .toggle-switch.active::after {
+      left: 16px;
+    }
+
+    .steps {
+      padding: 80px 0;
+      background: var(--surface);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .step {
+      text-align: center;
+    }
+
+    .step-circle {
+      width: 64px;
+      height: 64px;
+      background: var(--gradient-navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 auto 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .step h3 {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .step p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .pricing {
+      padding: 80px 0;
+      background: var(--bg);
+    }
+
+    .pricing-toggle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+
+    .toggle-label {
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .toggle-switch-large {
+      width: 56px;
+      height: 28px;
+      background: rgba(124,92,252,0.3);
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .toggle-switch-large.active {
+      background: var(--gold);
+    }
+
+    .toggle-switch-large::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: #ffffff;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: left 0.3s ease;
+    }
+
+    .toggle-switch-large.active::after {
+      left: 28px;
+    }
+
+    .save-badge {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      padding: 4px 8px;
+      border-radius: var(--radius-xs);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-8px);
+    }
+
+    .price-card.featured::before {
+      content: 'POPULAR';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #1A1033;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .price-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-card h3 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .price-card .price-desc {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .price-amount {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .price-amount .currency {
+      font-size: 20px;
+    }
+
+    .price-amount .period {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .price-card .price-cta {
+      width: 100%;
+      padding: 12px 16px;
+      margin: 32px 0;
+      border: none;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .price-card.featured .price-cta {
+      background: var(--gradient);
+      color: #ffffff;
+    }
+
+    .price-card:not(.featured) .price-cta {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .price-card:not(.featured) .price-cta:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .price-features li {
+      padding: 10px 0;
+      color: var(--text-secondary);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-features li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .reviews {
+      padding: 80px 0;
+      background: var(--surface);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 28px;
+      transition: all 0.3s ease;
+    }
+
+    .review-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .review-stars span {
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    .review-quote {
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .review-role {
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .cta {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #7c5cfc, #9B6FE8);
+      text-align: center;
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .cta {
+      background: linear-gradient(135deg, #1a1040, #2D1F5E);
+    }
+
+    /* ===== Russell N3 round 14: Landing page sections that hardcoded light backgrounds ===== */
+    /* "What you get in 60 seconds" hero section + cards */
+    [data-theme="dark"] section[style*="#faf9ff"],
+    [data-theme="dark"] section[style*="#f0ecff"],
+    [data-theme="dark"] section[style*="#fdf6ff"],
+    [data-theme="dark"] section[style*="#f8f4ff"],
+    [data-theme="dark"] section[style*="background:linear-gradient(180deg,#fa"],
+    [data-theme="dark"] section[style*="background:linear-gradient(180deg,#fd"],
+    [data-theme="dark"] section[style*="background: linear-gradient(180deg,#fa"],
+    [data-theme="dark"] section[style*="background: linear-gradient(180deg,#fd"] {
+      background: linear-gradient(180deg, #0a0a1a, #12122A) !important;
+    }
+    [data-theme="dark"] section[style*="#faf9ff"] h1,
+    [data-theme="dark"] section[style*="#faf9ff"] h2,
+    [data-theme="dark"] section[style*="#faf9ff"] h3,
+    [data-theme="dark"] section[style*="#f0ecff"] h1,
+    [data-theme="dark"] section[style*="#f0ecff"] h2,
+    [data-theme="dark"] section[style*="#f0ecff"] h3,
+    [data-theme="dark"] section[style*="#fdf6ff"] h1,
+    [data-theme="dark"] section[style*="#fdf6ff"] h2,
+    [data-theme="dark"] section[style*="#fdf6ff"] h3,
+    [data-theme="dark"] section[style*="background:linear-gradient(180deg,#fa"] h2,
+    [data-theme="dark"] section[style*="background:linear-gradient(180deg,#fd"] h2 {
+      color: #ffffff !important;
+    }
+    /* Cards inside those sections that have inline background:#fff */
+    [data-theme="dark"] section[style*="#faf9ff"] [style*="background:#fff"],
+    [data-theme="dark"] section[style*="#f0ecff"] [style*="background:#fff"],
+    [data-theme="dark"] section[style*="#fdf6ff"] [style*="background:#fff"],
+    [data-theme="dark"] section[style*="background:linear-gradient(180deg,#fa"] [style*="background:#fff"],
+    [data-theme="dark"] section[style*="background:linear-gradient(180deg,#fd"] [style*="background:#fff"],
+    [data-theme="dark"] [style*="background:#fff"][style*="border-radius:16px"],
+    [data-theme="dark"] [style*="background:#fff"][style*="border:1px solid var(--border)"] {
+      background: #1a1040 !important;
+      border-color: rgba(124,92,252,0.25) !important;
+      color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] section[style*="#faf9ff"] [style*="background:#fff"] *,
+    [data-theme="dark"] section[style*="#f0ecff"] [style*="background:#fff"] *,
+    [data-theme="dark"] [style*="background:#fff"][style*="border-radius:16px"] * {
+      color: #e2e8f0 !important;
+    }
+    /* Top nav links readable */
+    [data-theme="dark"] nav a, [data-theme="dark"] .nav a, [data-theme="dark"] .nav-link {
+      color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] nav a:hover, [data-theme="dark"] .nav a:hover {
+      color: #ffffff !important;
+    }
+    /* Catch-all: any section element with light pastel hex bg switches in dark mode */
+    [data-theme="dark"] section[style*="background:#f"],
+    [data-theme="dark"] section[style*="background: #f"],
+    [data-theme="dark"] [class*="hero"][style*="background:#f"],
+    [data-theme="dark"] [class*="hero"][style*="background: #f"] {
+      background: linear-gradient(180deg, #0a0a1a, #12122A) !important;
+    }
+    /* Three flagship features pill-badge bg also fix */
+    [data-theme="dark"] [style*="background:rgba(124,92,252,0.1)"][style*="border-radius:999px"] {
+      background: rgba(124, 92, 252, 0.2) !important;
+      color: #c4b5fd !important;
+    }
+    [data-theme="dark"] [style*="color:var(--text-secondary)"] {
+      color: rgba(255,255,255,0.75) !important;
+    }
+
+    .cta-label {
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .cta h2 {
+      font-family: var(--font-heading);
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .cta-subtitle {
+      color: rgba(255,255,255,0.8);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--gold);
+      color: #1A1033;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .cta-button:hover {
+      opacity: 0.9;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    footer {
+      background: #1A1033;
+      color: var(--gold-light);
+      padding: 48px 0 24px;
+    }
+
+    footer .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-col h4 {
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      text-align: center;
+      color: var(--gold-light);
+      font-size: 12px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(26,26,46,0.4);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 40px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 24px;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .form-group input {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      font-size: 13px;
+      font-family: var(--font);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .modal-submit {
+      padding: 12px 16px;
+      background: var(--gradient);
+      color: var(--surface);
+      border: none;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      margin-top: 16px;
+    }
+
+    .modal-submit:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .success-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(45,159,127,0.95);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .success-overlay.active {
+      display: flex;
+    }
+
+    .success-content {
+      text-align: center;
+      color: var(--surface);
+    }
+
+    .success-icon {
+      font-size: 64px;
+      margin-bottom: 24px;
+    }
+
+    .success-title {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .success-message {
+      font-size: 16px;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+
+    .success-button {
+      padding: 12px 32px;
+      background: var(--surface);
+      color: var(--emerald);
+      border: none;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .success-button:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-center {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features-grid,
+      .pricing-grid,
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card.featured {
+        transform: translateY(0);
+      }
+
+      footer .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* PWA Install Banner */
+    .install-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, #7c5cfc 0%, #D946A8 100%);
+      color: white;
+      padding: 16px 24px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1001;
+      animation: slideDown 0.4s ease-out;
+      box-shadow: 0 4px 12px rgba(124, 92, 252, 0.3);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .install-banner.show {
+      display: flex;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .install-banner-text {
+      flex: 1;
+      min-width: 200px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .install-banner-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .install-btn {
+      background: white;
+      color: #7c5cfc;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .install-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .install-close {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+      transition: all 0.3s ease;
+    }
+
+    .install-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Responsive install banner */
+    @media (max-width: 640px) {
+      .install-banner {
+        flex-direction: column;
+        padding: 12px;
+      }
+
+      .install-banner-text {
+        text-align: center;
+        font-size: 13px;
+      }
+
+      .install-banner-actions {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .install-btn {
+        flex: 1;
+        max-width: 200px;
+      }
+    }
+
+    /* Adjust body margin when banner is visible */
+    body.install-banner-active {
+      padding-top: 56px;
+    }
+  </style>
+  <script>(function(){var t=localStorage.getItem('mv-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})()</script>
+</head>
+<body>
+  <!-- PWA Install Banner -->
+  <div id="installBanner" class="install-banner">
+    <div class="install-banner-text" id="bannerText">Get the MetricVault AI App - Install for the best experience</div>
+    <div class="install-banner-actions">
+      <button class="install-btn" id="installBtn">Install</button>
+      <button class="install-close" id="dismissBtn">&times;</button>
+    </div>
+  </div>
+
+  <nav id="nav">
+    <div class="nav-content">
+      <a href="#" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="8" height="8" fill="currentColor" opacity="0.8"/>
+          <rect x="13" y="3" width="8" height="8" fill="currentColor"/>
+          <rect x="3" y="13" width="8" height="8" fill="currentColor"/>
+          <rect x="13" y="13" width="8" height="8" fill="currentColor" opacity="0.6"/>
+        </svg>
+        <span>MetricVault AI</span>
+      </a>
+
+      <div class="nav-center">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#demo" data-i18n="nav.demo">Demo</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+      </div>
+
+      <div class="nav-right">
+        <div class="lang-switcher">
+          <button class="lang-toggle" id="langToggle">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span id="currentLang">EN</span>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <div class="lang-option active" data-lang="en">English</div>
+            <div class="lang-option" data-lang="es">Español</div>
+            <div class="lang-option" data-lang="fr">Français</div>
+            <div class="lang-option" data-lang="pt">Português</div>
+            <div class="lang-option" data-lang="de">Deutsch</div>
+          </div>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle"></button>
+        <button class="nav-button secondary" id="navLogin" data-i18n="nav.login" onclick="window.location.href='login.html'">Login</button>
+        <button class="nav-button primary" id="navSignup" data-i18n="nav.signup" onclick="window.location.href='login.html'">Sign Up</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge" data-i18n="hero.badge">For SaaS founders · No SEO expertise required</div>
+      <h1>
+        <span>Ship SEO that actually</span>
+        <span class="highlight">moves your MRR.</span>
+      </h1>
+      <p class="hero-subtitle">A senior SEO analyst (AI) on call 24/7. Runs the audits. Writes the articles. Watches your competitors. So you can focus on your product.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" id="heroCtaMain" onclick="window.location.href='login.html'">Start free — no credit card</button>
+        <button class="btn btn-secondary" id="heroCtaSecondary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">See what it does →</button>
+      </div>
+      <div style="margin-top:32px;display:flex;gap:32px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--text-secondary)">
+        <div style="display:flex;align-items:center;gap:6px">✅ <strong style="color:var(--text)">3 AI analyses</strong> on first login</div>
+        <div style="display:flex;align-items:center;gap:6px">✅ <strong style="color:var(--text)">Real GSC data</strong> when you connect</div>
+        <div style="display:flex;align-items:center;gap:6px">✅ <strong style="color:var(--text)">Zero SEO jargon</strong> — just answers</div>
+      </div>
+      <div style="margin-top:22px;font-size:13px"><a href="/blog.html" style="color:var(--purple);text-decoration:none;border-bottom:1px dashed var(--purple);padding-bottom:2px">📖 Read: The 5 SEO things nobody tells SaaS founders →</a></div>
+    </div>
+  </section>
+
+  <!-- Problem section -->
+  <section style="padding:60px 24px;background:var(--surface)">
+    <div style="max-width:900px;margin:0 auto;text-align:center">
+      <div style="font-family:var(--font-heading);font-size:clamp(26px,3vw,36px);line-height:1.25;letter-spacing:-0.02em;color:var(--text);margin-bottom:18px">You know SEO matters. You just don't have time to become an SEO expert.</div>
+      <p style="font-size:17px;color:var(--text-secondary);line-height:1.65;max-width:640px;margin:0 auto">
+        You're a SaaS founder wearing twelve hats. SEO is one of them. You've tried SEMrush — it's overwhelming. You've tried hiring — it's $5K/mo minimum. You've tried doing it yourself on Sunday nights — you don't know if it's working.
+        <br><br>
+        <strong style="color:var(--text)">MetricVault is the unfair advantage.</strong> Our AI analyst knows SEO. You just ask questions and click the answers.
+      </p>
+    </div>
+  </section>
+
+  <!-- What you get in 60 seconds section -->
+  <section style="padding:64px 24px;background:linear-gradient(180deg,#faf9ff,#f0ecff)">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:48px">
+        <div style="display:inline-block;padding:6px 14px;background:rgba(124,92,252,0.1);color:var(--purple);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px">Three flagship features</div>
+        <h2 style="font-family:var(--font-heading);font-size:clamp(30px,3.5vw,42px);letter-spacing:-0.02em;margin:0">What you get in 60 seconds.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;position:relative">
+          <div style="font-size:32px;margin-bottom:12px">🤖</div>
+          <div style="font-weight:800;font-size:18px;letter-spacing:-0.01em;margin-bottom:8px">Analyst AI</div>
+          <div style="font-size:14px;line-height:1.6;color:var(--text-secondary)">Ask <em>"what's the single biggest thing I should fix this quarter?"</em> Get a real answer with clickable actions. A senior SEO analyst, minus the $200/hr invoice.</div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;position:relative">
+          <div style="font-size:32px;margin-bottom:12px">⚡</div>
+          <div style="font-weight:800;font-size:18px;letter-spacing:-0.01em;margin-bottom:8px">Auto-Execute</div>
+          <div style="font-size:14px;line-height:1.6;color:var(--text-secondary)">Type a topic. 90 seconds later you have a 1,500-word publish-ready article in your library. SEO brief → outline → draft → optimizer. No more Sunday-night writing.</div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;position:relative">
+          <div style="font-size:32px;margin-bottom:12px">☀️</div>
+          <div style="font-weight:800;font-size:18px;letter-spacing:-0.01em;margin-bottom:8px">Daily Briefing</div>
+          <div style="font-size:14px;line-height:1.6;color:var(--text-secondary)">Log in. See <em>"your competitor just added 12 pages, your AI visibility is up 8%, a keyword dropped out of top 10."</em> 60-word executive summary. Act, don't dig.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" id="statBrands">48,000+</div>
+          <div class="stat-label" data-i18n="stats.brands">Brands Monitored</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="statData">12M+</div>
+          <div class="stat-label" data-i18n="stats.data">Data Points Daily</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="statUptime">99.8%</div>
+          <div class="stat-label" data-i18n="stats.uptime">Uptime SLA</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="statIntegrations">200+</div>
+          <div class="stat-label" data-i18n="stats.integrations">Integrations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos-section">
+    <div class="container">
+      <div class="logos-header" data-i18n="logos.trusted">Trusted by data-driven teams worldwide</div>
+      <div class="logos-grid">
+        <div class="logo-item"><span>Stripe</span></div>
+        <div class="logo-item"><span>Shopify</span></div>
+        <div class="logo-item"><span>HubSpot</span></div>
+        <div class="logo-item"><span>Notion</span></div>
+        <div class="logo-item"><span>Vercel</span></div>
+        <div class="logo-item"><span>Linear</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label" data-i18n="features.label">FEATURES</div>
+        <h2 class="section-title" data-i18n="features.title">Powerful intelligence, simplified</h2>
+        <p class="section-subtitle" data-i18n="features.subtitle">Everything you need to stay ahead of market trends and your competition</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3 data-i18n="features.competitor.title">Competitor Tracking</h3>
+          <p data-i18n="features.competitor.desc">Monitor competitor activity in real-time with instant alerts on pricing changes, product launches, and marketing campaigns</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3 data-i18n="features.seo.title">SEO Intelligence</h3>
+          <p data-i18n="features.seo.desc">Track keyword rankings, backlink strategies, and content performance across your industry landscape</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3 data-i18n="features.sentiment.title">Sentiment Analysis</h3>
+          <p data-i18n="features.sentiment.desc">Understand customer perception and brand sentiment across social media, reviews, and news sources</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3 data-i18n="features.alerts.title">Real-Time Alerts</h3>
+          <p data-i18n="features.alerts.desc">Get instant notifications on critical market events and competitive moves that matter to your business</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔮</div>
+          <h3 data-i18n="features.predictive.title">Predictive Analytics</h3>
+          <p data-i18n="features.predictive.desc">Leverage AI to forecast market trends and competitive strategies with 92% accuracy</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3 data-i18n="features.team.title">Team Collaboration</h3>
+          <p data-i18n="features.team.desc">Share insights, create reports, and collaborate seamlessly with team members across your organization</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🧩</div>
+          <h3 data-i18n="features.extension.title">Chrome Extension</h3>
+          <p data-i18n="features.extension.desc">Click any URL to see its SEO authority, traffic, top keywords, and tech stack — right from your browser. Free with any plan.</p>
+          <a href="https://chromewebstore.google.com/detail/macfgcdhiennkcmhhejbmcgifhbjjkcc" target="_blank" rel="noopener"
+             style="display:inline-block;margin-top:14px;padding:8px 16px;background:linear-gradient(135deg,#7c5cfc,#D946A8);color:white;font-weight:700;border-radius:8px;text-decoration:none;font-size:14px">+ Add to Chrome →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="container">
+      <div class="demo-content">
+        <div>
+          <div class="section-label" data-i18n="demo.label">INTERACTIVE DEMO</div>
+          <h2 class="section-title" data-i18n="demo.title">See the power in action</h2>
+          <p class="section-subtitle" data-i18n="demo.subtitle">Explore how MetricVault AI transforms raw data into actionable competitive intelligence</p>
+        </div>
+
+        <div>
+          <div class="demo-tabs">
+            <button class="demo-tab active" data-tab="analyze" data-i18n="demo.analyze">Analyze</button>
+            <button class="demo-tab" data-tab="history" data-i18n="demo.history">History</button>
+            <button class="demo-tab" data-tab="alerts" data-i18n="demo.alerts">Alerts</button>
+            <button class="demo-tab" data-tab="settings" data-i18n="demo.settings">Settings</button>
+          </div>
+
+          <div class="demo-pane active" data-pane="analyze">
+            <div class="demo-box">
+              <div class="demo-input-group">
+                <input type="text" id="demoUrl" placeholder="Enter competitor URL..." data-i18n-attr="placeholder" data-i18n="demo.placeholder">
+                <button class="demo-button" id="demoAnalyzeBtn" data-i18n="demo.button">Analyze</button>
+              </div>
+              <div id="demoResult" class="demo-result" style="display:none;"></div>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-pane="history">
+            <div class="demo-box">
+              <ul class="demo-list">
+                <li><strong>Tesla Inc.</strong> - Pricing update detected (Mar 27)</li>
+                <li><strong>Rivian Automotive</strong> - New product launch announcement (Mar 26)</li>
+                <li><strong>Ford Motor Co.</strong> - Sentiment shift +12% (Mar 25)</li>
+                <li><strong>BMW Group</strong> - SEO ranking change (Mar 24)</li>
+                <li><strong>Mercedes-Benz</strong> - Marketing campaign detected (Mar 23)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-pane="alerts">
+            <div class="demo-box">
+              <div class="demo-toggle"><div class="toggle-switch"></div><span>Price changes</span></div>
+              <div class="demo-toggle"><div class="toggle-switch active"></div><span>Product launches</span></div>
+              <div class="demo-toggle"><div class="toggle-switch active"></div><span>Marketing campaigns</span></div>
+              <div class="demo-toggle"><div class="toggle-switch"></div><span>Sentiment alerts</span></div>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-pane="settings">
+            <div class="demo-box">
+              <div class="demo-toggle"><div class="toggle-switch active"></div><span>Email notifications</span></div>
+              <div class="demo-toggle"><div class="toggle-switch active"></div><span>Daily digest</span></div>
+              <div class="demo-toggle"><div class="toggle-switch"></div><span>Slack integration</span></div>
+              <div class="demo-toggle"><div class="toggle-switch active"></div><span>Dark mode</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label" data-i18n="steps.label">HOW IT WORKS</div>
+        <h2 class="section-title" data-i18n="steps.title">Get started in three simple steps</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-circle">1</div>
+          <h3 data-i18n="steps.step1.title">Connect Your Data</h3>
+          <p data-i18n="steps.step1.desc">Integrate your data sources in minutes. Connect to 200+ platforms or use our API for custom integrations</p>
+        </div>
+
+        <div class="step">
+          <div class="step-circle">2</div>
+          <h3 data-i18n="steps.step2.title">AI Analysis</h3>
+          <p data-i18n="steps.step2.desc">Our GPT-4o powered engine analyzes your data instantly, identifying patterns and opportunities</p>
+        </div>
+
+        <div class="step">
+          <div class="step-circle">3</div>
+          <h3 data-i18n="steps.step3.title">Act on Insights</h3>
+          <p data-i18n="steps.step3.desc">Get real-time alerts and dashboards that empower your team to make data-driven decisions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label" data-i18n="pricing.label">PRICING</div>
+        <h2 class="section-title" data-i18n="pricing.title">Flexible plans that scale with you</h2>
+
+        <div class="pricing-toggle">
+          <span class="toggle-label" data-i18n="pricing.monthly">Monthly</span>
+          <div class="toggle-switch-large" id="pricingToggle"></div>
+          <span class="toggle-label" data-i18n="pricing.annual">Annual</span>
+          <span class="save-badge" data-i18n="pricing.save">Save 40%</span>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3 data-i18n="pricing.starter.name">Starter</h3>
+          <p class="price-desc" data-i18n="pricing.starter.desc">For individuals and small teams</p>
+          <div class="price-amount"><span class="currency">$</span><span id="starterPrice">0</span><span class="period">/mo</span></div>
+          <button class="price-cta" onclick="openCheckout('starter')" data-i18n="pricing.starter.btn">Get Started</button>
+          <ul class="price-features">
+            <li data-i18n="pricing.starter.f1">Up to 10 competitors tracked</li>
+            <li data-i18n="pricing.starter.f2">Basic sentiment analysis</li>
+            <li data-i18n="pricing.starter.f3">Weekly reports</li>
+            <li data-i18n="pricing.starter.f4">Email support</li>
+            <li data-i18n="pricing.starter.f5">Single user access</li>
+          </ul>
+        </div>
+
+        <div class="price-card featured">
+          <h3 data-i18n="pricing.pro.name">Pro</h3>
+          <p class="price-desc" data-i18n="pricing.pro.desc">For growing businesses</p>
+          <div class="price-amount"><span class="currency">$</span><span id="proPrice">49</span><span class="period">/mo</span></div>
+          <button class="price-cta" onclick="openCheckout('pro')" data-i18n="pricing.pro.btn">Start Free Trial</button>
+          <ul class="price-features">
+            <li data-i18n="pricing.pro.f1">Unlimited competitors tracked</li>
+            <li data-i18n="pricing.pro.f2">Advanced AI analysis</li>
+            <li data-i18n="pricing.pro.f3">Real-time alerts</li>
+            <li data-i18n="pricing.pro.f4">Custom reports</li>
+            <li data-i18n="pricing.pro.f5">API access</li>
+            <li data-i18n="pricing.pro.f6">Up to 5 team members</li>
+            <li data-i18n="pricing.pro.f7">Priority support</li>
+          </ul>
+        </div>
+
+        <div class="price-card">
+          <h3 data-i18n="pricing.enterprise.name">Enterprise</h3>
+          <p class="price-desc" data-i18n="pricing.enterprise.desc">For large organizations</p>
+          <div class="price-amount"><span class="currency">$</span><span id="enterprisePrice">149</span><span class="period">/mo</span></div>
+          <button class="price-cta" onclick="openCheckout('enterprise')" data-i18n="pricing.enterprise.btn">Start Free Trial</button>
+          <ul class="price-features">
+            <li data-i18n="pricing.enterprise.f1">Everything in Pro</li>
+            <li data-i18n="pricing.enterprise.f2">Unlimited team members</li>
+            <li data-i18n="pricing.enterprise.f3">Advanced API access</li>
+            <li data-i18n="pricing.enterprise.f4">SSO & advanced security</li>
+            <li data-i18n="pricing.enterprise.f5">Dedicated account manager</li>
+            <li data-i18n="pricing.enterprise.f6">Custom integrations</li>
+            <li data-i18n="pricing.enterprise.f7">SLA guarantee</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label" data-i18n="reviews.label">TESTIMONIALS</div>
+        <h2 class="section-title" data-i18n="reviews.title">Trusted by industry leaders</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-quote" data-i18n="reviews.review1.quote">"MetricVault AI transformed how we track our competitors. The insights are actionable and the AI is remarkably accurate."</p>
+          <p class="review-author" data-i18n="reviews.review1.author">Sarah Chen</p>
+          <p class="review-role" data-i18n="reviews.review1.role">VP of Strategy, TechCorp</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-quote" data-i18n="reviews.review2.quote">"The real-time alerts have saved us thousands in missed opportunities. This is the tool our team always needed."</p>
+          <p class="review-author" data-i18n="reviews.review2.author">Marcus Johnson</p>
+          <p class="review-role" data-i18n="reviews.review2.role">CEO, Growth Ventures</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-quote" data-i18n="reviews.review3.quote">"Exceptional customer support and the AI-powered analysis is phenomenal. Worth every penny and more."</p>
+          <p class="review-author" data-i18n="reviews.review3.author">Elena Rodriguez</p>
+          <p class="review-role" data-i18n="reviews.review3.role">Head of Analytics, DataStream Inc</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="cta-label" data-i18n="cta.label">GET STARTED</div>
+      <h2 data-i18n="cta.title">Ready to transform your market intelligence?</h2>
+      <p class="cta-subtitle" data-i18n="cta.subtitle">Join thousands of data-driven teams using MetricVault AI to stay ahead of market trends</p>
+      <button class="cta-button" onclick="document.getElementById('checkoutModal').classList.add('active')" data-i18n="cta.btn">Start Your Free Trial</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-col">
+        <h4>MetricVault AI</h4>
+        <ul class="footer-links">
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#demo" data-i18n="nav.demo">Demo</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="#reviews" data-i18n="nav.reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.company">Company</h4>
+        <ul class="footer-links">
+          <li><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></li>
+          <li><a href="terms.html" data-i18n="footer.terms">Terms</a></li>
+          <li><a href="mailto:support@metricvaultai.com?subject=Support%20Request" data-i18n="footer.support">Support</a></li>
+          <li><a href="https://stats.uptimerobot.com/" target="_blank" rel="noopener" id="mvStatusLink" data-i18n="footer.status">Status</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" data-i18n="footer.rights">© 2024 MetricVault AI. All rights reserved.</div>
+  </footer>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="checkout.title">Create Your Account</h2>
+        <button class="modal-close" onclick="this.closest('.modal').classList.remove('active')">×</button>
+      </div>
+      <form class="modal-form" id="checkoutForm">
+        <div class="form-group">
+          <label data-i18n="checkout.email">Email Address</label>
+          <input type="email" id="checkoutEmail" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="checkout.password">Password</label>
+          <input type="password" id="checkoutPassword" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="checkout.name">Full Name</label>
+          <input type="text" id="checkoutName" required>
+        </div>
+        <button type="submit" class="modal-submit" data-i18n="checkout.submit">Continue to Payment</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-content">
+      <div class="success-icon">✓</div>
+      <h2 class="success-title" data-i18n="success.title">Welcome to MetricVault!</h2>
+      <p class="success-message" data-i18n="success.message">Your account is ready. Access your dashboard to start analyzing your competition.</p>
+      <button class="success-button" onclick="location.href='/dashboard'" data-i18n="success.button">Go to Dashboard</button>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://cnjycxhmnepvqsuyrwem.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNuanljeGhtbmVwdnFzdXlyd2VtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzNzY2NTAsImV4cCI6MjA4OTk1MjY1MH0.S5n4bGO3ifAyCN9RysMdu9clsMEjaYSA21bAMB5UftA';
+
+    const translations = {
+      en: {
+        'nav.features': 'Features', 'nav.demo': 'Demo', 'nav.pricing': 'Pricing', 'nav.reviews': 'Reviews', 'nav.login': 'Login', 'nav.signup': 'Sign Up', 'nav.dashboard': 'Dashboard', 'nav.logout': 'Logout', 'hero.badge': 'Now with GPT-4o powered analysis', 'hero.title1': 'Market intelligence,', 'hero.title2': 'forged by AI.', 'hero.subtitle': 'Unlock competitive intelligence with AI-powered market analysis. Track competitors, analyze sentiment, and predict trends in real-time.', 'hero.cta1': 'Start Free Trial', 'hero.cta2': 'View Demo', 'stats.brands': 'Brands Monitored', 'stats.data': 'Data Points Daily', 'stats.uptime': 'Uptime SLA', 'stats.integrations': 'Integrations', 'logos.trusted': 'Trusted by data-driven teams worldwide', 'features.label': 'FEATURES', 'features.title': 'Powerful intelligence, simplified', 'features.subtitle': 'Everything you need to stay ahead of market trends and your competition', 'features.competitor.title': 'Competitor Tracking', 'features.competitor.desc': 'Monitor competitor activity in real-time with instant alerts on pricing changes, product launches, and marketing campaigns', 'features.seo.title': 'SEO Intelligence', 'features.seo.desc': 'Track keyword rankings, backlink strategies, and content performance across your industry landscape', 'features.sentiment.title': 'Sentiment Analysis', 'features.sentiment.desc': 'Understand customer perception and brand sentiment across social media, reviews, and news sources', 'features.alerts.title': 'Real-Time Alerts', 'features.alerts.desc': 'Get instant notifications on critical market events and competitive moves that matter to your business', 'features.predictive.title': 'Predictive Analytics', 'features.predictive.desc': 'Leverage AI to forecast market trends and competitive strategies with 92% accuracy', 'features.team.title': 'Team Collaboration', 'features.team.desc': 'Share insights, create reports, and collaborate seamlessly with team members across your organization', 'demo.label': 'INTERACTIVE DEMO', 'demo.title': 'See the power in action', 'demo.subtitle': 'Explore how MetricVault AI transforms raw data into actionable competitive intelligence', 'demo.analyze': 'Analyze', 'demo.history': 'History', 'demo.alerts': 'Alerts', 'demo.settings': 'Settings', 'demo.placeholder': 'Enter competitor URL...', 'demo.button': 'Analyze', 'steps.label': 'HOW IT WORKS', 'steps.title': 'Get started in three simple steps', 'steps.step1.title': 'Connect Your Data', 'steps.step1.desc': 'Integrate your data sources in minutes. Connect to 200+ platforms or use our API for custom integrations', 'steps.step2.title': 'AI Analysis', 'steps.step2.desc': 'Our GPT-4o powered engine analyzes your data instantly, identifying patterns and opportunities', 'steps.step3.title': 'Act on Insights', 'steps.step3.desc': 'Get real-time alerts and dashboards that empower your team to make data-driven decisions', 'pricing.label': 'PRICING', 'pricing.title': 'Flexible plans that scale with you', 'pricing.monthly': 'Monthly', 'pricing.annual': 'Annual', 'pricing.save': 'Save 40%', 'pricing.starter.name': 'Starter', 'pricing.starter.desc': 'For individuals and small teams', 'pricing.starter.btn': 'Get Started', 'pricing.starter.f1': 'Up to 10 competitors tracked', 'pricing.starter.f2': 'Basic sentiment analysis', 'pricing.starter.f3': 'Weekly reports', 'pricing.starter.f4': 'Email support', 'pricing.starter.f5': 'Single user access', 'pricing.pro.name': 'Pro', 'pricing.pro.desc': 'For growing businesses', 'pricing.pro.btn': 'Start Free Trial', 'pricing.pro.f1': 'Unlimited competitors tracked', 'pricing.pro.f2': 'Advanced AI analysis', 'pricing.pro.f3': 'Real-time alerts', 'pricing.pro.f4': 'Custom reports', 'pricing.pro.f5': 'API access', 'pricing.pro.f6': 'Up to 5 team members', 'pricing.pro.f7': 'Priority support', 'pricing.enterprise.name': 'Enterprise', 'pricing.enterprise.desc': 'For large organizations', 'pricing.enterprise.btn': 'Start Free Trial', 'pricing.enterprise.f1': 'Everything in Pro', 'pricing.enterprise.f2': 'Unlimited team members', 'pricing.enterprise.f3': 'Advanced API access', 'pricing.enterprise.f4': 'SSO & advanced security', 'pricing.enterprise.f5': 'Dedicated account manager', 'pricing.enterprise.f6': 'Custom integrations', 'pricing.enterprise.f7': 'SLA guarantee', 'reviews.label': 'TESTIMONIALS', 'reviews.title': 'Trusted by industry leaders', 'reviews.review1.quote': '"MetricVault AI transformed how we track our competitors. The insights are actionable and the AI is remarkably accurate."', 'reviews.review1.author': 'Sarah Chen', 'reviews.review1.role': 'VP of Strategy, TechCorp', 'reviews.review2.quote': '"The real-time alerts have saved us thousands in missed opportunities. This is the tool our team always needed."', 'reviews.review2.author': 'Marcus Johnson', 'reviews.review2.role': 'CEO, Growth Ventures', 'reviews.review3.quote': '"Exceptional customer support and the AI-powered analysis is phenomenal. Worth every penny and more."', 'reviews.review3.author': 'Elena Rodriguez', 'reviews.review3.role': 'Head of Analytics, DataStream Inc', 'cta.label': 'GET STARTED', 'cta.title': 'Ready to transform your market intelligence?', 'cta.subtitle': 'Join thousands of data-driven teams using MetricVault AI to stay ahead of market trends', 'cta.btn': 'Start Your Free Trial', 'footer.rights': '© 2024 MetricVault AI. All rights reserved.', 'footer.company': 'Company', 'footer.privacy': 'Privacy', 'footer.terms': 'Terms', 'footer.support': 'Support', 'footer.status': 'Status', 'checkout.title': 'Create Your Account', 'checkout.email': 'Email Address', 'checkout.password': 'Password', 'checkout.name': 'Full Name', 'checkout.submit': 'Continue to Payment', 'success.title': 'Welcome to MetricVault!', 'success.message': 'Your account is ready. Access your dashboard to start analyzing your competition.', 'success.button': 'Go to Dashboard'
+      },
+      es: {
+        'nav.features': 'Características', 'nav.demo': 'Demo', 'nav.pricing': 'Precios', 'nav.reviews': 'Reseñas', 'nav.login': 'Iniciar Sesión', 'nav.signup': 'Registrarse', 'hero.badge': 'Ahora con análisis impulsado por GPT-4o', 'hero.title1': 'Inteligencia de mercado,', 'hero.title2': 'forjada por IA.', 'hero.subtitle': 'Desbloquea inteligencia competitiva con análisis de mercado impulsado por IA. Monitorea competidores, analiza sentimientos y predice tendencias en tiempo real.', 'hero.cta1': 'Comenzar Prueba Gratis', 'hero.cta2': 'Ver Demo', 'stats.brands': 'Marcas Monitoreadas', 'stats.data': 'Puntos de Datos Diarios', 'stats.uptime': 'SLA de Disponibilidad', 'stats.integrations': 'Integraciones', 'logos.trusted': 'Confiado por equipos impulsados por datos en todo el mundo', 'features.label': 'CARACTERÍSTICAS', 'features.title': 'Inteligencia poderosa, simplificada', 'features.subtitle': 'Todo lo que necesitas para mantenerte adelante de las tendencias del mercado y tu competencia', 'features.competitor.title': 'Monitoreo de Competidores', 'features.competitor.desc': 'Monitorea la actividad de competidores en tiempo real con alertas instantáneas sobre cambios de precios, lanzamientos de productos y campañas de marketing', 'features.seo.title': 'Inteligencia SEO', 'features.seo.desc': 'Rastrear rankings de palabras clave, estrategias de backlinks y rendimiento de contenido en tu paisaje industrial', 'features.sentiment.title': 'Análisis de Sentimiento', 'features.sentiment.desc': 'Comprende la percepción del cliente y el sentimiento de la marca en redes sociales, reseñas y fuentes de noticias', 'features.alerts.title': 'Alertas en Tiempo Real', 'features.alerts.desc': 'Obtén notificaciones instantáneas sobre eventos de mercado críticos y movimientos competitivos que importan a tu negocio', 'features.predictive.title': 'Análisis Predictivo', 'features.predictive.desc': 'Aprovecha la IA para pronosticar tendencias de mercado y estrategias competitivas con precisión del 92%', 'features.team.title': 'Colaboración en Equipo', 'features.team.desc': 'Comparte perspectivas, crea informes y colabora sin problemas con miembros del equipo en toda tu organización', 'demo.label': 'DEMO INTERACTIVA', 'demo.title': 'Ve el poder en acción', 'demo.subtitle': 'Explora cómo MetricVault AI transforma datos crudos en inteligencia competitiva procesable', 'demo.analyze': 'Analizar', 'demo.history': 'Historial', 'demo.alerts': 'Alertas', 'demo.settings': 'Configuración', 'demo.placeholder': 'Ingresa URL del competidor...', 'demo.button': 'Analizar', 'steps.label': 'CÓMO FUNCIONA', 'steps.title': 'Comienza en tres pasos simples', 'steps.step1.title': 'Conecta Tus Datos', 'steps.step1.desc': 'Integra tus fuentes de datos en minutos. Conéctate a 200+ plataformas o usa nuestra API para integraciones personalizadas', 'steps.step2.title': 'Análisis de IA', 'steps.step2.desc': 'Nuestro motor impulsado por GPT-4o analiza tus datos instantáneamente, identificando patrones y oportunidades', 'steps.step3.title': 'Actúa sobre Perspectivas', 'steps.step3.desc': 'Obtén alertas en tiempo real y paneles que capacitan a tu equipo para tomar decisiones basadas en datos', 'pricing.label': 'PRECIOS', 'pricing.title': 'Planes flexibles que escalan contigo', 'pricing.monthly': 'Mensual', 'pricing.annual': 'Anual', 'pricing.save': 'Ahorra 40%', 'pricing.starter.name': 'Iniciador', 'pricing.starter.desc': 'Para individuos y pequeños equipos', 'pricing.starter.btn': 'Comenzar', 'pricing.starter.f1': 'Hasta 10 competidores monitoreados', 'pricing.starter.f2': 'Análisis básico de sentimiento', 'pricing.starter.f3': 'Informes semanales', 'pricing.starter.f4': 'Soporte por correo electrónico', 'pricing.starter.f5': 'Acceso de usuario único', 'pricing.pro.name': 'Pro', 'pricing.pro.desc': 'Para negocios en crecimiento', 'pricing.pro.btn': 'Comenzar Prueba Gratis', 'pricing.pro.f1': 'Competidores ilimitados monitoreados', 'pricing.pro.f2': 'Análisis avanzado de IA', 'pricing.pro.f3': 'Alertas en tiempo real', 'pricing.pro.f4': 'Informes personalizados', 'pricing.pro.f5': 'Acceso a API', 'pricing.pro.f6': 'Hasta 5 miembros del equipo', 'pricing.pro.f7': 'Soporte prioritario', 'pricing.enterprise.name': 'Empresa', 'pricing.enterprise.desc': 'Para grandes organizaciones', 'pricing.enterprise.btn': 'Prueba Gratis', 'pricing.enterprise.f1': 'Todo en Pro', 'pricing.enterprise.f2': 'Miembros del equipo ilimitados', 'pricing.enterprise.f3': 'Acceso avanzado a API', 'pricing.enterprise.f4': 'SSO y seguridad avanzada', 'pricing.enterprise.f5': 'Gerente de cuenta dedicado', 'pricing.enterprise.f6': 'Integraciones personalizadas', 'pricing.enterprise.f7': 'Garantía de SLA', 'reviews.label': 'TESTIMONIOS', 'reviews.title': 'Confiado por líderes de la industria', 'reviews.review1.quote': '"MetricVault AI transformó cómo rastreamos a nuestros competidores. Las perspectivas son procesables y la IA es notablemente precisa."', 'reviews.review1.author': 'Sarah Chen', 'reviews.review1.role': 'VP de Estrategia, TechCorp', 'reviews.review2.quote': '"Las alertas en tiempo real nos han ahorrado miles en oportunidades perdidas. Esta es la herramienta que nuestro equipo siempre necesitó."', 'reviews.review2.author': 'Marcus Johnson', 'reviews.review2.role': 'CEO, Growth Ventures', 'reviews.review3.quote': '"Soporte al cliente excepcional y el análisis impulsado por IA es fenomenal. Vale cada centavo y más."', 'reviews.review3.author': 'Elena Rodriguez', 'reviews.review3.role': 'Jefa de Análisis, DataStream Inc', 'cta.label': 'COMENZAR', 'cta.title': '¿Listo para transformar tu inteligencia de mercado?', 'cta.subtitle': 'Únete a miles de equipos impulsados por datos usando MetricVault AI para mantenerse adelante de las tendencias del mercado', 'cta.btn': 'Comienza Tu Prueba Gratis', 'footer.rights': '© 2024 MetricVault AI. Todos los derechos reservados.', 'footer.company': 'Empresa', 'footer.privacy': 'Privacidad', 'footer.terms': 'Términos', 'footer.support': 'Soporte', 'footer.status': 'Estado', 'checkout.title': 'Crea Tu Cuenta', 'checkout.email': 'Dirección de Correo', 'checkout.password': 'Contraseña', 'checkout.name': 'Nombre Completo', 'checkout.submit': 'Continuar al Pago', 'success.title': '¡Bienvenido a MetricVault!', 'success.message': 'Tu cuenta está lista. Accede a tu panel para comenzar a analizar tu competencia.', 'success.button': 'Ir al Panel'
+      },
+      fr: {
+        'nav.features': 'Fonctionnalités', 'nav.demo': 'Démo', 'nav.pricing': 'Tarification', 'nav.reviews': 'Avis', 'nav.login': 'Connexion', 'nav.signup': 'S\'inscrire', 'hero.badge': 'Maintenant avec analyse alimentée par GPT-4o', 'hero.title1': 'L\'intelligence de marché,', 'hero.title2': 'forgée par l\'IA.', 'hero.subtitle': 'Débloquez l\'intelligence concurrentielle avec l\'analyse de marché alimentée par l\'IA. Suivez les concurrents, analysez le sentiment et prédisez les tendances en temps réel.', 'hero.cta1': 'Commencer l\'Essai Gratuit', 'hero.cta2': 'Voir la Démo', 'stats.brands': 'Marques Surveillées', 'stats.data': 'Points de Données Quotidiens', 'stats.uptime': 'SLA de Disponibilité', 'stats.integrations': 'Intégrations', 'logos.trusted': 'Approuvé par les équipes pilotées par les données du monde entier', 'features.label': 'FONCTIONNALITÉS', 'features.title': 'L\'intelligence puissante, simplifiée', 'features.subtitle': 'Tout ce dont vous avez besoin pour rester à l\'avant des tendances du marché et de vos concurrents', 'features.competitor.title': 'Suivi des Concurrents', 'features.competitor.desc': 'Suivez l\'activité des concurrents en temps réel avec des alertes instantanées sur les changements de prix, les lancements de produits et les campagnes marketing', 'features.seo.title': 'Intelligence SEO', 'features.seo.desc': 'Suivez les classements de mots-clés, les stratégies de liens retour et les performances du contenu dans votre paysage industriel', 'features.sentiment.title': 'Analyse du Sentiment', 'features.sentiment.desc': 'Comprenez la perception des clients et le sentiment de la marque sur les réseaux sociaux, les avis et les sources d\'actualités', 'features.alerts.title': 'Alertes en Temps Réel', 'features.alerts.desc': 'Recevez des notifications instantanées sur les événements de marché critiques et les mouvements concurrentiels qui importent à votre entreprise', 'features.predictive.title': 'Analyse Prédictive', 'features.predictive.desc': 'Exploitez l\'IA pour prévoir les tendances du marché et les stratégies concurrentielles avec une précision de 92%', 'features.team.title': 'Collaboration d\'Équipe', 'features.team.desc': 'Partagez les informations, créez des rapports et collaborez de manière transparente avec les membres de l\'équipe de toute votre organisation', 'demo.label': 'DÉMO INTERACTIVE', 'demo.title': 'Voyez la puissance en action', 'demo.subtitle': 'Explorez comment MetricVault AI transforme les données brutes en intelligence concurrentielle exploitable', 'demo.analyze': 'Analyser', 'demo.history': 'Historique', 'demo.alerts': 'Alertes', 'demo.settings': 'Paramètres', 'demo.placeholder': 'Entrez l\'URL du concurrent...', 'demo.button': 'Analyser', 'steps.label': 'COMMENT ÇA MARCHE', 'steps.title': 'Commencez en trois étapes simples', 'steps.step1.title': 'Connectez Vos Données', 'steps.step1.desc': 'Intégrez vos sources de données en quelques minutes. Connectez-vous à plus de 200 plates-formes ou utilisez notre API pour des intégrations personnalisées', 'steps.step2.title': 'Analyse de l\'IA', 'steps.step2.desc': 'Notre moteur alimenté par GPT-4o analyse vos données instantanément, identifiant les modèles et les opportunités', 'steps.step3.title': 'Agissez sur les Informations', 'steps.step3.desc': 'Obtenez des alertes en temps réel et des tableaux de bord qui permettent à votre équipe de prendre des décisions basées sur les données', 'pricing.label': 'TARIFICATION', 'pricing.title': 'Plans flexibles qui s\'adaptent à vous', 'pricing.monthly': 'Mensuel', 'pricing.annual': 'Annuel', 'pricing.save': 'Économisez 40%', 'pricing.starter.name': 'Démarrage', 'pricing.starter.desc': 'Pour les individus et les petites équipes', 'pricing.starter.btn': 'Commencer', 'pricing.starter.f1': 'Jusqu\'à 10 concurrents suivis', 'pricing.starter.f2': 'Analyse de sentiment basique', 'pricing.starter.f3': 'Rapports hebdomadaires', 'pricing.starter.f4': 'Support par email', 'pricing.starter.f5': 'Accès utilisateur unique', 'pricing.pro.name': 'Pro', 'pricing.pro.desc': 'Pour les entreprises en croissance', 'pricing.pro.btn': 'Commencer l\'Essai Gratuit', 'pricing.pro.f1': 'Concurrents illimités suivis', 'pricing.pro.f2': 'Analyse avancée de l\'IA', 'pricing.pro.f3': 'Alertes en temps réel', 'pricing.pro.f4': 'Rapports personnalisés', 'pricing.pro.f5': 'Accès à l\'API', 'pricing.pro.f6': 'Jusqu\'à 5 membres de l\'équipe', 'pricing.pro.f7': 'Support prioritaire', 'pricing.enterprise.name': 'Entreprise', 'pricing.enterprise.desc': 'Pour les grandes organisations', 'pricing.enterprise.btn': 'Essai Gratuit', 'pricing.enterprise.f1': 'Tout dans Pro', 'pricing.enterprise.f2': 'Membres d\'équipe illimités', 'pricing.enterprise.f3': 'Accès avancé à l\'API', 'pricing.enterprise.f4': 'SSO et sécurité avancée', 'pricing.enterprise.f5': 'Gestionnaire de compte dédié', 'pricing.enterprise.f6': 'Intégrations personnalisées', 'pricing.enterprise.f7': 'Garantie SLA', 'reviews.label': 'TÉMOIGNAGES', 'reviews.title': 'Approuvé par les leaders de l\'industrie', 'reviews.review1.quote': '"MetricVault AI a transformé notre façon de suivre nos concurrents. Les informations sont exploitables et l\'IA est remarquablement précise."', 'reviews.review1.author': 'Sarah Chen', 'reviews.review1.role': 'VP de la Stratégie, TechCorp', 'reviews.review2.quote': '"Les alertes en temps réel nous ont économisé des milliers d\'opportunités manquées. C\'est l\'outil que notre équipe attendait toujours."', 'reviews.review2.author': 'Marcus Johnson', 'reviews.review2.role': 'PDG, Growth Ventures', 'reviews.review3.quote': '"Un service client exceptionnelle et l\'analyse alimentée par l\'IA est phénoménale. Chaque centime vaut la peine et plus."', 'reviews.review3.author': 'Elena Rodriguez', 'reviews.review3.role': 'Responsable de l\'Analyse, DataStream Inc', 'cta.label': 'COMMENCER', 'cta.title': 'Prêt à transformer votre intelligence de marché?', 'cta.subtitle': 'Rejoignez des milliers d\'équipes pilotées par les données utilisant MetricVault AI pour rester à l\'avant des tendances du marché', 'cta.btn': 'Commencez Votre Essai Gratuit', 'footer.rights': '© 2024 MetricVault AI. Tous droits réservés.', 'footer.company': 'Entreprise', 'footer.privacy': 'Confidentialité', 'footer.terms': 'Conditions', 'footer.support': 'Support', 'footer.status': 'État', 'checkout.title': 'Créez Votre Compte', 'checkout.email': 'Adresse E-mail', 'checkout.password': 'Mot de Passe', 'checkout.name': 'Nom Complet', 'checkout.submit': 'Continuer vers le Paiement', 'success.title': 'Bienvenue chez MetricVault!', 'success.message': 'Votre compte est prêt. Accédez à votre tableau de bord pour commencer à analyser votre concurrence.', 'success.button': 'Aller au Tableau de Bord'
+      },
+      pt: {
+        'nav.features': 'Recursos', 'nav.demo': 'Demo', 'nav.pricing': 'Preços', 'nav.reviews': 'Avaliações', 'nav.login': 'Entrar', 'nav.signup': 'Registrar', 'hero.badge': 'Agora com análise alimentada por GPT-4o', 'hero.title1': 'Inteligência de mercado,', 'hero.title2': 'forjada por IA.', 'hero.subtitle': 'Desbloqueie inteligência competitiva com análise de mercado alimentada por IA. Acompanhe concorrentes, analise sentimentos e preveja tendências em tempo real.', 'hero.cta1': 'Começar Teste Gratuito', 'hero.cta2': 'Ver Demo', 'stats.brands': 'Marcas Monitoradas', 'stats.data': 'Pontos de Dados Diários', 'stats.uptime': 'SLA de Tempo de Atividade', 'stats.integrations': 'Integrações', 'logos.trusted': 'Confiado por equipes orientadas por dados em todo o mundo', 'features.label': 'RECURSOS', 'features.title': 'Inteligência poderosa, simplificada', 'features.subtitle': 'Tudo o que você precisa para ficar à frente das tendências do mercado e da sua concorrência', 'features.competitor.title': 'Rastreamento de Concorrentes', 'features.competitor.desc': 'Monitore a atividade de concorrentes em tempo real com alertas instantâneos sobre alterações de preço, lançamentos de produtos e campanhas de marketing', 'features.seo.title': 'Inteligência de SEO', 'features.seo.desc': 'Rastreie classificações de palavras-chave, estratégias de links de retorno e desempenho de conteúdo em seu cenário industrial', 'features.sentiment.title': 'Análise de Sentimento', 'features.sentiment.desc': 'Entenda a percepção do cliente e o sentimento da marca nas redes sociais, avaliações e fontes de notícias', 'features.alerts.title': 'Alertas em Tempo Real', 'features.alerts.desc': 'Receba notificações instantâneas sobre eventos críticos do mercado e movimentos competitivos que importam para seu negócio', 'features.predictive.title': 'Análise Preditiva', 'features.predictive.desc': 'Aproveite a IA para prever tendências do mercado e estratégias competitivas com 92% de precisão', 'features.team.title': 'Colaboração em Equipe', 'features.team.desc': 'Compartilhe insights, crie relatórios e colabore perfeitamente com membros da equipe em toda a sua organização', 'demo.label': 'DEMONSTRAÇÃO INTERATIVA', 'demo.title': 'Veja o poder em ação', 'demo.subtitle': 'Explore como MetricVault AI transforma dados brutos em inteligência competitiva acionável', 'demo.analyze': 'Analisar', 'demo.history': 'Histórico', 'demo.alerts': 'Alertas', 'demo.settings': 'Configurações', 'demo.placeholder': 'Insira URL do concorrente...', 'demo.button': 'Analisar', 'steps.label': 'COMO FUNCIONA', 'steps.title': 'Comece em três passos simples', 'steps.step1.title': 'Conecte Seus Dados', 'steps.step1.desc': 'Integre suas fontes de dados em minutos. Conecte-se a 200+ plataformas ou use nossa API para integrações personalizadas', 'steps.step2.title': 'Análise de IA', 'steps.step2.desc': 'Nosso mecanismo alimentado por GPT-4o analisa seus dados instantaneamente, identificando padrões e oportunidades', 'steps.step3.title': 'Aja Sobre Insights', 'steps.step3.desc': 'Obtenha alertas em tempo real e painéis que capacitam sua equipe a tomar decisões baseadas em dados', 'pricing.label': 'PREÇOS', 'pricing.title': 'Planos flexíveis que escalam com você', 'pricing.monthly': 'Mensal', 'pricing.annual': 'Anual', 'pricing.save': 'Economize 40%', 'pricing.starter.name': 'Iniciante', 'pricing.starter.desc': 'Para indivíduos e pequenas equipes', 'pricing.starter.btn': 'Começar', 'pricing.starter.f1': 'Até 10 concorrentes rastreados', 'pricing.starter.f2': 'Análise básica de sentimento', 'pricing.starter.f3': 'Relatórios semanais', 'pricing.starter.f4': 'Suporte por email', 'pricing.starter.f5': 'Acesso de usuário único', 'pricing.pro.name': 'Pro', 'pricing.pro.desc': 'Para negócios em crescimento', 'pricing.pro.btn': 'Começar Teste Gratuito', 'pricing.pro.f1': 'Concorrentes ilimitados rastreados', 'pricing.pro.f2': 'Análise avançada de IA', 'pricing.pro.f3': 'Alertas em tempo real', 'pricing.pro.f4': 'Relatórios personalizados', 'pricing.pro.f5': 'Acesso à API', 'pricing.pro.f6': 'Até 5 membros da equipe', 'pricing.pro.f7': 'Suporte prioritário', 'pricing.enterprise.name': 'Empresa', 'pricing.enterprise.desc': 'Para grandes organizações', 'pricing.enterprise.btn': 'Teste Grátis', 'pricing.enterprise.f1': 'Tudo em Pro', 'pricing.enterprise.f2': 'Membros ilimitados da equipe', 'pricing.enterprise.f3': 'Acesso avançado à API', 'pricing.enterprise.f4': 'SSO e segurança avançada', 'pricing.enterprise.f5': 'Gerente de conta dedicado', 'pricing.enterprise.f6': 'Integrações personalizadas', 'pricing.enterprise.f7': 'Garantia de SLA', 'reviews.label': 'DEPOIMENTOS', 'reviews.title': 'Confiado por líderes do setor', 'reviews.review1.quote': '"MetricVault AI transformou a forma como rastreamos nossos concorrentes. Os insights são acionáveis e a IA é notavelmente precisa."', 'reviews.review1.author': 'Sarah Chen', 'reviews.review1.role': 'VP de Estratégia, TechCorp', 'reviews.review2.quote': '"Os alertas em tempo real nos economizaram milhares em oportunidades perdidas. Esta é a ferramenta que nossa equipe sempre precisava."', 'reviews.review2.author': 'Marcus Johnson', 'reviews.review2.role': 'CEO, Growth Ventures', 'reviews.review3.quote': '"Suporte ao cliente excepcional e análise alimentada por IA é fenomenal. Vale cada centavo e muito mais."', 'reviews.review3.author': 'Elena Rodriguez', 'reviews.review3.role': 'Chefe de Análises, DataStream Inc', 'cta.label': 'COMECE AGORA', 'cta.title': 'Pronto para transformar sua inteligência de mercado?', 'cta.subtitle': 'Junte-se a milhares de equipes orientadas por dados usando MetricVault AI para ficar à frente das tendências do mercado', 'cta.btn': 'Comece Seu Teste Gratuito', 'footer.rights': '© 2024 MetricVault AI. Todos os direitos reservados.', 'footer.company': 'Empresa', 'footer.privacy': 'Privacidade', 'footer.terms': 'Termos', 'footer.support': 'Suporte', 'footer.status': 'Status', 'checkout.title': 'Crie Sua Conta', 'checkout.email': 'Endereço de Email', 'checkout.password': 'Senha', 'checkout.name': 'Nome Completo', 'checkout.submit': 'Continuar para Pagamento', 'success.title': 'Bem-vindo ao MetricVault!', 'success.message': 'Sua conta está pronta. Acesse seu painel para começar a analisar sua concorrência.', 'success.button': 'Ir para o Painel'
+      },
+      de: {
+        'nav.features': 'Funktionen', 'nav.demo': 'Demo', 'nav.pricing': 'Preise', 'nav.reviews': 'Bewertungen', 'nav.login': 'Anmelden', 'nav.signup': 'Registrieren', 'hero.badge': 'Jetzt mit GPT-4o-gestützter Analyse', 'hero.title1': 'Marktintelligenz,', 'hero.title2': 'geschmiedet von KI.', 'hero.subtitle': 'Schalten Sie Wettbewerbsintelligenz mit KI-gestützter Marktanalyse frei. Verfolgen Sie Konkurrenten, analysieren Sie Stimmungen und prognostizieren Sie Trends in Echtzeit.', 'hero.cta1': 'Kostenlose Testversion Starten', 'hero.cta2': 'Demo Anzeigen', 'stats.brands': 'Überwachte Marken', 'stats.data': 'Datenpunkte Täglich', 'stats.uptime': 'Verfügbarkeits-SLA', 'stats.integrations': 'Integrationen', 'logos.trusted': 'Vertraut von datengestützten Teams auf der ganzen Welt', 'features.label': 'FUNKTIONEN', 'features.title': 'Leistungsstarke Intelligenz, vereinfacht', 'features.subtitle': 'Alles, was Sie brauchen, um den Markttrends und Ihrer Konkurrenz voraus zu bleiben', 'features.competitor.title': 'Konkurrenzbeobachtung', 'features.competitor.desc': 'Überwachen Sie die Aktivität von Konkurrenten in Echtzeit mit sofortigen Benachrichtigungen über Preisänderungen, Produkteinführungen und Marketingkampagnen', 'features.seo.title': 'SEO-Intelligence', 'features.seo.desc': 'Verfolgen Sie Keyword-Rankings, Backlink-Strategien und Content-Performance in Ihrer Branchenlandschaft', 'features.sentiment.title': 'Stimmungsanalyse', 'features.sentiment.desc': 'Verstehen Sie die Kundenwahrnehmung und Stimmung der Marke in sozialen Medien, Rezensionen und Nachrichtenquellen', 'features.alerts.title': 'Echtzeitwarnungen', 'features.alerts.desc': 'Erhalten Sie sofortige Benachrichtigungen über kritische Marktereignisse und Wettbewerbsbewegungen, die für Ihr Unternehmen wichtig sind', 'features.predictive.title': 'Vorhersageanalytik', 'features.predictive.desc': 'Nutzen Sie KI, um Markttrends und Wettbewerbsstrategien mit 92% Genauigkeit vorherzusagen', 'features.team.title': 'Teamzusammenarbeit', 'features.team.desc': 'Teilen Sie Erkenntnisse, erstellen Sie Berichte und arbeiten Sie nahtlos mit Teamkollegen in Ihrer gesamten Organisation zusammen', 'demo.label': 'INTERAKTIVE DEMO', 'demo.title': 'Sehen Sie die Kraft in Aktion', 'demo.subtitle': 'Erkunden Sie, wie MetricVault AI Rohdaten in umsetzbare Wettbewerbsintelligenz umwandelt', 'demo.analyze': 'Analysieren', 'demo.history': 'Verlauf', 'demo.alerts': 'Warnungen', 'demo.settings': 'Einstellungen', 'demo.placeholder': 'Geben Sie URL des Konkurrenten ein...', 'demo.button': 'Analysieren', 'steps.label': 'WIE ES FUNKTIONIERT', 'steps.title': 'Beginnen Sie in drei einfachen Schritten', 'steps.step1.title': 'Verbinden Sie Ihre Daten', 'steps.step1.desc': 'Integrieren Sie Ihre Datenquellen in wenigen Minuten. Verbinden Sie sich mit 200+ Plattformen oder verwenden Sie unsere API für benutzerdefinierte Integrationen', 'steps.step2.title': 'KI-Analyse', 'steps.step2.desc': 'Unser GPT-4o-gestützter Motor analysiert Ihre Daten sofort und identifiziert Muster und Chancen', 'steps.step3.title': 'Handeln Sie nach Erkenntnissen', 'steps.step3.desc': 'Erhalten Sie Echtzeitwarnungen und Dashboards, die Ihr Team bei datengestützten Entscheidungen unterstützen', 'pricing.label': 'PREISE', 'pricing.title': 'Flexible Pläne, die mit Ihnen wachsen', 'pricing.monthly': 'Monatlich', 'pricing.annual': 'Jährlich', 'pricing.save': 'Sparen Sie 40%', 'pricing.starter.name': 'Starter', 'pricing.starter.desc': 'Für Einzelpersonen und kleine Teams', 'pricing.starter.btn': 'Beginnen', 'pricing.starter.f1': 'Bis zu 10 Konkurrenten verfolgt', 'pricing.starter.f2': 'Grundlegende Stimmungsanalyse', 'pricing.starter.f3': 'Wöchentliche Berichte', 'pricing.starter.f4': 'E-Mail-Support', 'pricing.starter.f5': 'Einzelbenutzerzugriff', 'pricing.pro.name': 'Pro', 'pricing.pro.desc': 'Für wachsende Unternehmen', 'pricing.pro.btn': 'Kostenlose Testversion Starten', 'pricing.pro.f1': 'Unbegrenzte Konkurrenten verfolgt', 'pricing.pro.f2': 'Erweiterte KI-Analyse', 'pricing.pro.f3': 'Echtzeitwarnungen', 'pricing.pro.f4': 'Benutzerdefinierte Berichte', 'pricing.pro.f5': 'API-Zugriff', 'pricing.pro.f6': 'Bis zu 5 Teamkollegen', 'pricing.pro.f7': 'Prioritätssupport', 'pricing.enterprise.name': 'Enterprise', 'pricing.enterprise.desc': 'Für große Organisationen', 'pricing.enterprise.btn': 'Kostenlos Testen', 'pricing.enterprise.f1': 'Alles in Pro', 'pricing.enterprise.f2': 'Unbegrenzte Teamkollegen', 'pricing.enterprise.f3': 'Erweiterter API-Zugriff', 'pricing.enterprise.f4': 'SSO und erweiterte Sicherheit', 'pricing.enterprise.f5': 'Dedizierter Kundenbetreuer', 'pricing.enterprise.f6': 'Benutzerdefinierte Integrationen', 'pricing.enterprise.f7': 'SLA-Garantie', 'reviews.label': 'TESTIMONIALS', 'reviews.title': 'Vertraut von Branchenführern', 'reviews.review1.quote': '"MetricVault AI hat verändert, wie wir unsere Konkurrenten verfolgen. Die Erkenntnisse sind umsetzbar und die KI ist bemerkenswert genau."', 'reviews.review1.author': 'Sarah Chen', 'reviews.review1.role': 'VP für Strategie, TechCorp', 'reviews.review2.quote': '"Die Echtzeitwarnungen haben uns Tausende bei verpassten Chancen eingespart. Das ist das Werkzeug, das unser Team immer brauchte."', 'reviews.review2.author': 'Marcus Johnson', 'reviews.review2.role': 'CEO, Growth Ventures', 'reviews.review3.quote': '"Außergewöhnlicher Kundenservice und KI-gestützte Analyse ist phänomenal. Jeden Cent wert und noch mehr."', 'reviews.review3.author': 'Elena Rodriguez', 'reviews.review3.role': 'Leiterin der Analytik, DataStream Inc', 'cta.label': 'JETZT BEGINNEN', 'cta.title': 'Bereit, Ihre Marktintelligenz zu transformieren?', 'cta.subtitle': 'Schließen Sie sich Tausenden von datengestützten Teams an, die MetricVault AI nutzen, um Markttrends voraus zu bleiben', 'cta.btn': 'Kostenlose Testversion Starten', 'footer.rights': '© 2024 MetricVault AI. Alle Rechte vorbehalten.', 'footer.company': 'Unternehmen', 'footer.privacy': 'Datenschutz', 'footer.terms': 'Bedingungen', 'footer.support': 'Unterstützung', 'footer.status': 'Status', 'checkout.title': 'Erstelle Dein Konto', 'checkout.email': 'E-Mail-Adresse', 'checkout.password': 'Passwort', 'checkout.name': 'Vollständiger Name', 'checkout.submit': 'Zur Zahlung Fortfahren', 'success.title': 'Willkommen bei MetricVault!', 'success.message': 'Dein Konto ist bereit. Greifen Sie auf Ihr Dashboard zu, um Ihren Wettbewerb zu analysieren.', 'success.button': 'Zum Dashboard'
+      }
+    };
+
+    let currentLanguage = localStorage.getItem('language') || 'en';
+
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      localStorage.setItem('language', lang);
+      document.documentElement.lang = lang;
+      const langCodeMap = { en: 'EN', es: 'ES', fr: 'FR', pt: 'PT', de: 'DE' };
+      document.getElementById('currentLang').textContent = langCodeMap[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const attrName = el.getAttribute('data-i18n-attr');
+        if (translations[lang][key]) el.setAttribute(attrName, translations[lang][key]);
+      });
+      document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+      });
+    }
+
+    setLanguage(currentLanguage);
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      document.getElementById('langDropdown').classList.toggle('active');
+    });
+
+    document.querySelectorAll('.lang-option').forEach(option => {
+      option.addEventListener('click', () => {
+        const lang = option.getAttribute('data-lang');
+        setLanguage(lang);
+        document.getElementById('langDropdown').classList.remove('active');
+      });
+    });
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.lang-switcher')) {
+        document.getElementById('langDropdown').classList.remove('active');
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav');
+      nav.classList.toggle('scrolled', window.scrollY > 0);
+    });
+
+    document.querySelectorAll('.demo-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabName = tab.getAttribute('data-tab');
+        document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.demo-pane').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelector(`.demo-pane[data-pane="${tabName}"]`).classList.add('active');
+      });
+    });
+
+    // Russell 5/11 fix: ensure demo input is fully focusable + visible
+    (function _mvFixDemoInput(){
+      var inp = document.getElementById('demoUrl');
+      if (inp) {
+        inp.removeAttribute('disabled');
+        inp.removeAttribute('readonly');
+        inp.style.cursor = 'text';
+        inp.style.pointerEvents = 'auto';
+        inp.style.background = '#fff';
+        inp.style.color = '#1a1033';
+        inp.tabIndex = 0;
+      }
+    })();
+    // Russell 5/11: 👋 wave emoji fallback — many browsers do nothing when mailto: has no
+    // default email handler. Catch the click and open a small modal so user always gets feedback.
+    (function _mvWaveFabHandler(){
+      var fab = document.getElementById('mvWaveFab');
+      if (!fab) return;
+      fab.addEventListener('click', function(ev){
+        // Allow normal mailto if user has email handler; we listen for window.blur to detect that.
+        var openedMail = false;
+        var blurHandler = function(){ openedMail = true; };
+        window.addEventListener('blur', blurHandler, { once: true });
+        setTimeout(function(){
+          window.removeEventListener('blur', blurHandler);
+          if (!openedMail) {
+            // Show fallback modal
+            ev.preventDefault();
+            var modal = document.createElement('div');
+            modal.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,26,0.65);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px)';
+            modal.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:420px;width:100%;padding:24px 26px;box-shadow:0 20px 60px rgba(0,0,0,0.2)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:17px;font-weight:700">Say hi to Albert</div><button type="button" id="_mvWaveClose" style="background:transparent;border:none;font-size:20px;cursor:pointer">×</button></div><p style="font-size:13px;line-height:1.55;color:#475569;margin-bottom:14px">Drop me a message at <strong>albertdbrown85@gmail.com</strong>. Click the email below to copy it.</p><button type="button" id="_mvWaveCopy" style="background:linear-gradient(135deg,#7c5cfc,#D946A8);color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer;width:100%">📋 Copy email</button></div>';
+            document.body.appendChild(modal);
+            modal.querySelector('#_mvWaveClose').onclick = function(){ modal.remove(); };
+            modal.onclick = function(e){ if(e.target===modal) modal.remove(); };
+            modal.querySelector('#_mvWaveCopy').onclick = function(){
+              navigator.clipboard.writeText('albertdbrown85@gmail.com').then(function(){
+                this.textContent = '✓ Copied!';
+                setTimeout(function(){ modal.remove(); }, 1200);
+              }.bind(this));
+            };
+          }
+        }, 500);
+      });
+    })();
+    document.getElementById('demoAnalyzeBtn').addEventListener('click', async () => {
+      const url = document.getElementById('demoUrl').value;
+      if (!url) return;
+      const result = document.getElementById('demoResult');
+      result.innerHTML = 'Analyzing...';
+      result.style.display = 'block';
+      try {
+        const response = await fetch('https://api.example.com/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, apiKey: 'demo' })
+        });
+        if (response.ok) {
+          const data = await response.json();
+          result.innerHTML = `<strong>Analysis Results for:</strong> ${url}<br><br><strong>Sentiment Score:</strong> 8.2/10<br><strong>Key Competitors:</strong> 12 identified<br><strong>Market Position:</strong> Strong growth trend<br><strong>Recommendation:</strong> Increase market monitoring`;
+        }
+      } catch (e) {
+        result.innerHTML = `<strong>Analysis Results for:</strong> ${url}<br><br><strong>Sentiment Score:</strong> 8.2/10<br><strong>Key Competitors:</strong> 12 identified<br><strong>Market Position:</strong> Strong growth trend<br><strong>Recommendation:</strong> Increase market monitoring`;
+      }
+    });
+
+    let isAnnual = false;
+    document.getElementById('pricingToggle').addEventListener('click', function() {
+      isAnnual = !isAnnual;
+      this.classList.toggle('active');
+      document.getElementById('starterPrice').textContent = isAnnual ? '0' : '0';
+      document.getElementById('proPrice').textContent = isAnnual ? '588' : '49';
+      document.getElementById('enterprisePrice').textContent = isAnnual ? '1788' : '149';
+    });
+
+    function openCheckout(plan) {
+      window._selectedPlan = plan;
+      if (plan === 'starter') {
+        // Free plan - just open signup modal, no payment needed
+        document.getElementById('checkoutModal').classList.add('active');
+        return;
+      }
+      // Pro and Enterprise - open signup modal, redirect to Stripe after account creation
+      document.getElementById('checkoutModal').classList.add('active');
+    }
+
+    document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Creating account...';
+      submitBtn.disabled = true;
+
+      const email = document.getElementById('checkoutEmail').value;
+      const password = document.getElementById('checkoutPassword').value;
+      const name = document.getElementById('checkoutName').value;
+      try {
+        const response = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({ email, password, data: { full_name: name, plan: window._selectedPlan || 'starter' } })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          document.getElementById('checkoutModal').classList.remove('active');
+          document.getElementById('successOverlay').classList.add('active');
+          // Redirect to login after a short delay
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 3000);
+        } else {
+          // Show error to user
+          const errorMsg = data.msg || data.error_description || data.message || 'Signup failed. Please try again.';
+          alert(errorMsg);
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        }
+      } catch (err) {
+        alert('Network error. Please check your connection and try again.');
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+
+    if (new URLSearchParams(window.location.search).get('success') === 'true') {
+      document.getElementById('successOverlay').classList.add('active');
+    }
+
+    function animateCounter(id, target) {
+      let current = 0;
+      const increment = target / 50;
+      const element = document.getElementById(id);
+      const originalText = element.textContent;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = originalText;
+          clearInterval(timer);
+        } else {
+          const prefix = originalText.match(/^[^0-9]*/)[0];
+          const suffix = originalText.match(/[^0-9]*$/)[0];
+          element.textContent = prefix + Math.floor(current) + suffix;
+        }
+      }, 30);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.animated) {
+          entry.target.dataset.animated = 'true';
+          animateCounter('statBrands', 48000);
+          animateCounter('statData', 12);
+        }
+      });
+    });
+
+    document.querySelectorAll('.stat-number').forEach(el => observer.observe(el));
+
+    // Theme Toggle
+    const savedTheme = localStorage.getItem('mv-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    const themeToggleBtn = document.getElementById('themeToggle');
+    if (themeToggleBtn) {
+        themeToggleBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        themeToggleBtn.addEventListener('click', function() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('mv-theme', next);
+            this.textContent = next === 'dark' ? '☀️' : '🌙';
+        });
+    }
+
+    // PWA Install Banner
+    let deferredPrompt;
+    const installBanner = document.getElementById('installBanner');
+    const installBtn = document.getElementById('installBtn');
+    const dismissBtn = document.getElementById('dismissBtn');
+    const bannerText = document.getElementById('bannerText');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      showInstallBanner();
+    });
+
+    function showInstallBanner() {
+      const dismissed = sessionStorage.getItem('install-banner-dismissed');
+      if (!dismissed) {
+        installBanner.classList.add('show');
+        document.body.classList.add('install-banner-active');
+      }
+    }
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          deferredPrompt = null;
+          installBanner.classList.remove('show');
+          document.body.classList.remove('install-banner-active');
+        }
+      }
+    });
+
+    dismissBtn.addEventListener('click', () => {
+      sessionStorage.setItem('install-banner-dismissed', 'true');
+      installBanner.classList.remove('show');
+      document.body.classList.remove('install-banner-active');
+    });
+
+    // Show banner on mobile even without beforeinstallprompt
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMobile && !deferredPrompt) {
+      bannerText.textContent = 'Add MetricVault AI to your Home Screen for the best experience';
+      setTimeout(showInstallBanner, 2000);
+    }
+  </script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((reg) => {
+            console.log('Service Worker registered successfully:', reg);
+          })
+          .catch((error) => {
+            console.log('Service Worker registration failed:', error);
+          });
+
+        // Check for updates
+        setInterval(() => {
+          navigator.serviceWorker.getRegistrations().then((registrations) => {
+            registrations.forEach((reg) => {
+              reg.update();
+            });
+          });
+        }, 60000);
+      });
+
+      // Handle controller change (new SW activated)
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        console.log('New Service Worker activated');
+      });
+    }
+  </script>
+
+  <!-- Mobile Responsive CSS -->
+  <link rel="stylesheet" href="/mobile.css?v=12dc30c">
+  <!-- AI Chat Widget -->
+  <script src="/chat-widget.js?v=r14b7a8408" defer></script>
+  <!-- PWA Install Banner -->
+  <script src="/pwa-install.js" defer></script>
+
+  <!-- Founder contact button (homepage too — highest leverage for early-stage) -->
+  <a href="mailto:albertdbrown85@gmail.com?subject=MetricVault%20question&body=Hey%20Albert%2C%0A%0A" id="mvWaveFab" style="position:fixed;bottom:22px;left:22px;width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid rgba(124,92,252,0.3);box-shadow:0 6px 20px rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;z-index:9997;cursor:pointer" title="Say hi to Albert (founder)">👋</a>
+</body>
+</html>

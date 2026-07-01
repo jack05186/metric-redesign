@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/free/*",
+    "/blog.html",
+    "/favicon.ico",
+    "/favicon.png",
+    "/favicon-16x16.png",
+    "/favicon-32x32.png",
+    "/apple-touch-icon.png",
+    "/og-image.png",
+    "/logo-dark.png",
+    "/logo-light.png",
+    "/icon-192.png",
+    "/icon-192.svg",
+    "/icon-512.png",
+    "/icon-512.svg",
+    "/manifest.json"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "MetricVault AI",
+  "short_name": "MetricVault",
+  "description": "AI-Powered Business Intelligence & Analytics",
+  "start_url": "/dashboard.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080014",
+  "theme_color": "#7c5cfc",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "analytics"]
+}

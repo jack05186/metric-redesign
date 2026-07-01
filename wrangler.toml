@@ -1,0 +1,46 @@
+name = "metricvaultai"
+main = "_worker.js"
+compatibility_date = "2024-01-01"
+account_id = "c7b19ed6e3368e4dd160acd1bdae47aa"
+
+# Preserve existing env vars (OPENAI_API_KEY, SUPABASE_*, STRIPE_*, etc.)
+# set via the Cloudflare dashboard. Without this flag, wrangler deploy
+# would clear any vars not declared in this file.
+keep_vars = true
+
+# Don't expose a public workers.dev URL — the production site is served
+# through the Pages project on the custom domain. Keeping workers.dev
+# enabled would leak any static file placed in the assets bundle.
+workers_dev = false
+preview_urls = false
+
+# Static assets (HTML, CSS, JS, images) served via env.ASSETS.
+# Wrangler bundles everything in this directory EXCEPT files listed in
+# .assetsignore. The Worker in _worker.js intercepts all requests and
+# falls through to env.ASSETS.fetch() for static files.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+# Observability stays on so we can debug issues after deploys.
+[observability]
+enabled = true
+
+# D1 database for Competitor Monitor (6-hour change tracking).
+# Stores monitored URLs, periodic snapshots, and detected change events.
+[[d1_databases]]
+binding = "MONITOR_DB"
+database_name = "metricvault-monitor"
+database_id = "91cb3504-650c-4633-9e25-fc4c07a95698"
+
+# Cron trigger — runs the competitor-monitoring job every 6 hours.
+# Cloudflare uses standard cron syntax (UTC). "0 */6 * * *" = 00:00, 06:00,
+# 12:00, 18:00 UTC.
+[triggers]
+crons = ["0 */6 * * *"]
+
+# KV cache for /api/extension/quickview — caches DataForSEO responses for 24h to make
+# the SERP-badge experience instant for repeat lookups (and to control DataForSEO costs).
+[[kv_namespaces]]
+binding = "QUICKVIEW_CACHE"
+id = "08fb0f9f15d7424bbf4d672b7b491814"

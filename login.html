@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0b0820">
+    <title>MetricVault AI — Sign In</title>
+<!-- mvLoginRedeploy: 1781301914 build v10 — Joseph dark redesign (grid bg, secure pill, gradient hero) -->
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/icon-192.svg">
+    <link rel="apple-touch-icon" href="/icon-192.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            /* v420: match homepage near-black bg (rgb(5,2,14) = #05020e) */
+            --bg:#05020e;--bg-2:#0a0418;
+            --grid:rgba(124,92,252,0.035);
+            --surface:rgba(255,255,255,0.03);
+            --border:rgba(255,255,255,0.08);--border-strong:rgba(255,255,255,0.12);
+            --text:#ffffff;--text-2:rgba(255,255,255,0.78);--text-3:rgba(255,255,255,0.55);
+            --purple:#7c5cfc;--pink:#D946A8;--pink-bright:#ff6fb0;--cyan:#22d3ee;
+            --gradient:linear-gradient(135deg,#9d4dff 0%,#7c5cfc 45%,#ff6fb0 100%);
+            --gradient-flat:linear-gradient(90deg,#7c5cfc,#D946A8);
+            --radius-lg:18px;--radius:12px;--radius-sm:8px;
+            --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+            --font-serif:'Fraunces',Georgia,serif;
+        }
+        *,*::before,*::after{box-sizing:border-box;}
+        html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);
+            -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100vh;line-height:1.55;overflow-x:clip;}
+        body{background:
+            radial-gradient(1100px 700px at 20% -10%,rgba(124,92,252,0.18),transparent 65%),
+            radial-gradient(900px 600px at 100% 100%,rgba(217,70,168,0.12),transparent 65%),
+            linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+            position:relative;overflow-x:hidden;}
+        body::before{content:'';position:fixed;inset:0;
+            background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+            background-size:48px 48px;pointer-events:none;opacity:0.7;z-index:0;}
+        a{color:var(--pink);text-decoration:none;transition:color 0.18s ease,opacity 0.18s ease;}
+        a:hover{color:var(--pink-bright);}
+        button{font-family:inherit;cursor:pointer;}
+
+        .install-banner{display:none;position:fixed;top:0;left:0;right:0;z-index:100;
+            background:linear-gradient(135deg,rgba(124,92,252,0.18),rgba(217,70,168,0.18));
+            backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+            border-bottom:1px solid var(--border);padding:11px 18px;align-items:center;justify-content:center;
+            gap:16px;font-size:13px;color:var(--text);}
+        .install-banner.show{display:flex;}
+        .install-banner-text{flex:1;max-width:720px;}
+        .install-banner-actions{display:flex;gap:8px;align-items:center;}
+        .install-btn{background:var(--gradient);color:#fff;border:0;padding:6px 14px;border-radius:999px;font-weight:700;font-size:12.5px;}
+        .install-close{background:rgba(255,255,255,0.08);color:var(--text-2);border:0;width:26px;height:26px;border-radius:50%;font-size:18px;line-height:1;}
+
+        .page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;}
+        .page-header{display:flex;align-items:center;justify-content:space-between;padding:22px 32px;max-width:1280px;margin:0 auto;width:100%;}
+        .logo{display:inline-flex;align-items:center;text-decoration:none;color:var(--text);}
+        .logo-img{height:32px;width:auto;display:block;filter:drop-shadow(0 4px 14px rgba(217,70,168,0.25));}
+
+        .lang{position:relative;}
+        .lang-trigger{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);
+            border:1px solid var(--border);border-radius:999px;color:var(--text);padding:8px 14px;font-size:13px;font-weight:600;
+            transition:background 0.18s ease,border-color 0.18s ease;}
+        .lang-trigger:hover{background:rgba(255,255,255,0.06);border-color:var(--border-strong);}
+        .lang-flag{font-size:15px;line-height:1;display:inline-flex;align-items:center;} .lang-flag img{display:block;border-radius:2px;}
+        .lang-caret{width:10px;height:10px;transition:transform 0.18s ease;opacity:0.7;}
+        .lang.open .lang-caret{transform:rotate(180deg);}
+        .lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;padding:8px;
+            background:rgba(15,11,35,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+            border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 20px 50px -12px rgba(0,0,0,0.7);
+            opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0.18s;z-index:60;}
+        .lang.open .lang-menu{opacity:1;visibility:visible;transform:translateY(0);}
+        .lang-option{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;color:var(--text-2);
+            padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:500;text-align:left;cursor:pointer;
+            transition:background 0.15s ease,color 0.15s ease;}
+        .lang-option:hover,.lang-option.active{background:rgba(124,92,252,0.14);color:var(--text);}
+
+        .card-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 24px 60px;}
+        .card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:20px;}
+        /* v421: slightly smaller pill to match Joseph's mockup letters */
+        .secure-pill{align-self:center;display:inline-flex;align-items:center;gap:6px;
+            background:rgba(125,211,252,0.06);border:1px solid rgba(125,211,252,0.22);color:#7dd3fc;
+            font-size:9.5px;font-weight:600;letter-spacing:0.20em;text-transform:uppercase;padding:5px 12px;border-radius:999px;}
+        .secure-dot{width:5px;height:5px;background:#7dd3fc;border-radius:50%;box-shadow:0 0 8px rgba(125,211,252,0.65);}
+        .card-heading{text-align:center;font-family:var(--font);font-size:clamp(26px,2.8vw,34px);line-height:1.12;font-weight:700;letter-spacing:-0.02em;color:var(--text);margin:4px 0 2px;}
+        .card-heading .accent{font-family:var(--font-serif);font-style:italic;font-weight:500;background:linear-gradient(135deg,#c89bff,#ff6fb0);-webkit-background-clip:text;background-clip:text;color:transparent;}
+        .card-subtitle{text-align:center;color:var(--text-3);font-size:13.5px;margin:0 0 10px;}
+
+        .tab-switcher{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,0.03);
+            border:1px solid var(--border);border-radius:var(--radius);padding:5px;gap:4px;}
+        .tab-button{background:transparent;border:0;color:var(--text-2);font-size:13.5px;font-weight:600;
+            padding:10px 14px;border-radius:9px;transition:background 0.2s ease,color 0.2s ease,box-shadow 0.2s ease;cursor:pointer;}
+        .tab-button.active{background:var(--gradient-flat);color:#fff;box-shadow:0 6px 16px -4px rgba(124,92,252,0.5);}
+
+        .message-area{display:none;}
+        .message-area.show{display:block;}
+        .message{padding:11px 14px;border-radius:10px;font-size:13px;font-weight:500;line-height:1.45;}
+        .message.success{background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.25);color:#6ee7b7;}
+        .message.error{background:rgba(239,68,68,0.10);border:1px solid rgba(239,68,68,0.30);color:#fca5a5;}
+        .message.info{background:rgba(34,211,238,0.10);border:1px solid rgba(34,211,238,0.25);color:#67e8f9;}
+
+        .form-container{display:none;flex-direction:column;gap:14px;}
+        .form-container.active{display:flex;}
+        .signin-inputs,.signup-inputs{display:flex;flex-direction:column;gap:14px;}
+        .form-container label{display:block;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:7px;letter-spacing:0.01em;}
+        .input-wrap{position:relative;}
+        .form-container input{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);
+            color:var(--text);font-family:inherit;font-size:14px;padding:12px 14px;border-radius:var(--radius);outline:none;
+            transition:background 0.18s ease,border-color 0.18s ease,box-shadow 0.18s ease;}
+        .form-container input:focus{background:rgba(255,255,255,0.05);border-color:var(--purple);box-shadow:0 0 0 4px rgba(124,92,252,0.12);}
+        .form-container input::placeholder{color:var(--text-3);}
+        .password-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;
+            color:var(--text-3);width:32px;height:32px;display:grid;place-items:center;border-radius:7px;
+            transition:background 0.15s ease,color 0.15s ease;}
+        .password-toggle:hover{background:rgba(255,255,255,0.05);color:var(--text-2);}
+
+        .forgot-password{text-align:right;font-size:13px;font-weight:600;}
+        .forgot-password a{color:#c89bff;}
+        .forgot-password a:hover{color:#dfb8ff;}
+
+        .submit-button{width:100%;background:var(--gradient-flat);color:#fff;border:0;padding:13px 18px;
+            border-radius:var(--radius);font-weight:700;font-size:14.5px;letter-spacing:0.01em;cursor:pointer;
+            transition:transform 0.15s ease,box-shadow 0.2s ease,filter 0.2s ease;
+            box-shadow:0 10px 24px -8px rgba(124,92,252,0.6);}
+        .submit-button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(217,70,168,0.7);filter:brightness(1.05);}
+        .submit-button:active:not(:disabled){transform:translateY(0);}
+        .submit-button:disabled{opacity:0.65;cursor:not-allowed;}
+
+        .loading-spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);
+            border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;}
+        @keyframes spin{to{transform:rotate(360deg);}}
+
+        .divider{display:flex;align-items:center;gap:14px;margin:4px 0;}
+        .divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border-strong),transparent);}
+        .divider-text{font-size:12px;color:var(--text-3);font-weight:500;letter-spacing:0.02em;}
+
+        .social-buttons{display:flex;flex-direction:column;gap:10px;}
+        .social-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+            background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--text);
+            padding:13px 18px;border-radius:var(--radius);font-size:14px;font-weight:600;
+            transition:background 0.18s ease,border-color 0.18s ease;}
+        .social-button:hover{background:rgba(255,255,255,0.06);border-color:var(--border-strong);}
+        .social-button svg{flex-shrink:0;}
+
+        .bottom-link{text-align:center;font-size:13.5px;color:var(--text-3);margin-top:4px;}
+        .bottom-link a{font-weight:600;color:#c89bff;}
+        .bottom-link a:hover{color:#dfb8ff;}
+
+        .reset-card{display:none;flex-direction:column;gap:14px;}
+        .reset-card.show{display:flex;}
+        .reset-card h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-0.01em;}
+        .reset-card .subtitle{color:var(--text-3);margin:0 0 8px;}
+        .form-group label{display:block;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:7px;}
+        .form-group input{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--text);
+            padding:13px 15px;border-radius:var(--radius);font-size:14.5px;outline:none;}
+        .form-group input:focus{border-color:var(--purple);box-shadow:0 0 0 4px rgba(124,92,252,0.12);}
+        .auth-button{width:100%;background:var(--gradient-flat);color:#fff;border:0;padding:14px 18px;
+            border-radius:var(--radius);font-weight:700;font-size:14.5px;}
+
+        @media (max-width:480px){
+            .page-header{padding:18px 18px;}
+            .card-heading{font-size:34px;}
+            .lang-trigger{padding:7px 11px;font-size:12.5px;}
+            .lang-menu{min-width:200px;right:-8px;}
+        }
+
+        /* Joseph mockup parity: hide app chrome that doesn't belong on /login */
+        .install-banner, #installBanner { display:none !important; }
+
+        /* Joseph mockup parity — hide anything pwa or chatbot related */
+        .install-banner, #installBanner,
+        .pwa-install-banner, .pwa-banner-content, [class*="pwa-install"],
+        .mva-ping, [class*="mva-chat"], [class*="mva-bot"],
+        .chat-fab, #chatFab, #chat-widget, .chat-widget-fab,
+        [class*="chat-widget"], [id*="chatbot-fab"], [class*="chatbot-fab"] {
+            display: none !important;
+            visibility: hidden !important;
+        }
+        body.install-banner-active { padding-top: 0 !important; }
+    </style>
+</head>
+<body>
+    <div id="installBanner" class="install-banner" style="display:none !important" aria-hidden="true">
+        <div class="install-banner-text" id="bannerText">Get the MetricVault AI App — Install for the best experience</div>
+        <div class="install-banner-actions">
+            <button class="install-btn" id="installBtn">Install</button>
+            <button class="install-close" id="dismissBtn">&times;</button>
+        </div>
+    </div>
+
+    <div class="page">
+        <header class="page-header">
+            <a href="/" class="logo" title="MetricVault AI" aria-label="MetricVault AI">
+                <img src="/logo-dark.png?v=login1" alt="MetricVault AI" class="logo-img" />
+            </a>
+            <div class="lang" id="langDropdownWrap">
+                <button class="lang-trigger" id="langButton" aria-haspopup="true" aria-expanded="false">
+                    <span class="lang-flag" id="langFlag"><img src="https://flagcdn.com/20x15/us.png" srcset="https://flagcdn.com/40x30/us.png 2x" alt="" width="20" height="15" /></span>
+                    <span id="langCode" style="color:#fff">EN</span>
+                    <svg class="lang-caret" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                        <path d="M1.5 1.5l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="lang-menu" id="langDropdown" role="menu">
+                    <button class="lang-option active" data-lang="en" data-flag="🇺🇸" role="menuitem"><span class="lang-flag"><img src="https://flagcdn.com/20x15/us.png" srcset="https://flagcdn.com/40x30/us.png 2x" alt="" width="20" height="15" /></span> English</button>
+                    <button class="lang-option" data-lang="es" data-flag="🇪🇸" role="menuitem"><span class="lang-flag"><img src="https://flagcdn.com/20x15/es.png" srcset="https://flagcdn.com/40x30/es.png 2x" alt="" width="20" height="15" /></span> Español</button>
+                    <button class="lang-option" data-lang="fr" data-flag="🇫🇷" role="menuitem"><span class="lang-flag"><img src="https://flagcdn.com/20x15/fr.png" srcset="https://flagcdn.com/40x30/fr.png 2x" alt="" width="20" height="15" /></span> Français</button>
+                    <button class="lang-option" data-lang="pt" data-flag="🇧🇷" role="menuitem"><span class="lang-flag"><img src="https://flagcdn.com/20x15/br.png" srcset="https://flagcdn.com/40x30/br.png 2x" alt="" width="20" height="15" /></span> Português</button>
+                    <button class="lang-option" data-lang="de" data-flag="🇩🇪" role="menuitem"><span class="lang-flag"><img src="https://flagcdn.com/20x15/de.png" srcset="https://flagcdn.com/40x30/de.png 2x" alt="" width="20" height="15" /></span> Deutsch</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="card-wrap">
+            <div class="card" id="mainCard">
+                <span class="secure-pill"><span class="secure-dot"></span><span data-i18n="secure-sign-in">SECURE SIGN IN</span></span>
+                <h1 class="card-heading" id="cardHeading">
+                    <span data-i18n="welcome">Welcome </span><span class="accent" data-i18n="welcome-back-accent">back.</span>
+                </h1>
+                <p class="card-subtitle" id="cardSubtitle" data-i18n="signin-subtitle">Sign in to your account to continue.</p>
+
+                <div class="tab-switcher">
+                    <button class="tab-button active" id="signinTab" data-i18n="signin-tab">Sign In</button>
+                    <button class="tab-button" id="signupTab" data-i18n="signup-tab">Sign Up</button>
+                </div>
+
+                <div id="messageArea" class="message-area"><div id="message" class="message"></div></div>
+
+                <div class="form-container active" id="signinForm">
+                    <div class="signin-inputs">
+                        <div>
+                            <label for="signinEmail" data-i18n="email-label">Email Address</label>
+                            <div class="input-wrap">
+                                <input type="email" id="signinEmail" placeholder="you@example.com" data-i18n="*email-placeholder" autocomplete="email">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="signinPassword" data-i18n="password-label">Password</label>
+                            <div class="input-wrap">
+                                <input type="password" id="signinPassword" placeholder="••••••••" data-i18n="*password-placeholder" autocomplete="current-password">
+                                <button type="button" class="password-toggle" data-toggle-target="signinPassword" aria-label="Show password">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="forgot-password"><a href="#" id="forgotLink" data-i18n="forgot-password">Forgot password?</a></div>
+                    <button class="submit-button" id="signinButton" data-i18n="signin-button">Sign In</button>
+                </div>
+
+                <div class="form-container" id="signupForm">
+                    <div class="signup-inputs">
+                        <div>
+                            <label for="signupName" data-i18n="fullname-label">Full Name</label>
+                            <input type="text" id="signupName" placeholder="John Doe" data-i18n="*fullname-placeholder" autocomplete="name">
+                        </div>
+                        <div>
+                            <label for="signupEmail" data-i18n="email-label">Email Address</label>
+                            <input type="email" id="signupEmail" placeholder="you@example.com" data-i18n="*email-placeholder" autocomplete="email">
+                        </div>
+                        <div>
+                            <label for="signupPassword" data-i18n="password-label">Password</label>
+                            <div class="input-wrap">
+                                <input type="password" id="signupPassword" placeholder="••••••••" data-i18n="*password-placeholder" autocomplete="new-password">
+                                <button type="button" class="password-toggle" data-toggle-target="signupPassword" aria-label="Show password">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="submit-button" id="signupButton" data-i18n="signup-button">Create Account</button>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <span class="divider-text" data-i18n="continue-with">or continue with</span>
+                    <div class="divider-line"></div>
+                </div>
+
+                <div class="social-buttons">
+                    <button type="button" class="social-button" id="googleButton">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        <span data-i18n="google-cta">Continue with Google</span>
+                    </button>
+                </div>
+
+                <div class="bottom-link">
+                    <span data-i18n="no-account">Don’t have an account?</span>
+                    <a href="#" id="bottomSignupTrigger" data-i18n="signup-free">Sign up free</a>
+                </div>
+            </div>
+
+            <div id="resetPasswordCard" class="card reset-card">
+                <h1>Set New Password</h1>
+                <p class="subtitle">Enter your new password below</p>
+                <div class="form-group">
+                    <label for="resetNewPassword">New Password</label>
+                    <input type="password" id="resetNewPassword" placeholder="Min 8 characters">
+                </div>
+                <div class="form-group">
+                    <label for="resetConfirmPassword">Confirm Password</label>
+                    <input type="password" id="resetConfirmPassword" placeholder="Re-enter password">
+                </div>
+                <div id="resetMessage" style="display:none;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:13px;"></div>
+                <button class="auth-button" id="resetSaveBtn">Save New Password</button>
+                <div style="text-align:center;margin-top:8px"><a href="/login" style="font-size:13px;">Back to Sign In</a></div>
+            </div>
+        </div>
+    </div>
+    <!-- New design helpers (password show/hide, bottom Sign up free link, language flag updater, dropdown open/close) -->
+    <script>
+      window.__mvUpdateLangTrigger = function(lang) {
+        try {
+          var FLAGS = {en:'us', es:'es', fr:'fr', pt:'br', de:'de'};
+          var CODES = {en:'EN', es:'ES', fr:'FR', pt:'PT', de:'DE'};
+          var flag = document.getElementById('langFlag');
+          var code = document.getElementById('langCode');
+          if (flag) flag.innerHTML = '<img src="https://flagcdn.com/20x15/' + (FLAGS[lang] || 'us') + '.png" srcset="https://flagcdn.com/40x30/' + (FLAGS[lang] || 'us') + '.png 2x" alt="" width="20" height="15" />';
+          if (code) code.textContent = CODES[lang] || 'EN';
+        } catch (e) {}
+      };
+      document.addEventListener('click', function(e){
+        var t = e.target.closest('[data-toggle-target]');
+        if (!t) return;
+        e.preventDefault();
+        var input = document.getElementById(t.getAttribute('data-toggle-target'));
+        if (!input) return;
+        var revealing = input.type === 'password';
+        input.type = revealing ? 'text' : 'password';
+        t.setAttribute('aria-label', revealing ? 'Hide password' : 'Show password');
+      });
+      document.addEventListener('click', function(e){
+        var t = e.target.closest('#bottomSignupTrigger');
+        if (!t) return;
+        e.preventDefault();
+        var su = document.getElementById('signupTab');
+        if (su) su.click();
+      });
+      document.addEventListener('click', function(e){
+        var trigger = e.target.closest('#langButton');
+        var wrap = document.getElementById('langDropdownWrap');
+        if (trigger) { if (wrap) wrap.classList.toggle('open'); e.stopPropagation(); return; }
+        if (wrap && !e.target.closest('#langDropdownWrap')) wrap.classList.remove('open');
+      });
+      document.addEventListener('click', function(e){
+        var opt = e.target.closest('.lang-option');
+        if (!opt) return;
+        var lang = opt.getAttribute('data-lang');
+        document.querySelectorAll('.lang-option').forEach(function(o){ o.classList.toggle('active', o === opt); });
+        if (window.__mvUpdateLangTrigger) window.__mvUpdateLangTrigger(lang);
+        var wrap = document.getElementById('langDropdownWrap');
+        if (wrap) wrap.classList.remove('open');
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // i18n translations
+        const translations = {
+            en: {
+                logo: 'MetricVault AI',
+                'lang-en': 'English',
+                'lang-es': 'Español',
+                'lang-fr': 'Français',
+                'lang-pt': 'Português',
+                'lang-de': 'Deutsch',
+                'welcome-back': 'Welcome Back',
+                'signin-subtitle': 'Sign in to your account to continue',
+                'signin-tab': 'Sign In',
+                'signup-tab': 'Sign Up',
+                'email-label': 'Email Address',
+                'email-placeholder': 'you@example.com',
+                'password-label': 'Password',
+                'password-placeholder': '••••••••',
+                'fullname-label': 'Full Name',
+                'fullname-placeholder': 'John Doe',
+                'forgot-password': 'Forgot password?',
+                'signin-button': 'Sign In',
+                'signup-button': 'Create Account',
+                'continue-with': 'or continue with',
+                'google': 'Google',
+                'signin-error': 'Invalid email or password',
+                'signup-error': 'Could not create account',
+                'signup-success': 'Account created successfully!',
+                'password-reset-sent': 'Password reset email sent',
+                'loading': 'Loading...'
+            },
+            es: {
+                logo: 'MetricVault AI',
+                'lang-en': 'English',
+                'lang-es': 'Español',
+                'lang-fr': 'Français',
+                'lang-pt': 'Português',
+                'lang-de': 'Deutsch',
+                'welcome-back': 'Bienvenido de Nuevo',
+                'signin-subtitle': 'Inicia sesión en tu cuenta para continuar',
+                'signin-tab': 'Iniciar Sesión',
+                'signup-tab': 'Crear Cuenta',
+                'email-label': 'Dirección de Correo',
+                'email-placeholder': 'tu@ejemplo.com',
+                'password-label': 'Contraseña',
+                'password-placeholder': '••••••••',
+                'fullname-label': 'Nombre Completo',
+                'fullname-placeholder': 'Juan Pérez',
+                'forgot-password': '¿Olvidaste tu contraseña?',
+                'signin-button': 'Iniciar Sesión',
+                'signup-button': 'Crear Cuenta',
+                'continue-with': 'o continúa con',
+                'google': 'Google',
+                'signin-error': 'Correo o contraseña inválidos',
+                'signup-error': 'No se pudo crear la cuenta',
+                'signup-success': '¡Cuenta creada exitosamente!',
+                'password-reset-sent': 'Email de recuperación enviado',
+                'loading': 'Cargando...'
+            },
+            fr: {
+                logo: 'MetricVault AI',
+                'lang-en': 'English',
+                'lang-es': 'Español',
+                'lang-fr': 'Français',
+                'lang-pt': 'Português',
+                'lang-de': 'Deutsch',
+                'welcome-back': 'Bienvenue',
+                'signin-subtitle': 'Connectez-vous à votre compte pour continuer',
+                'signin-tab': 'Connexion',
+                'signup-tab': 'Créer un Compte',
+                'email-label': 'Adresse Email',
+                'email-placeholder': 'vous@exemple.com',
+                'password-label': 'Mot de Passe',
+                'password-placeholder': '••••••••',
+                'fullname-label': 'Nom Complet',
+                'fullname-placeholder': 'Jean Dupont',
+                'forgot-password': 'Mot de passe oublié ?',
+                'signin-button': 'Connexion',
+                'signup-button': 'Créer un Compte',
+                'continue-with': 'ou continuer avec',
+                'google': 'Google',
+                'signin-error': 'Email ou mot de passe invalide',
+                'signup-error': 'Impossible de créer le compte',
+                'signup-success': 'Compte créé avec succès !',
+                'password-reset-sent': 'Email de réinitialisation envoyé',
+                'loading': 'Chargement...'
+            },
+            pt: {
+                logo: 'MetricVault AI',
+                'lang-en': 'English',
+                'lang-es': 'Español',
+                'lang-fr': 'Français',
+                'lang-pt': 'Português',
+                'lang-de': 'Deutsch',
+                'welcome-back': 'Bem-vindo de Volta',
+                'signin-subtitle': 'Faça login em sua conta para continuar',
+                'signin-tab': 'Entrar',
+                'signup-tab': 'Criar Conta',
+                'email-label': 'Endereço de Email',
+                'email-placeholder': 'voce@exemplo.com',
+                'password-label': 'Senha',
+                'password-placeholder': '••••••••',
+                'fullname-label': 'Nome Completo',
+                'fullname-placeholder': 'João Silva',
+                'forgot-password': 'Esqueceu sua senha?',
+                'signin-button': 'Entrar',
+                'signup-button': 'Criar Conta',
+                'continue-with': 'ou continue com',
+                'google': 'Google',
+                'signin-error': 'Email ou senha inválidos',
+                'signup-error': 'Não foi possível criar a conta',
+                'signup-success': 'Conta criada com sucesso!',
+                'password-reset-sent': 'Email de recuperação enviado',
+                'loading': 'Carregando...'
+            },
+            de: {
+                logo: 'MetricVault AI',
+                'lang-en': 'English',
+                'lang-es': 'Español',
+                'lang-fr': 'Français',
+                'lang-pt': 'Português',
+                'lang-de': 'Deutsch',
+                'welcome-back': 'Willkommen Zurück',
+                'signin-subtitle': 'Melden Sie sich bei Ihrem Konto an, um fortzufahren',
+                'signin-tab': 'Anmelden',
+                'signup-tab': 'Konto Erstellen',
+                'email-label': 'E-Mail-Adresse',
+                'email-placeholder': 'sie@beispiel.de',
+                'password-label': 'Passwort',
+                'password-placeholder': '••••••••',
+                'fullname-label': 'Vollständiger Name',
+                'fullname-placeholder': 'Max Mustermann',
+                'forgot-password': 'Passwort vergessen?',
+                'signin-button': 'Anmelden',
+                'signup-button': 'Konto Erstellen',
+                'continue-with': 'oder fortfahren mit',
+                'google': 'Google',
+                'signin-error': 'Ungültige E-Mail oder Passwort',
+                'signup-error': 'Konto konnte nicht erstellt werden',
+                'signup-success': 'Konto erfolgreich erstellt!',
+                'password-reset-sent': 'Passwort-Zurücksetzen E-Mail gesendet',
+                'loading': 'Wird geladen...'
+            }
+        };
+
+        let currentLanguage = localStorage.getItem('language') || 'en';
+
+        // Initialize Supabase
+        const SUPABASE_URL = 'https://cnjycxhmnepvqsuyrwem.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNuanljeGhtbmVwdnFzdXlyd2VtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzNzY2NTAsImV4cCI6MjA4OTk1MjY1MH0.S5n4bGO3ifAyCN9RysMdu9clsMEjaYSA21bAMB5UftA';
+        supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Translate text
+        function updateTranslations(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (key.startsWith('*')) {
+                    el.placeholder = translations[lang][key.substring(1)] || translations[lang][key];
+                } else {
+                    el.textContent = translations[lang][key] || el.textContent;
+                }
+            });
+        }
+
+        // Language switcher
+        document.getElementById('langButton').addEventListener('click', () => {
+            document.getElementById('langDropdown').classList.toggle('active');
+        });
+
+        document.querySelectorAll('[data-lang]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.getAttribute('data-lang');
+                currentLanguage = lang;
+                localStorage.setItem('language', lang);
+                document.getElementById('langCode').textContent = lang.toUpperCase();
+                document.querySelectorAll('[data-lang]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('langDropdown').classList.remove('active');
+                updateTranslations(lang);
+            });
+        });
+
+        // Tab switching
+        document.getElementById('signinTab').addEventListener('click', () => {
+            document.getElementById('signinTab').classList.add('active');
+            document.getElementById('signupTab').classList.remove('active');
+            document.getElementById('signinForm').classList.add('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('cardHeading').textContent = translations[currentLanguage]['welcome-back'];
+            document.getElementById('cardSubtitle').textContent = translations[currentLanguage]['signin-subtitle'];
+        });
+
+        document.getElementById('signupTab').addEventListener('click', () => {
+            document.getElementById('signupTab').classList.add('active');
+            document.getElementById('signinTab').classList.remove('active');
+            document.getElementById('signupForm').classList.add('active');
+            document.getElementById('signinForm').classList.remove('active');
+            document.getElementById('cardHeading').textContent = translations[currentLanguage]['signup-tab'];
+            document.getElementById('cardSubtitle').textContent = translations[currentLanguage]['signup-subtitle'] || '';
+        });
+
+        // Show message
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            const messageArea = document.getElementById('messageArea');
+            messageEl.textContent = text;
+            messageEl.className = `message ${type} show`;
+            messageArea.style.display = 'block';
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageArea.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Sign in
+        document.getElementById('signinButton').addEventListener('click', async () => {
+            const email = document.getElementById('signinEmail').value;
+            const password = document.getElementById('signinPassword').value;
+            const btn = document.getElementById('signinButton');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span>';
+
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+                if (error) throw error;
+                showMessage(translations[currentLanguage]['signin-success'] || 'Signed in successfully!', 'success');
+                setTimeout(() => window.location.href = '/dashboard.html', 1500);
+            } catch (error) {
+                showMessage(translations[currentLanguage]['signin-error'], 'error');
+                btn.disabled = false;
+                btn.textContent = translations[currentLanguage]['signin-button'];
+            }
+        });
+
+        // Sign up
+        document.getElementById('signupButton').addEventListener('click', async () => {
+            const fullName = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const btn = document.getElementById('signupButton');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span>';
+
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email,
+                    password,
+                    options: { data: { full_name: fullName } }
+                });
+                if (error) throw error;
+                showMessage(translations[currentLanguage]['signup-success'], 'success');
+                setTimeout(() => window.location.href = '/dashboard.html', 1500);
+            } catch (error) {
+                showMessage(translations[currentLanguage]['signup-error'], 'error');
+                btn.disabled = false;
+                btn.textContent = translations[currentLanguage]['signup-button'];
+            }
+        });
+
+        // Forgot password
+        document.getElementById('forgotLink').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('signinEmail').value;
+            if (!email) {
+                showMessage('Please enter your email address', 'error');
+                return;
+            }
+            try {
+                const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                    redirectTo: window.location.origin + '/login.html?mode=reset'
+                });
+                if (error) throw error;
+                showMessage(translations[currentLanguage]['password-reset-sent'], 'success');
+            } catch (error) {
+                showMessage('Error sending reset email', 'error');
+            }
+        });
+
+        // Social auth - Google
+        document.getElementById('googleButton').addEventListener('click', async function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const btn = this;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span>';
+            try {
+                const { data, error } = await supabase.auth.signInWithOAuth({
+                    provider: 'google',
+                    options: {
+                        redirectTo: window.location.origin + '/dashboard.html',
+                        skipBrowserRedirect: true
+                    }
+                });
+                if (error) throw error;
+                if (data && data.url) {
+                    window.location.href = data.url;
+                } else {
+                    throw new Error('No OAuth URL returned');
+                }
+            } catch (error) {
+                console.error('Google OAuth error:', error);
+                showMessage('Error with Google sign in: ' + error.message, 'error');
+                btn.disabled = false;
+                btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>Google</span>';
+            }
+        });
+        // Check if already logged in - only redirect on actual sign-in event, not on page load
+        let isInitialLoad = true;
+        supabase.auth.onAuthStateChange((event, session) => {
+            if (session && event === 'SIGNED_IN' && !isInitialLoad) {
+                // User just signed in (not a page refresh) - redirect to dashboard
+                window.location.href = '/dashboard.html';
+            }
+            if (session && event === 'INITIAL_SESSION') {
+                // Already has session on page load - show "already logged in" option
+                const container = document.querySelector('.login-box') || document.querySelector('.form-wrapper');
+                if (container) {
+                    const notice = document.createElement('div');
+                    notice.style.cssText = 'text-align:center;padding:16px;margin-bottom:16px;background:rgba(14,165,116,0.1);border:1px solid rgba(14,165,116,0.3);border-radius:12px;';
+                    notice.innerHTML = '<div style="color:#0EA574;font-weight:600;margin-bottom:4px">You\'re already signed in</div><a href="/dashboard.html" style="color:#0EA574;text-decoration:underline;font-size:14px">Go to Dashboard &rarr;</a>';
+                    container.insertBefore(notice, container.firstChild);
+                }
+            }
+            isInitialLoad = false;
+        });
+
+        // Handle signup hash
+        if (window.location.hash === '#signup') {
+            document.getElementById('signupTab').click();
+        }
+
+        // Initialize language
+        updateTranslations(currentLanguage);
+        document.getElementById('langCode').textContent = currentLanguage.toUpperCase();
+        const activeLangBtn = document.querySelector(`[data-lang="${currentLanguage}"]`);
+        if (activeLangBtn) activeLangBtn.classList.add('active');
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.language-switcher')) {
+                document.getElementById('langDropdown').classList.remove('active');
+            }
+        });
+
+        // Theme Toggle
+        const savedTheme = localStorage.getItem('mv-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        // PWA Install Banner
+        let deferredPrompt;
+        const installBanner = document.getElementById('installBanner');
+        const installBtn = document.getElementById('installBtn');
+        const dismissBtn = document.getElementById('dismissBtn');
+        const bannerText = document.getElementById('bannerText');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallBanner();
+        });
+
+        function showInstallBanner() {
+            const dismissed = sessionStorage.getItem('install-banner-dismissed');
+            if (!dismissed) {
+                installBanner.classList.add('show');
+                document.body.classList.add('install-banner-active');
+            }
+        }
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    deferredPrompt = null;
+                    installBanner.classList.remove('show');
+                    document.body.classList.remove('install-banner-active');
+                }
+            }
+        });
+
+        dismissBtn.addEventListener('click', () => {
+            sessionStorage.setItem('install-banner-dismissed', 'true');
+            installBanner.classList.remove('show');
+            document.body.classList.remove('install-banner-active');
+        });
+
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        if (isMobile && !deferredPrompt) {
+            bannerText.textContent = 'Add MetricVault AI to your Home Screen for the best experience';
+            setTimeout(showInstallBanner, 2000);
+        }
+
+        // Password Reset Flow - detect recovery event from Supabase email link
+        supabase.auth.onAuthStateChange((event, session) => {
+            if (event === 'PASSWORD_RECOVERY') {
+                // User arrived from a password reset email — show the reset form
+                document.querySelector('.card:not(#resetPasswordCard)').style.display = 'none';
+                document.getElementById('resetPasswordCard').style.display = 'block';
+            }
+        });
+
+        // Also detect ?mode=reset or type=recovery in URL (Supabase redirect)
+        const urlParams = new URLSearchParams(window.location.search);
+        const hashParams = new URLSearchParams(window.location.hash.replace('#', '?'));
+        if (urlParams.get('mode') === 'reset' || hashParams.get('type') === 'recovery') {
+            // Wait a moment for Supabase to process the token, then show reset form
+            setTimeout(() => {
+                document.querySelector('.card:not(#resetPasswordCard)').style.display = 'none';
+                document.getElementById('resetPasswordCard').style.display = 'block';
+            }, 500);
+        }
+
+        // Save new password button
+        document.getElementById('resetSaveBtn').addEventListener('click', async () => {
+            const newPass = document.getElementById('resetNewPassword').value;
+            const confirmPass = document.getElementById('resetConfirmPassword').value;
+            const msgEl = document.getElementById('resetMessage');
+
+            function showResetMsg(text, type) {
+                msgEl.style.display = 'block';
+                msgEl.textContent = text;
+                msgEl.style.background = type === 'error' ? 'rgba(239,68,68,0.1)' : 'rgba(14,165,116,0.1)';
+                msgEl.style.color = type === 'error' ? '#ef4444' : '#0EA574';
+                msgEl.style.border = '1px solid ' + (type === 'error' ? 'rgba(239,68,68,0.3)' : 'rgba(14,165,116,0.3)');
+            }
+
+            if (!newPass || newPass.length < 8) {
+                showResetMsg('Password must be at least 8 characters', 'error');
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showResetMsg('Passwords do not match', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('resetSaveBtn');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            try {
+                const { error } = await supabase.auth.updateUser({ password: newPass });
+                if (error) throw error;
+                showResetMsg('Password updated successfully! Redirecting...', 'success');
+                setTimeout(() => { window.location.href = '/dashboard'; }, 2000);
+            } catch (error) {
+                showResetMsg('Error: ' + error.message, 'error');
+                btn.disabled = false;
+                btn.textContent = 'Save New Password';
+            }
+        });
+    </script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((reg) => {
+                        console.log('Service Worker registered successfully:', reg);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+
+                setInterval(() => {
+                    navigator.serviceWorker.getRegistrations().then((registrations) => {
+                        registrations.forEach((reg) => {
+                            reg.update();
+                        });
+                    });
+                }, 60000);
+            });
+
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                console.log('New Service Worker activated');
+            });
+        }
+    </script>
+
+    <!-- Mobile Responsive CSS -->
+    <!-- removed: legacy mobile.css conflicts with new login design -->
+    <!-- AI Chat Widget -->
+    <!-- chat-widget.js removed on /login: not in Joseph mockup -->
+    <!-- PWA Install Banner -->
+    <!-- pwa-install.js removed on /login: not in Joseph mockup -->
+</body>
+</html>

@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MetricVault AI — One Domain. Every Signal. AI Search + SEO Intelligence</title>
+<meta name="description" content="The first platform that measures how ChatGPT, Gemini, and Perplexity see your brand — alongside everything Google measures. 30+ tools. One workspace. 92-second audit.">
+<meta name="keywords" content="AI SEO, ChatGPT visibility, Gemini SEO, Perplexity tracking, SEO tools, AI search intelligence, MetricVault">
+<link rel="canonical" href="https://metricvaultai.com/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://metricvaultai.com/">
+<meta property="og:title" content="MetricVault AI — One Domain. Every Signal.">
+<meta property="og:description" content="The first platform that measures how ChatGPT, Gemini, and Perplexity see your brand. 30+ tools, one workspace.">
+<meta property="og:image" content="https://metricvaultai.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MetricVault AI — One Domain. Every Signal.">
+<meta name="twitter:description" content="AI search + traditional SEO intelligence, in one premium dashboard.">
+<meta name="twitter:image" content="https://metricvaultai.com/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #05020e;
+  --bg-2: #0a0420;
+  --bg-3: #100632;
+  --surface: rgba(255,255,255,0.04);
+  --surface-2: rgba(255,255,255,0.07);
+  --text: #f3f0ff;
+  --text-2: #cbc4e6;
+  --muted: #948cb8;
+  --muted-soft: #6e6892;
+  --purple: #7c5cfc;
+  --purple-bright: #b09cff;
+  --magenta: #D946A8;
+  --magenta-bright: #f472b6;
+  --gold: #e6b347;
+  --gold-soft: #d4a236;
+  --green: #14b87f;
+  --amber: #f59e0b;
+  --red: #f56565;
+  --border: rgba(124,92,252,0.16);
+  --border-bright: rgba(124,92,252,0.40);
+  --hairline: rgba(255,255,255,0.06);
+}
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.55; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1340px; margin: 0 auto; padding: 0 40px; }
+.wrap-tight { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+/* Cinematic background */
+.bg-cinema { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.bg-cinema .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center top, transparent 30%, rgba(0,0,0,0.55) 100%); }
+.bg-cinema .grad-1 { position: absolute; top: -300px; left: 50%; transform: translateX(-50%); width: 1500px; height: 1200px; background: radial-gradient(ellipse, rgba(124,92,252,0.22) 0%, rgba(217,70,168,0.10) 38%, transparent 65%); animation: drift 28s ease-in-out infinite; }
+.bg-cinema .grad-2 { position: absolute; top: 50%; right: -250px; width: 750px; height: 750px; background: radial-gradient(circle, rgba(217,70,168,0.20), transparent 60%); filter: blur(80px); animation: drift 24s ease-in-out infinite reverse; }
+.bg-cinema .grad-3 { position: absolute; bottom: -100px; left: -150px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(124,92,252,0.20), transparent 60%); filter: blur(80px); animation: drift 32s ease-in-out infinite; animation-delay: -14s; }
+.bg-cinema .grid-overlay { position: absolute; inset: 0; background-image: linear-gradient(rgba(124,92,252,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(124,92,252,0.025) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%); }
+@keyframes drift { 0%,100% { transform: translate(0,0) scale(1) } 50% { transform: translate(50px,-70px) scale(1.06) } }
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.4 } }
+
+/* NAV */
+.topnav { position: sticky; top: 0; z-index: 50; padding: 20px 0; background: rgba(5,2,14,0.78); backdrop-filter: blur(24px); border-bottom: 1px solid var(--hairline); }
+.topnav .row { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 13px; font-family: 'Fraunces', serif; font-weight: 800; font-size: 23px; letter-spacing: -0.02em; }
+.brand img { height: 32px; width: auto; display: block; }
+.nav-mid { display: flex; gap: 36px; font-size: 14px; color: var(--text-2); font-weight: 500; }
+.nav-mid a { transition: color 0.2s; }
+.nav-mid a:hover { color: var(--purple-bright); }
+.nav-right { display: flex; gap: 14px; align-items: center; }
+.nav-link { font-size: 14px; color: var(--text-2); font-weight: 500; }
+.cta-mini { padding: 11px 22px; background: linear-gradient(135deg, var(--purple), var(--magenta)); color: #fff; border-radius: 999px; font-weight: 700; font-size: 13px; box-shadow: 0 8px 22px rgba(124,92,252,0.45); transition: transform 0.2s; }
+.cta-mini:hover { transform: translateY(-1px); }
+
+/* HERO */
+.hero { position: relative; z-index: 1; padding: 90px 0 40px; }
+.hero-headline { text-align: center; max-width: 1060px; margin: 0 auto; padding: 0 40px; }
+.hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 36px; display: flex; align-items: center; gap: 14px; font-weight: 600; justify-content: center; }
+.hero-eyebrow::before, .hero-eyebrow::after { content:""; width: 40px; height: 1px; background: var(--gold); opacity: 0.6; }
+.hero h1 { font-family: 'Inter Tight', sans-serif; font-size: 96px; line-height: 0.94; letter-spacing: -0.04em; font-weight: 900; margin: 0 0 30px; }
+.hero h1 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; color: var(--gold); }
+.hero h1 .gradient { background: linear-gradient(135deg, var(--purple-bright) 0%, var(--magenta) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p.lede { font-size: 23px; line-height: 1.45; color: var(--text-2); margin: 0 auto 46px; max-width: 720px; font-weight: 400; }
+.hero-cta-row { display: flex; gap: 14px; align-items: center; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
+.btn-primary { background: linear-gradient(135deg, var(--purple), var(--magenta)); color: #fff; padding: 19px 34px; border-radius: 999px; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 18px 48px rgba(124,92,252,0.50); transition: transform 0.2s ease; }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-secondary { padding: 19px 28px; color: var(--text); border: 1px solid var(--border-bright); border-radius: 999px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 10px; background: rgba(124,92,252,0.06); backdrop-filter: blur(12px); transition: background 0.2s; }
+.btn-secondary:hover { background: rgba(124,92,252,0.16); }
+.btn-secondary svg { width: 14px; height: 14px; }
+.hero-trust { display: flex; gap: 24px; justify-content: center; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.hero-trust span { display: flex; align-items: center; gap: 7px; }
+.hero-trust span::before { content: "✓"; color: var(--green); font-weight: 700; }
+
+/* 21:9 LETTERBOX CINEMA VIDEO */
+.cinema-section { position: relative; z-index: 1; padding: 100px 0 120px; }
+.cinema-letterbox-wrap { max-width: 1480px; margin: 0 auto; padding: 0 40px; position: relative; }
+.cinema-letterbox-wrap::before { content:""; position: absolute; inset: 0 60px; background: radial-gradient(ellipse at center, rgba(124,92,252,0.55), rgba(217,70,168,0.30) 40%, transparent 70%); filter: blur(90px); z-index: -1; }
+.letterbox { position: relative; aspect-ratio: 21/9; background: linear-gradient(135deg, rgba(124,92,252,0.18), rgba(217,70,168,0.10)); border: 1px solid var(--border-bright); border-radius: 24px; padding: 5px; box-shadow: 0 70px 160px rgba(124,92,252,0.40), 0 0 0 1px rgba(255,255,255,0.04) inset; transition: transform 0.5s ease; cursor: pointer; }
+.letterbox:hover { transform: translateY(-4px); }
+.letterbox .glass-ring { position: absolute; inset: -3px; background: linear-gradient(135deg, var(--purple), var(--magenta), var(--gold)); border-radius: 27px; z-index: -1; opacity: 0.55; filter: blur(32px); }
+.letterbox-inner { width: 100%; height: 100%; background: #000; border-radius: 20px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.letterbox-inner::before { content:""; position: absolute; inset: 0; background: linear-gradient(160deg, #14092e 0%, #07021a 100%); }
+.letterbox-inner::after { content:""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(124,92,252,0.30) 0%, transparent 60%); }
+.film-bars { position: absolute; left: 0; right: 0; pointer-events: none; z-index: 2; }
+.film-bars.top { top: 0; height: 50px; background: linear-gradient(180deg, rgba(0,0,0,0.85), transparent); }
+.film-bars.bot { bottom: 0; height: 80px; background: linear-gradient(0deg, rgba(0,0,0,0.85), transparent); }
+.cinema-play-mega { position: relative; z-index: 3; width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--magenta)); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 140px rgba(124,92,252,0.75), 0 0 0 10px rgba(255,255,255,0.04); transition: transform 0.3s ease; animation: floatPlay 4.5s ease-in-out infinite; }
+.cinema-play-mega::before { content:""; position: absolute; inset: -20px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.10); animation: ringPulse 3s ease-out infinite; }
+.cinema-play-mega::after { content:""; width: 0; height: 0; border-left: 46px solid #fff; border-top: 30px solid transparent; border-bottom: 30px solid transparent; margin-left: 12px; }
+.letterbox:hover .cinema-play-mega { transform: scale(1.06); }
+@keyframes floatPlay { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes ringPulse { 0% { transform: scale(1); opacity: 0.6 } 100% { transform: scale(1.7); opacity: 0 } }
+.cinema-bookend { position: absolute; top: 32px; left: 40px; display: flex; align-items: center; gap: 12px; z-index: 4; }
+.cinema-bookend .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 14px var(--red); animation: pulse 2s ease-in-out infinite; }
+.cinema-bookend .live-text { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.75); font-weight: 700; }
+.cinema-overlay { position: absolute; bottom: 30px; left: 40px; right: 40px; display: flex; justify-content: space-between; align-items: flex-end; z-index: 4; }
+.cinema-overlay .left .title { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; color: #fff; font-style: italic; margin-bottom: 8px; letter-spacing: -0.01em; }
+.cinema-overlay .left .sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.65); font-weight: 600; }
+.cinema-overlay .right { display: flex; gap: 10px; }
+.cinema-overlay .pill { padding: 7px 16px; background: rgba(0,0,0,0.60); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--text); font-weight: 600; }
+
+/* DASHBOARD PRODUCT PREVIEW (the AI Visibility screenshot mockup) */
+.product-section { position: relative; z-index: 1; padding: 30px 0 100px; }
+.product-section .ps-head { text-align: center; max-width: 880px; margin: 0 auto 50px; padding: 0 40px; }
+.product-section .ps-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; font-weight: 600; display: flex; align-items: center; gap: 14px; justify-content: center; }
+.product-section .ps-kicker::before, .product-section .ps-kicker::after { content:""; width: 40px; height: 1px; background: var(--gold); opacity: 0.6; }
+.product-section .ps-head h2 { font-family: 'Inter Tight', sans-serif; font-size: 50px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 18px; }
+.product-section .ps-head h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; color: var(--gold); }
+.product-section .ps-head p { font-size: 18px; color: var(--text-2); margin: 0; line-height: 1.55; }
+
+.product-frame { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
+.product-frame .pframe { background: linear-gradient(135deg, rgba(124,92,252,0.18), rgba(217,70,168,0.10)); border: 1px solid var(--border-bright); border-radius: 24px; padding: 5px; box-shadow: 0 50px 120px rgba(124,92,252,0.35), 0 0 0 1px rgba(255,255,255,0.04) inset; position: relative; }
+.product-frame .pframe::before { content:""; position: absolute; inset: -3px; background: linear-gradient(135deg, var(--purple), var(--magenta), var(--gold)); border-radius: 27px; z-index: -1; opacity: 0.40; filter: blur(28px); }
+.product-inner { background: linear-gradient(160deg, #14092e 0%, #07021a 100%); border-radius: 20px; padding: 24px 32px 36px; position: relative; overflow: hidden; }
+.product-inner::before { content:""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(124,92,252,0.16), transparent 50%); pointer-events: none; }
+.product-top { display: flex; align-items: center; gap: 16px; padding: 8px 0 22px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 28px; position: relative; }
+.product-top .dots { display: flex; gap: 7px; }
+.product-top .dots span { width: 12px; height: 12px; border-radius: 50%; }
+.product-top .dots span:nth-child(1) { background: #ff5f57; }
+.product-top .dots span:nth-child(2) { background: #febc2e; }
+.product-top .dots span:nth-child(3) { background: #28c840; }
+.product-top .url { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); background: rgba(255,255,255,0.05); padding: 8px 16px; border-radius: 8px; flex: 1; max-width: 440px; }
+.product-top .live-pill { padding: 6px 14px; background: rgba(20,184,127,0.18); border: 1px solid rgba(20,184,127,0.40); border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--green); display: flex; align-items: center; gap: 7px; }
+.product-top .live-pill .d { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 9px var(--green); animation: pulse 2s ease-in-out infinite; }
+.product-grid { display: grid; grid-template-columns: 250px 1fr; gap: 26px; position: relative; }
+.psidebar { display: flex; flex-direction: column; gap: 5px; }
+.psidebar h6 { margin: 0 0 10px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-soft); font-weight: 700; }
+.psitem { padding: 12px 14px; border-radius: 10px; font-size: 13.5px; color: var(--text-2); font-weight: 500; display: flex; align-items: center; gap: 12px; }
+.psitem.act { background: linear-gradient(135deg, rgba(124,92,252,0.28), rgba(217,70,168,0.12)); color: var(--text); border: 1px solid rgba(124,92,252,0.30); }
+.psitem .icn { width: 16px; height: 16px; border-radius: 4px; background: linear-gradient(135deg, var(--purple), var(--magenta)); flex-shrink: 0; }
+.psitem .bdg { margin-left: auto; padding: 3px 9px; background: rgba(124,92,252,0.22); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--purple-bright); }
+.pmain h4 { margin: 0 0 18px; font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.10em; text-transform: uppercase; }
+.pkpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+.pkpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; position: relative; overflow: hidden; }
+.pkpi::after { content:""; position: absolute; top: 0; right: 0; width: 100px; height: 100px; background: radial-gradient(circle at top right, rgba(124,92,252,0.22), transparent 70%); pointer-events: none; }
+.pkpi .l { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+.pkpi .v { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 800; line-height: 1; }
+.pkpi.p .v { color: var(--purple-bright); }
+.pkpi.m .v { color: var(--magenta-bright); }
+.pkpi.g .v { color: var(--green); }
+.pkpi.a .v { color: var(--amber); }
+.pkpi .d { font-size: 11px; color: var(--green); font-weight: 700; margin-top: 6px; }
+.pkpi.m .d { color: var(--magenta-bright); }
+.pkpi.a .d { color: var(--amber); }
+.chart-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+.chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.chart-box h6 { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.chart-box p { margin: 0 0 16px; font-size: 13.5px; color: var(--text-2); }
+.chart-box svg { width: 100%; height: 220px; }
+.engines { display: flex; flex-direction: column; gap: 14px; padding: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.engines h6 { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.engine { display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+.engine .name { width: 90px; color: var(--text-2); font-weight: 500; }
+.engine .meter { flex: 1; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.05); position: relative; overflow: hidden; }
+.engine .meter::after { content:""; position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+.engine.gpt .meter::after { width: 88%; background: linear-gradient(90deg, #10a37f, #0EA574); }
+.engine.gem .meter::after { width: 64%; background: linear-gradient(90deg, #4285f4, #06b6d4); }
+.engine.per .meter::after { width: 72%; background: linear-gradient(90deg, var(--purple), var(--purple-bright)); }
+.engine.aio .meter::after { width: 38%; background: linear-gradient(90deg, var(--amber), var(--magenta)); }
+.engine .val { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text); width: 32px; text-align: right; font-weight: 700; }
+
+/* LOGOS */
+.logos { position: relative; z-index: 1; padding: 0 0 80px; }
+.logos .lab { text-align: center; font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 36px; }
+.logo-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 42px; align-items: center; max-width: 1100px; margin: 0 auto; opacity: 0.55; padding: 0 40px; }
+.logo-strip .ld { font-family: 'Fraunces', serif; font-weight: 700; font-size: 19px; text-align: center; color: var(--text); letter-spacing: -0.01em; }
+.logo-strip .ld em { font-style: italic; color: var(--purple-bright); }
+
+/* PROBLEM */
+.problem { position: relative; z-index: 1; padding: 140px 0 100px; }
+.problem-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--red); margin-bottom: 36px; font-weight: 700; }
+.problem-kicker::before { content: "—— "; }
+.manifesto { font-family: 'Fraunces', serif; font-size: 76px; line-height: 1.02; letter-spacing: -0.025em; font-weight: 600; margin: 0 0 60px; max-width: 1000px; }
+.manifesto em { font-style: italic; color: var(--red); }
+.manifesto .gradient { background: linear-gradient(135deg, var(--purple-bright), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-style: normal; font-weight: 700; }
+.problem-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); padding: 1px; border-radius: 22px; overflow: hidden; }
+.problem-cell { background: rgba(5,2,14,0.92); padding: 40px 36px; transition: background 0.3s ease; }
+.problem-cell:hover { background: rgba(10,4,32,0.95); }
+.problem-cell .num { font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; color: var(--red); font-weight: 700; letter-spacing: 0.12em; margin-bottom: 16px; }
+.problem-cell h4 { font-family: 'Inter Tight', sans-serif; font-size: 23px; font-weight: 800; margin: 0 0 14px; line-height: 1.2; letter-spacing: -0.015em; }
+.problem-cell p { font-size: 14.5px; color: var(--text-2); margin: 0; line-height: 1.65; }
+
+/* CHAPTERS INTRO */
+.chapters-intro { position: relative; z-index: 1; padding: 130px 0 50px; text-align: center; }
+.section-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; font-weight: 600; display: flex; align-items: center; gap: 14px; justify-content: center; }
+.section-kicker::before, .section-kicker::after { content:""; width: 40px; height: 1px; background: var(--gold); opacity: 0.6; }
+.section-head h2 { font-family: 'Inter Tight', sans-serif; font-size: 70px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; margin: 0 auto 24px; max-width: 940px; }
+.section-head h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; color: var(--gold); }
+.section-head h2 .gradient { background: linear-gradient(135deg, var(--purple-bright), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.section-head p { font-size: 19px; color: var(--text-2); margin: 0 auto; line-height: 1.55; max-width: 680px; padding: 0 40px; }
+
+/* CHAPTERS — DOCUMENTARY TIMELINE */
+.chapters { position: relative; z-index: 1; padding: 60px 0; }
+.chapters-timeline-wrap { max-width: 1340px; margin: 0 auto; padding: 0 40px; position: relative; }
+.chapter-timeline { position: absolute; left: 50%; transform: translateX(-50%); top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent 0%, var(--border-bright) 5%, var(--border-bright) 95%, transparent 100%); z-index: 1; pointer-events: none; }
+.chapter { position: relative; padding: 110px 0; display: grid; grid-template-columns: 1fr 80px 1fr; gap: 0; align-items: center; }
+.chapter.reverse > .ch-text { grid-column: 3; padding-left: 80px; padding-right: 0; text-align: left; }
+.chapter.reverse > .ch-video { grid-column: 1; padding-right: 80px; padding-left: 0; }
+.chapter > .ch-text { grid-column: 1; padding-right: 80px; text-align: right; }
+.chapter > .ch-video { grid-column: 3; padding-left: 80px; }
+.timeline-node { grid-column: 2; position: relative; display: flex; align-items: center; justify-content: center; height: 100%; z-index: 2; }
+.timeline-node .node-dot { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--magenta)); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 28px rgba(124,92,252,0.7), 0 0 0 4px rgba(5,2,14,1), 0 0 0 5px var(--border-bright); position: relative; }
+.timeline-node .node-num { position: absolute; font-family: 'Fraunces', serif; font-style: italic; font-size: 12.5px; color: var(--gold); font-weight: 700; bottom: -28px; letter-spacing: 0.04em; }
+.ch-text .ch-tag { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--purple-bright); margin-bottom: 22px; font-weight: 700; display: flex; align-items: center; gap: 14px; }
+.chapter > .ch-text .ch-tag { justify-content: flex-end; }
+.chapter > .ch-text .ch-tag::after { content:""; width: 32px; height: 1px; background: var(--purple-bright); opacity: 0.6; }
+.chapter.reverse > .ch-text .ch-tag::before { content:""; width: 32px; height: 1px; background: var(--purple-bright); opacity: 0.6; }
+.ch-text h3 { font-family: 'Inter Tight', sans-serif; font-size: 46px; line-height: 1.05; letter-spacing: -0.028em; font-weight: 800; margin: 0 0 22px; }
+.ch-text h3 .gradient { background: linear-gradient(135deg, var(--purple-bright), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.ch-text h3 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; color: var(--gold); }
+.ch-text p.ch-lede { font-size: 18px; color: var(--text-2); margin: 0 0 24px; line-height: 1.6; font-weight: 400; }
+.chapter > .ch-text p.ch-lede { margin-left: auto; max-width: 460px; }
+.chapter.reverse > .ch-text p.ch-lede { max-width: 460px; }
+.ch-text .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+.chapter > .ch-text .chips { justify-content: flex-end; }
+.ch-text .chip { padding: 6px 13px; background: rgba(124,92,252,0.12); border: 1px solid rgba(124,92,252,0.28); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--purple-bright); font-weight: 600; }
+.ch-text .ch-link { font-size: 14.5px; color: var(--purple-bright); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: color 0.2s, gap 0.2s; }
+.ch-text .ch-link:hover { color: var(--magenta-bright); gap: 12px; }
+.ch-video { position: relative; aspect-ratio: 16/10; }
+.ch-video .vframe { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(124,92,252,0.14), rgba(217,70,168,0.08)); border: 1px solid var(--border-bright); border-radius: 22px; padding: 4px; box-shadow: 0 40px 90px rgba(124,92,252,0.35); transition: transform 0.5s ease; cursor: pointer; }
+.ch-video .vframe:hover { transform: translateY(-4px); }
+.ch-video .vframe::before { content:""; position: absolute; inset: -3px; background: linear-gradient(135deg, var(--purple), var(--magenta), var(--gold)); border-radius: 24px; z-index: -1; opacity: 0.35; filter: blur(22px); }
+.ch-video .vinner { width: 100%; height: 100%; background: linear-gradient(160deg, #0d0628, #06030f); border-radius: 19px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ch-video .vinner::before { content:""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(124,92,252,0.22), transparent 65%); }
+.ch-video .play-sm { width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--magenta)); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 70px rgba(124,92,252,0.60), 0 0 0 6px rgba(255,255,255,0.04); position: relative; z-index: 2; transition: transform 0.3s ease; }
+.ch-video .play-sm::after { content:""; width: 0; height: 0; border-left: 28px solid #fff; border-top: 17px solid transparent; border-bottom: 17px solid transparent; margin-left: 6px; }
+.ch-video .vframe:hover .play-sm { transform: scale(1.07); }
+.ch-video .vbadge { position: absolute; top: 22px; left: 22px; padding: 7px 14px; background: linear-gradient(135deg, var(--purple), var(--magenta)); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #fff; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; z-index: 3; box-shadow: 0 10px 24px rgba(124,92,252,0.45); }
+.ch-video .vbadge.live { background: rgba(20,184,127,0.18); border: 1px solid rgba(20,184,127,0.45); color: var(--green); }
+.ch-video .vduration { position: absolute; bottom: 22px; right: 22px; padding: 6px 14px; background: rgba(0,0,0,0.55); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--text); font-weight: 600; z-index: 3; }
+.ch-video .vsubtitle { position: absolute; bottom: 22px; left: 22px; font-family: 'Fraunces', serif; font-style: italic; font-size: 14.5px; color: rgba(255,255,255,0.85); font-weight: 500; z-index: 3; max-width: 60%; }
+
+/* SOCIAL */
+.social { position: relative; z-index: 1; padding: 160px 0 60px; }
+.social .section-head { text-align: center; margin-bottom: 70px; }
+.story { max-width: 1240px; margin: 0 auto; padding: 60px 64px; background: linear-gradient(135deg, rgba(124,92,252,0.16), rgba(217,70,168,0.10)); border: 1px solid var(--border-bright); border-radius: 32px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 70px; align-items: center; backdrop-filter: blur(20px); position: relative; overflow: hidden; box-shadow: 0 40px 100px rgba(124,92,252,0.20); }
+.story::before { content:""; position: absolute; top: -100px; right: -50px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(217,70,168,0.22), transparent 70%); filter: blur(40px); }
+.story .quote-mark { font-family: 'Fraunces', serif; font-size: 92px; line-height: 0.3; color: var(--gold); margin-bottom: 10px; position: relative; }
+.story blockquote { font-family: 'Fraunces', serif; font-size: 31px; line-height: 1.35; font-weight: 500; margin: 0 0 40px; color: var(--text); position: relative; }
+.story blockquote em { font-style: italic; color: var(--gold); }
+.story-author { display: flex; align-items: center; gap: 18px; padding-top: 26px; border-top: 1px solid var(--border); position: relative; }
+.story-author .avatar-big { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--magenta)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 22px; font-family: 'Fraunces', serif; flex-shrink: 0; }
+.story-author .info .name { font-size: 16.5px; font-weight: 700; }
+.story-author .info .role { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.story-stat { text-align: center; padding: 30px 24px; background: rgba(0,0,0,0.30); border: 1px solid var(--border); border-radius: 22px; position: relative; }
+.story-stat .num { font-family: 'Inter Tight', sans-serif; font-size: 80px; font-weight: 900; letter-spacing: -0.045em; background: linear-gradient(135deg, var(--gold), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 16px; }
+.story-stat .label { font-size: 14px; color: var(--text-2); line-height: 1.5; max-width: 260px; margin: 0 auto; }
+.test-mini-row { max-width: 1240px; margin: 30px auto 0; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.test-mini { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 32px; backdrop-filter: blur(12px); }
+.test-mini blockquote { font-family: 'Fraunces', serif; font-size: 19px; line-height: 1.45; font-weight: 500; margin: 0 0 22px; }
+.test-mini .author { display: flex; align-items: center; gap: 13px; }
+.test-mini .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--magenta)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 14px; font-family: 'Fraunces', serif; flex-shrink: 0; }
+.test-mini .name { font-size: 13.5px; font-weight: 700; }
+.test-mini .role { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+
+/* BRIDGE */
+.bridge { position: relative; z-index: 1; padding: 140px 0 60px; }
+.bridge-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
+.bridge-stat { text-align: center; padding: 50px 40px; background: linear-gradient(135deg, rgba(230,179,71,0.10), rgba(217,70,168,0.05)); border: 1px solid rgba(230,179,71,0.30); border-radius: 28px; position: relative; }
+.bridge-stat::before { content:""; position: absolute; inset: -20px; background: radial-gradient(ellipse at center, rgba(230,179,71,0.25), transparent 70%); filter: blur(40px); z-index: -1; }
+.bridge-stat .pre { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; font-weight: 700; }
+.bridge-stat .big { font-family: 'Inter Tight', sans-serif; font-size: 96px; font-weight: 900; letter-spacing: -0.05em; line-height: 0.9; background: linear-gradient(135deg, var(--gold), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 18px; }
+.bridge-stat .post { font-family: 'Fraunces', serif; font-style: italic; font-size: 17px; color: var(--text-2); line-height: 1.5; }
+.bridge-text .ch-tag { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--purple-bright); margin-bottom: 22px; font-weight: 700; display: flex; align-items: center; gap: 14px; }
+.bridge-text .ch-tag::before { content:""; width: 32px; height: 1px; background: var(--purple-bright); opacity: 0.6; }
+.bridge-text h3 { font-family: 'Fraunces', serif; font-size: 52px; line-height: 1.08; letter-spacing: -0.022em; font-weight: 600; margin: 0 0 24px; }
+.bridge-text h3 em { font-style: italic; color: var(--gold); }
+.bridge-text h3 .gradient { background: linear-gradient(135deg, var(--purple-bright), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-style: normal; }
+.bridge-text p { font-size: 18px; color: var(--text-2); line-height: 1.6; margin: 0 0 30px; max-width: 520px; }
+.bridge-text .cta { display: inline-flex; align-items: center; gap: 8px; padding: 16px 28px; background: linear-gradient(135deg, var(--purple), var(--magenta)); color: #fff; border-radius: 999px; font-weight: 700; font-size: 15px; box-shadow: 0 14px 36px rgba(124,92,252,0.45); transition: transform 0.2s; }
+.bridge-text .cta:hover { transform: translateY(-2px); }
+
+/* PRICING */
+.pricing { position: relative; z-index: 1; padding: 80px 0 110px; }
+.pricing .section-head { text-align: center; margin-bottom: 36px; }
+.pricing .section-head h2 { font-size: 56px; }
+.pricing .section-head p { font-size: 17px; }
+.pricing-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px; gap: 4px; margin: 30px auto 26px; }
+.pricing-toggle .opt { padding: 10px 22px; border-radius: 999px; cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--text-2); transition: all 0.2s ease; display: flex; align-items: center; gap: 8px; }
+.pricing-toggle .opt.active { background: linear-gradient(135deg, var(--purple), var(--magenta)); color: #fff; box-shadow: 0 8px 22px rgba(124,92,252,0.45); }
+.pricing-toggle .save { padding: 3px 9px; background: rgba(20,184,127,0.20); border: 1px solid rgba(20,184,127,0.40); border-radius: 999px; font-size: 10.5px; font-weight: 800; color: var(--green); letter-spacing: 0.04em; text-transform: uppercase; }
+.pricing-explainer { text-align: center; max-width: 780px; margin: -10px auto 50px; padding: 0 40px; font-size: 14px; color: var(--text-2); line-height: 1.65; }
+.pricing-explainer strong { color: var(--green); }
+.pricing-explainer em { color: var(--text); font-style: normal; font-weight: 600; }
+.pricing-grid { max-width: 1340px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.plan { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 30px 24px; backdrop-filter: blur(12px); display: flex; flex-direction: column; transition: transform 0.3s ease, border-color 0.3s ease; }
+.plan:hover { transform: translateY(-3px); border-color: var(--border-bright); }
+.plan.featured { background: linear-gradient(135deg, rgba(124,92,252,0.20), rgba(217,70,168,0.10)); border-color: var(--border-bright); transform: scale(1.05); position: relative; box-shadow: 0 30px 70px rgba(124,92,252,0.30); }
+.plan.featured::before { content: "Most popular"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--purple), var(--magenta)); color: #fff; font-size: 10.5px; font-weight: 800; padding: 6px 14px; border-radius: 999px; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 8px 20px rgba(124,92,252,0.4); }
+.plan h4 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; margin: 0 0 6px; font-style: italic; }
+.plan-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; min-height: 38px; }
+.plan-price { display: flex; align-items: baseline; gap: 3px; margin-bottom: 6px; }
+.plan-price .cur { font-size: 17px; color: var(--text-2); }
+.plan-price .amt { font-family: 'Inter Tight', sans-serif; font-size: 46px; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+.plan-price .per { font-size: 12.5px; color: var(--muted); margin-left: 3px; }
+.plan-annual-note { font-size: 11.5px; color: var(--muted); margin-bottom: 14px; }
+.plan-quota { font-size: 10.5px; color: var(--purple-bright); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; margin-bottom: 16px; padding: 7px 9px; background: rgba(124,92,252,0.10); border-radius: 7px; text-align: center; line-height: 1.3; }
+.plan-cta { display: block; padding: 13px; text-align: center; border-radius: 999px; font-weight: 700; font-size: 13.5px; margin-bottom: 22px; transition: transform 0.2s ease; }
+.plan.featured .plan-cta { background: linear-gradient(135deg, var(--purple), var(--magenta)); color: #fff; box-shadow: 0 10px 28px rgba(124,92,252,0.40); }
+.plan:not(.featured) .plan-cta { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
+.plan-cta:hover { transform: translateY(-1px); }
+.plan-features { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.plan-features li { font-size: 12.5px; color: var(--text-2); padding-left: 22px; position: relative; line-height: 1.5; }
+.plan-features li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; font-size: 12px; }
+.plan-features li strong { color: var(--green); font-weight: 700; }
+.custom-link { text-align: center; margin-top: 32px; font-size: 13.5px; color: var(--muted); }
+.custom-link a { color: var(--purple-bright); text-decoration: underline; text-underline-offset: 3px; }
+
+/* FINAL */
+.final { position: relative; z-index: 1; padding: 160px 0 130px; text-align: center; }
+.final::before { content:""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 1px; height: 80px; background: linear-gradient(180deg, transparent, var(--gold-soft), transparent); }
+.final-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); margin-bottom: 36px; font-weight: 600; padding-top: 80px; }
+.final h2 { font-family: 'Fraunces', serif; font-size: 92px; line-height: 0.98; letter-spacing: -0.032em; font-weight: 800; max-width: 920px; margin: 0 auto 28px; padding: 0 40px; }
+.final h2 em { font-style: italic; color: var(--gold); }
+.final h2 .gradient { background: linear-gradient(135deg, var(--purple-bright), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-style: normal; }
+.final p { font-size: 19px; color: var(--text-2); max-width: 580px; margin: 0 auto 42px; padding: 0 40px; }
+.final-trust { display: flex; gap: 26px; justify-content: center; margin-top: 30px; font-size: 13px; color: var(--text-2); flex-wrap: wrap; }
+.final-trust span { display: flex; align-items: center; gap: 7px; }
+.final-trust span::before { content: "✓"; color: var(--green); font-weight: 700; }
+
+/* FOOTER */
+footer { background: linear-gradient(180deg, #0a0418, #05020e); padding: 80px 32px 36px; border-top: 1px solid var(--hairline); color: var(--muted); font-size: 13.5px; position: relative; z-index: 1; }
+footer .ftwrap { max-width: 1340px; margin: 0 auto; }
+footer .ftgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 44px; border-bottom: 1px solid var(--hairline); }
+footer .ftcol h4 { color: #fff; font-family: 'Inter Tight'; font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+footer .ftcol ul { list-style: none; display: flex; flex-direction: column; gap: 11px; padding: 0; margin: 0; }
+footer .ftcol a { color: var(--muted); font-size: 13.5px; transition: color 0.15s ease; }
+footer .ftcol a:hover { color: var(--text); }
+footer .ftbrand .logo { font-family: 'Fraunces', serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #fff; margin-bottom: 14px; display: inline-flex; align-items: center; gap: 12px; }
+footer .ftbrand .logo img { height: 32px; width: auto; }
+footer .ftbrand p { font-size: 13.5px; color: var(--muted); line-height: 1.65; max-width: 290px; margin-bottom: 22px; }
+footer .ftbrand .socials { display: flex; gap: 10px; }
+footer .ftbrand .socials a { width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; font-weight: 700; transition: all 0.15s ease; }
+footer .ftbrand .socials a:hover { background: rgba(124,92,252,0.18); border-color: var(--border-bright); color: #fff; }
+footer .ftbottom { padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); }
+footer .ftbottom .lp { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+footer .ftbottom .legal { display: flex; gap: 20px; flex-wrap: wrap; }
+footer .ftbottom .legal a { color: var(--muted); transition: color 0.15s ease; }
+footer .ftbottom .legal a:hover { color: var(--text); }
+footer .ftbadge { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; background: rgba(20,184,127,0.12); color: var(--green); border-radius: 7px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; }
+footer .ftbadge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+
+@media (max-width: 1180px) {
+  .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+  .plan:nth-child(4), .plan:nth-child(5) { grid-column: span 1; }
+}
+
+@media (max-width: 980px) {
+  .wrap, .wrap-tight, .logo-strip { padding: 0 20px; }
+  .nav-mid { display: none; }
+  .hero { padding: 50px 0 20px; }
+  .hero h1 { font-size: 44px; }
+  .hero p.lede { font-size: 16.5px; }
+  .cinema-section { padding: 40px 0 60px; }
+  .cinema-letterbox-wrap { padding: 0 20px; }
+  .cinema-play-mega { width: 100px; height: 100px; }
+  .cinema-play-mega::after { border-left-width: 30px; border-top-width: 19px; border-bottom-width: 19px; margin-left: 8px; }
+  .cinema-overlay { left: 20px; right: 20px; bottom: 20px; }
+  .cinema-overlay .left .title { font-size: 18px; }
+  .cinema-overlay .right { display: none; }
+  .cinema-bookend { top: 20px; left: 20px; }
+  .product-section { padding: 20px 0 60px; }
+  .product-section .ps-head h2 { font-size: 30px; }
+  .product-frame { padding: 0 20px; }
+  .product-grid { grid-template-columns: 1fr; }
+  .psidebar { display: none; }
+  .pkpis { grid-template-columns: repeat(2, 1fr); }
+  .chart-row { grid-template-columns: 1fr; }
+  .problem { padding: 70px 0 50px; }
+  .manifesto { font-size: 34px; }
+  .problem-row { grid-template-columns: 1fr; }
+  .problem-cell { padding: 30px 22px; }
+  .chapters-intro { padding: 80px 0 20px; }
+  .section-head h2 { font-size: 36px; }
+  .chapter { grid-template-columns: 1fr; gap: 36px; padding: 60px 20px; }
+  .chapter > .ch-text, .chapter.reverse > .ch-text { grid-column: 1; text-align: left; padding: 0; }
+  .chapter > .ch-text .ch-tag { justify-content: flex-start; }
+  .chapter > .ch-text .ch-tag::after { display: none; }
+  .chapter > .ch-text .chips { justify-content: flex-start; }
+  .chapter > .ch-text p.ch-lede { margin-left: 0; }
+  .chapter > .ch-video, .chapter.reverse > .ch-video { grid-column: 1; padding: 0; }
+  .timeline-node { display: none; }
+  .chapter-timeline { display: none; }
+  .ch-text h3 { font-size: 30px; }
+  .logo-strip { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .social { padding: 80px 0 40px; }
+  .story { grid-template-columns: 1fr; padding: 40px 26px; gap: 30px; }
+  .story blockquote { font-size: 22px; }
+  .story-stat .num { font-size: 56px; }
+  .test-mini-row { grid-template-columns: 1fr; padding: 0 20px; }
+  .bridge { padding: 80px 0 30px; }
+  .bridge-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 20px; }
+  .bridge-stat .big { font-size: 64px; }
+  .bridge-text h3 { font-size: 30px; }
+  .pricing { padding: 60px 0 80px; }
+  .pricing .section-head h2 { font-size: 32px; }
+  .pricing-grid { grid-template-columns: 1fr; padding: 0 20px; }
+  .plan.featured { transform: none; }
+  .final { padding: 70px 0 60px; }
+  .final h2 { font-size: 36px; }
+  footer .ftgrid { grid-template-columns: 1fr 1fr; gap: 30px; }
+  footer .ftbrand { grid-column: 1 / -1; }
+  footer .ftbottom { flex-direction: column; align-items: center; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-cinema">
+  <div class="grad-1"></div>
+  <div class="grad-2"></div>
+  <div class="grad-3"></div>
+  <div class="grid-overlay"></div>
+  <div class="vignette"></div>
+</div>
+
+<header class="topnav"><div class="wrap row">
+  <a href="/" class="brand"><img src="/logo-dark.png" alt="MetricVault" onerror="this.style.display='none'"><span>MetricVault</span></a>
+  <nav class="nav-mid">
+    <a href="#chapters">Platform</a>
+    <a href="#story">Customers</a>
+    <a href="#pricing">Pricing</a>
+    <a href="/blog">Journal</a>
+    <a href="/free/schema-validator">Free tools</a>
+  </nav>
+  <div class="nav-right">
+    <a href="/login.html" class="nav-link">Sign in</a>
+    <a href="/login.html?plan=free" class="cta-mini">Start free →</a>
+  </div>
+</div></header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-headline">
+    <div class="hero-eyebrow">The AI Search Era · 2026</div>
+    <h1>One domain.<br><em>Every signal</em> that <span class="gradient">matters.</span></h1>
+    <p class="lede">The first platform that measures how ChatGPT, Gemini, and Perplexity see your brand — alongside everything Google measures.</p>
+    <div class="hero-cta-row">
+      <a href="/login.html?plan=free" class="btn-primary">Start free 14-day trial →</a>
+      <a href="#demo" class="btn-secondary"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Watch 92-second demo</a>
+    </div>
+    <div class="hero-trust">
+      <span>No credit card</span>
+      <span>Cancel anytime</span>
+      <span>Free forever tier</span>
+    </div>
+  </div>
+</section>
+
+<!-- 21:9 LETTERBOX VIDEO -->
+<section class="cinema-section" id="demo">
+  <div class="cinema-letterbox-wrap">
+    <div class="letterbox">
+      <div class="glass-ring"></div>
+      <div class="letterbox-inner">
+        <div class="film-bars top"></div>
+        <div class="film-bars bot"></div>
+        <div class="cinema-bookend">
+          <div class="live-dot"></div>
+          <div class="live-text">REC · Live walkthrough</div>
+        </div>
+        <div class="cinema-play-mega"></div>
+        <div class="cinema-overlay">
+          <div class="left">
+            <div class="title"><em>The 92-Second Audit</em></div>
+            <div class="sub">URL paste · AI scan · competitor teardown · branded PDF</div>
+          </div>
+          <div class="right">
+            <div class="pill">▶ 01:32</div>
+            <div class="pill">4K UHD</div>
+            <div class="pill">No audio needed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PRODUCT PREVIEW — AI Visibility -->
+<section class="product-section">
+  <div class="ps-head">
+    <div class="ps-kicker">A glimpse inside the platform</div>
+    <h2>Your <em>AI Visibility</em> dashboard. <span style="background:linear-gradient(135deg,var(--purple-bright),var(--magenta));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Live data, every day.</span></h2>
+    <p>This is what your brand looks like across ChatGPT, Gemini, Perplexity, and AI Overviews — refreshed every 24 hours.</p>
+  </div>
+  <div class="product-frame">
+    <div class="pframe">
+      <div class="product-inner">
+        <div class="product-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="url">metricvaultai.com/dashboard/ai-visibility</div>
+          <div class="live-pill"><span class="d"></span> Live data</div>
+        </div>
+        <div class="product-grid">
+          <aside class="psidebar">
+            <h6>Workflows</h6>
+            <div class="psitem act"><div class="icn"></div> AI Visibility <span class="bdg">1cr</span></div>
+            <div class="psitem"><div class="icn"></div> Domain Overview <span class="bdg">6cr</span></div>
+            <div class="psitem"><div class="icn"></div> Backlink Profile <span class="bdg">5cr</span></div>
+            <div class="psitem"><div class="icn"></div> Keyword Magic <span class="bdg">1cr</span></div>
+            <div class="psitem"><div class="icn"></div> Competitor Battle <span class="bdg">3cr</span></div>
+            <div class="psitem"><div class="icn"></div> Content Engine <span class="bdg">1cr</span></div>
+            <div class="psitem"><div class="icn"></div> Press Pitch AI <span class="bdg">1cr</span></div>
+          </aside>
+          <main class="pmain">
+            <h4>AI Visibility · Last 30 days · metricvaultai.com</h4>
+            <div class="pkpis">
+              <div class="pkpi p"><div class="l">AI Citations</div><div class="v">94</div><div class="d">↑ +318%</div></div>
+              <div class="pkpi m"><div class="l">Voice Share</div><div class="v">28%</div><div class="d">↑ +12pts</div></div>
+              <div class="pkpi g"><div class="l">Sentiment</div><div class="v">+72</div><div class="d">positive</div></div>
+              <div class="pkpi a"><div class="l">Prompts Won</div><div class="v">41/68</div><div class="d">60% win</div></div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-box">
+                <h6>Citation Growth</h6>
+                <p>Across ChatGPT, Gemini, Perplexity, AI Overviews</p>
+                <svg viewBox="0 0 600 200" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="gradA" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b09cff" stop-opacity="0.55"/>
+                      <stop offset="100%" stop-color="#b09cff" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="gradB" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#d946a8" stop-opacity="0.40"/>
+                      <stop offset="100%" stop-color="#d946a8" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,170 C60,160 120,140 180,125 C240,108 300,85 360,65 C420,48 480,32 540,18 L600,10 L600,200 L0,200 Z" fill="url(#gradA)"/>
+                  <path d="M0,170 C60,160 120,140 180,125 C240,108 300,85 360,65 C420,48 480,32 540,18 L600,10" fill="none" stroke="#b09cff" stroke-width="2.5"/>
+                  <path d="M0,185 C60,180 120,170 180,158 C240,144 300,130 360,108 C420,90 480,78 540,62 L600,54 L600,200 L0,200 Z" fill="url(#gradB)"/>
+                  <path d="M0,185 C60,180 120,170 180,158 C240,144 300,130 360,108 C420,90 480,78 540,62 L600,54" fill="none" stroke="#d946a8" stroke-width="2"/>
+                  <circle cx="600" cy="10" r="6" fill="#b09cff"/>
+                  <circle cx="600" cy="54" r="5" fill="#d946a8"/>
+                </svg>
+              </div>
+              <div class="engines">
+                <h6>By Engine</h6>
+                <div class="engine gpt"><span class="name">ChatGPT</span><span class="meter"></span><span class="val">88</span></div>
+                <div class="engine gem"><span class="name">Gemini</span><span class="meter"></span><span class="val">64</span></div>
+                <div class="engine per"><span class="name">Perplexity</span><span class="meter"></span><span class="val">72</span></div>
+                <div class="engine aio"><span class="name">AI Overview</span><span class="meter"></span><span class="val">38</span></div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="logos">
+  <div class="lab">Used by marketing teams and agencies in 14 countries</div>
+  <div class="logo-strip">
+    <div class="ld">North<em>Stack</em></div>
+    <div class="ld">Pinnacle<em>.</em></div>
+    <div class="ld">Vivid&amp;Co</div>
+    <div class="ld">Cascade<em>·</em></div>
+    <div class="ld">Marlow</div>
+    <div class="ld">Quill House</div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem"><div class="wrap-tight">
+  <div class="problem-kicker">The blind spot</div>
+  <p class="manifesto">Your competitors are being recommended by <em>ChatGPT, Gemini, and Perplexity</em> — every hour, every day. <span class="gradient">And you have no idea.</span></p>
+  <div class="problem-row">
+    <div class="problem-cell">
+      <div class="num">— 01</div>
+      <h4>Recommendations you'll never see</h4>
+      <p>ChatGPT recommends your competitor. No click. No referrer. Analytics blind.</p>
+    </div>
+    <div class="problem-cell">
+      <div class="num">— 02</div>
+      <h4>Old tools, new game</h4>
+      <p>Ahrefs and Semrush bolted AI features onto products built for 2014. MetricVault was designed for this era.</p>
+    </div>
+    <div class="problem-cell">
+      <div class="num">— 03</div>
+      <h4>The window is closing</h4>
+      <p>Citation share compounds. Every week you don't measure, the gap widens.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- CHAPTERS INTRO -->
+<section class="chapters-intro">
+  <div class="section-head">
+    <div class="section-kicker">The Platform</div>
+    <h2>Nine chapters. <em>One platform.</em><br><span class="gradient">Every signal that matters.</span></h2>
+    <p>30+ tools across SEO, AI, content, social, ads, and brand monitoring.</p>
+  </div>
+</section>
+
+<!-- CHAPTERS — TIMELINE -->
+<section class="chapters" id="chapters">
+  <div class="chapters-timeline-wrap">
+    <div class="chapter-timeline"></div>
+
+    <div class="chapter">
+      <div class="ch-text">
+        <div class="ch-tag">AI Search Intelligence</div>
+        <h3>Know what <em>ChatGPT</em> says about you. <span class="gradient">Before anyone else.</span></h3>
+        <p class="ch-lede">Citations, sentiment, voice share, and prompt-by-prompt coverage across 4 AI engines.</p>
+        <div class="chips"><span class="chip">ChatGPT</span><span class="chip">Gemini</span><span class="chip">Perplexity</span></div>
+        <a class="ch-link" href="/login.html?plan=free">See it in action →</a>
+      </div>
+      <div class="timeline-node"><div class="node-dot"></div><div class="node-num">i.</div></div>
+      <div class="ch-video">
+        <div class="vframe"><div class="vinner">
+          <div class="vbadge">▶ AI Visibility</div>
+          <div class="play-sm"></div>
+          <div class="vsubtitle">Citations across 4 engines</div>
+          <div class="vduration">0:18</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="chapter reverse">
+      <div class="ch-video">
+        <div class="vframe"><div class="vinner">
+          <div class="vbadge live">● LIVE DATA</div>
+          <div class="play-sm"></div>
+          <div class="vsubtitle">Domain Overview · live</div>
+          <div class="vduration">0:22</div>
+        </div></div>
+      </div>
+      <div class="timeline-node"><div class="node-dot"></div><div class="node-num">ii.</div></div>
+      <div class="ch-text">
+        <div class="ch-tag">SEO Intelligence Suite</div>
+        <h3>Every SEO signal, <em>from one URL.</em></h3>
+        <p class="ch-lede">Domain Overview, Backlinks, Keyword Magic, Position Tracker, Site Audit, Local SEO — real DataForSEO.</p>
+        <div class="chips"><span class="chip">9 tools</span><span class="chip">Real data</span><span class="chip">4 exports</span></div>
+        <a class="ch-link" href="/login.html?plan=free">See it in action →</a>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="ch-text">
+        <div class="ch-tag">Competitive Intelligence</div>
+        <h3>Head-to-head <em>teardowns</em> in <span class="gradient">92 seconds.</span></h3>
+        <p class="ch-lede">Competitor Battle, Keyword Gap, Bulk Analysis (200 domains), AI Competitor Research.</p>
+        <div class="chips"><span class="chip">5 tools</span><span class="chip">Action plan</span></div>
+        <a class="ch-link" href="/login.html?plan=free">See it in action →</a>
+      </div>
+      <div class="timeline-node"><div class="node-dot"></div><div class="node-num">iii.</div></div>
+      <div class="ch-video">
+        <div class="vframe"><div class="vinner">
+          <div class="vbadge">▶ Competitor Battle</div>
+          <div class="play-sm"></div>
+          <div class="vsubtitle">You vs them, every prompt</div>
+          <div class="vduration">0:22</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="chapter reverse">
+      <div class="ch-video">
+        <div class="vframe"><div class="vinner">
+          <div class="vbadge">▶ Content Engine</div>
+          <div class="play-sm"></div>
+          <div class="vsubtitle">Article + 8 platform adaptations</div>
+          <div class="vduration">0:16</div>
+        </div></div>
+      </div>
+      <div class="timeline-node"><div class="node-dot"></div><div class="node-num">iv.</div></div>
+      <div class="ch-text">
+        <div class="ch-tag">Content Engine</div>
+        <h3>One brief → <em>eight platforms.</em></h3>
+        <p class="ch-lede">SEO Brief, Article Writer, Optimizer, Press Pitch AI, Repurpose to 8 social formats in your brand voice.</p>
+        <div class="chips"><span class="chip">8 tools</span><span class="chip">1 → 8 formats</span></div>
+        <a class="ch-link" href="/login.html?plan=free">See it in action →</a>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="ch-text">
+        <div class="ch-tag">Technical SEO</div>
+        <h3>Ten technical tools. <em>Free forever.</em></h3>
+        <p class="ch-lede">Schema, robots.txt, PageSpeed, redirects, tech stack, headers, sitemap, hreflang, mixed content, OnPage.</p>
+        <div class="chips"><span class="chip">10 tools</span><span class="chip">Unlimited</span></div>
+        <a class="ch-link" href="/free/schema-validator">See it in action →</a>
+      </div>
+      <div class="timeline-node"><div class="node-dot"></div><div class="node-num">v.</div></div>
+      <div class="ch-video">
+        <div class="vframe"><div class="vinner">
+          <div class="vbadge live">● LIVE DATA</div>
+          <div class="play-sm"></div>
+          <div class="vsubtitle">11 crawls in parallel</div>
+          <div class="vduration">0:24</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="chapter reverse">
+      <div class="ch-video">
+        <div class="vframe"><div class="vinner">
+          <div class="vbadge">▶ Brand Performance</div>
+          <div class="play-sm"></div>
+          <div class="vsubtitle">Sentiment + share of voice</div>
+          <div class="vduration">0:20</div>
+        </div></div>
+      </div>
+      <div class="timeline-node"><div class="node-dot"></div><div class="node-num">vi.</div></div>
+      <div class="ch-text">
+        <div class="ch-tag">Brand &amp; Sentiment</div>
+        <h3>Brand health, <em>across every channel.</em></h3>
+        <p class="ch-lede">Brand Performance, Brand Monitor, Media Monitoring, Press Pitch AI — sentiment and earned media.</p>
+        <div class="chips"><span class="chip">4 tools</span><span class="chip">Press Pitch AI</span></div>
+        <a class="ch-link" href="/login.html?plan=free">See it in action →</a>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="ch-text">
+        <div class="ch-tag">Social &amp; Audience</div>
+        <h3>Who's winning, <em>overlapping,</em> partnering.</h3>
+        <p class="ch-lede">Social Tracker, Analytics, Influencer Analysis, Audience Overlap — every platform.</p>
+        <div class="chips"><span class="chip">4 tools</span><span class="chip">Influencer DB</span></div>
+        <a class="ch-link" href="/login.html?plan=free">See it in action →</a>
+      </div>
+      <div class="timeline-node"><div class="node-dot"></div><div class="node-num">vii.</div></div>
+      <div class="ch-video">
+        <div class="vframe"><div class="vinner">
+          <div class="vbadge">▶ Social Analytics</div>
+          <div class="play-sm"></div>
+          <div class="vsubtitle">Audience overlap heatmap</div>
+          <div class="vduration">0:18</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="chapter reverse">
+      <div class="ch-video">
+        <div class="vframe"><div class="vinner">
+          <div class="vbadge">▶ PPC Research</div>
+          <div class="play-sm"></div>
+          <div class="vsubtitle">Competitor ad creative library</div>
+          <div class="vduration">0:20</div>
+        </div></div>
+      </div>
+      <div class="timeline-node"><div class="node-dot"></div><div class="node-num">viii.</div></div>
+      <div class="ch-text">
+        <div class="ch-tag">Advertising Intelligence</div>
+        <h3>Reverse-engineer <em>their paid strategy.</em></h3>
+        <p class="ch-lede">PPC Research, Advertising Research, PLA Research, Ad Launch Kit, AdClarity — keywords, creatives, SKUs.</p>
+        <div class="chips"><span class="chip">5 tools</span><span class="chip">PPC + Shopping</span></div>
+        <a class="ch-link" href="/login.html?plan=free">See it in action →</a>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="ch-text">
+        <div class="ch-tag">Workflows + Analyst AI</div>
+        <h3>Five workflows. <em>One conversation.</em></h3>
+        <p class="ch-lede">5 workflow engines fire 5-6 tools at once. Analyst AI chat remembers everything and answers from your real data.</p>
+        <div class="chips"><span class="chip">5 workflows</span><span class="chip">Analyst AI</span></div>
+        <a class="ch-link" href="/login.html?plan=free">See it in action →</a>
+      </div>
+      <div class="timeline-node"><div class="node-dot"></div><div class="node-num">ix.</div></div>
+      <div class="ch-video">
+        <div class="vframe"><div class="vinner">
+          <div class="vbadge">▶ Analyst AI</div>
+          <div class="play-sm"></div>
+          <div class="vsubtitle">"Who's winning Q4?" answered live</div>
+          <div class="vduration">0:24</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL STORY -->
+<section class="social" id="story">
+  <div class="section-head">
+    <div class="section-kicker">A Story</div>
+    <h2><em>"Found it Monday.</em><br>Fixed it Friday."</h2>
+  </div>
+  <div class="story">
+    <div>
+      <div class="quote-mark">"</div>
+      <blockquote>We caught a competitor outranking us in ChatGPT recommendations for a <em>$40K/mo keyword</em>. Found it Monday. Fixed it Friday. That single insight paid for two years of MetricVault.</blockquote>
+      <div class="story-author">
+        <div class="avatar-big">JR</div>
+        <div class="info"><div class="name">Jamie Reyes</div><div class="role">Head of Growth, NorthStack</div></div>
+      </div>
+    </div>
+    <div class="story-stat">
+      <div class="num">$960K</div>
+      <div class="label">annualized revenue protected from the single insight surfaced in week one.</div>
+    </div>
+  </div>
+  <div class="test-mini-row">
+    <div class="test-mini">
+      <blockquote>"Replaced Ahrefs + Semrush + an AI tracker. $480/mo → $79. Same data, the AI engines included."</blockquote>
+      <div class="author"><div class="avatar">AD</div><div><div class="name">Anna Diaz</div><div class="role">Freelance SEO</div></div></div>
+    </div>
+    <div class="test-mini">
+      <blockquote>"The 92-second teardown is unfair advantage on sales calls. Every prospect, every time."</blockquote>
+      <div class="author"><div class="avatar">MK</div><div><div class="name">Marc Klein</div><div class="role">Director, Vivid&amp;Co</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE -->
+<section class="bridge">
+  <div class="bridge-inner">
+    <div class="bridge-stat">
+      <div class="pre">Jamie's first week</div>
+      <div class="big">$40K</div>
+      <div class="post"><em>... in monthly revenue, protected by one insight from MetricVault.</em></div>
+    </div>
+    <div class="bridge-text">
+      <div class="ch-tag">Now it's your turn</div>
+      <h3>You don't need a <em>$960K story</em> to start. <span class="gradient">You need a domain and 92 seconds.</span></h3>
+      <p>Every plan begins free. Forever. Upgrade only when you need more than 5 premium reports a month.</p>
+      <a href="#pricing" class="cta">See pricing →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING (5-tier) -->
+<section class="pricing" id="pricing">
+  <div class="section-head">
+    <div class="section-kicker">Pricing</div>
+    <h2>Plans that scale with <em>your ambition.</em></h2>
+    <p>Start free. Upgrade only when you need more premium reports, more seats, or more workflows. Cancel anytime.</p>
+    <div class="pricing-toggle" id="billingToggle" role="tablist" aria-label="Billing period">
+      <div class="opt active" data-billing="monthly" role="tab">Monthly</div>
+      <div class="opt" data-billing="annual" role="tab">Annual <span class="save">Save 20%</span></div>
+    </div>
+  </div>
+  <p class="pricing-explainer"><strong>Unlimited keyword research, SERP, content tools, and 10 technical-SEO tools on every plan.</strong> Monthly quotas only meter <em>premium reports</em> — Domain Overview, Backlink Profile, Influencer Analysis, PLA Research, and Competitor Battle.</p>
+
+  <div class="pricing-grid">
+    <div class="plan">
+      <h4>Free</h4>
+      <p class="plan-desc">Try the platform with no credit card. Perfect for testing or hobbyist site owners.</p>
+      <div class="plan-price"><span class="cur">$</span><span class="amt" data-monthly="0" data-annual="0">0</span><span class="per">/mo</span></div>
+      <div class="plan-annual-note">No credit card · Forever free</div>
+      <div class="plan-quota">5 premium reports / mo · unlimited light tools</div>
+      <a class="plan-cta" href="/login.html?plan=free">Start free</a>
+      <ul class="plan-features">
+        <li><strong>Unlimited</strong> light tools (keyword research, SERP, content)</li>
+        <li><strong>10 free technical SEO tools</strong> — unlimited</li>
+        <li>5 premium reports/mo — Domain Overview or Backlink Profile</li>
+        <li>AI Visibility on ChatGPT / Gemini / Perplexity</li>
+        <li>1 seat · PDF / CSV exports</li>
+        <li>Community support</li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <h4>Starter</h4>
+      <p class="plan-desc">For solo marketers and founders running their first AI search audits.</p>
+      <div class="plan-price"><span class="cur">$</span><span class="amt" data-monthly="19" data-annual="15">19</span><span class="per">/mo</span></div>
+      <div class="plan-annual-note" id="starterAnnualNote">Billed monthly</div>
+      <div class="plan-quota">100 premium reports / mo · unlimited light tools</div>
+      <a class="plan-cta" href="/login.html?plan=starter" onclick="if(typeof openCheckout==='function'){event.preventDefault();openCheckout('starter')}">Start free 14-day trial</a>
+      <ul class="plan-features">
+        <li><strong>Unlimited</strong> keyword research, SERP, content, technical</li>
+        <li>10 technical SEO tools <strong>FREE &amp; unlimited</strong></li>
+        <li>AI Visibility — ChatGPT / Gemini / Perplexity</li>
+        <li>30+ AI &amp; real-data SEO tools</li>
+        <li>1 seat · PDF / CSV exports</li>
+        <li>Email support</li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <h4>Pro</h4>
+      <p class="plan-desc">For freelancers and small agencies running weekly client reports.</p>
+      <div class="plan-price"><span class="cur">$</span><span class="amt" data-monthly="79" data-annual="63">79</span><span class="per">/mo</span></div>
+      <div class="plan-annual-note" id="proAnnualNote">Billed monthly</div>
+      <div class="plan-quota">500 premium reports / mo · unlimited light tools</div>
+      <a class="plan-cta" href="/login.html?plan=pro" onclick="if(typeof openCheckout==='function'){event.preventDefault();openCheckout('pro')}">Start free 14-day trial</a>
+      <ul class="plan-features">
+        <li>Everything in Starter</li>
+        <li>500 premium reports/mo (~80 Domain Overviews)</li>
+        <li>White-label branded PDF reports</li>
+        <li>Up to 5 team seats</li>
+        <li>Chrome extension</li>
+        <li>Priority email support</li>
+      </ul>
+    </div>
+
+    <div class="plan featured">
+      <h4>Agency</h4>
+      <p class="plan-desc">Built for agencies managing 5-15 clients in one workspace.</p>
+      <div class="plan-price"><span class="cur">$</span><span class="amt" data-monthly="249" data-annual="199">249</span><span class="per">/mo</span></div>
+      <div class="plan-annual-note" id="agencyAnnualNote">Billed monthly</div>
+      <div class="plan-quota">2,000 premium reports / mo · unlimited light tools</div>
+      <a class="plan-cta" href="/login.html?plan=agency" onclick="if(typeof openCheckout==='function'){event.preventDefault();openCheckout('agency')}">Start free 14-day trial</a>
+      <ul class="plan-features">
+        <li>Everything in Pro</li>
+        <li>2,000 premium reports/mo (~330 Domain Overviews)</li>
+        <li>Up to 15 team seats</li>
+        <li>Scheduled briefs — daily / weekly digests</li>
+        <li>Public share links &amp; client portal</li>
+        <li>Priority support</li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <h4>Enterprise</h4>
+      <p class="plan-desc">For in-house teams and large agencies running daily multi-client reports.</p>
+      <div class="plan-price"><span class="cur">$</span><span class="amt" data-monthly="749" data-annual="599">749</span><span class="per">/mo</span></div>
+      <div class="plan-annual-note" id="entAnnualNote">Billed monthly</div>
+      <div class="plan-quota">10,000 premium reports / mo · unlimited light tools</div>
+      <a class="plan-cta" href="/login.html?plan=enterprise" onclick="if(typeof openCheckout==='function'){event.preventDefault();openCheckout('enterprise')}">Start free 14-day trial</a>
+      <ul class="plan-features">
+        <li>Everything in Agency</li>
+        <li>10,000 premium reports/mo (~1,600 Domain Overviews)</li>
+        <li>Unlimited team seats &amp; client workspaces</li>
+        <li>API access — generate your own keys</li>
+        <li>Dedicated account manager &amp; SLA</li>
+        <li>Custom integrations on request</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="custom-link">Need something custom? <a href="mailto:support@metricvaultai.com?subject=Custom%20plan%20enquiry">Talk to us about custom pricing</a></p>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="final-eyebrow">—— Begin ——</div>
+  <h2>The next decade of search<br>is being <em>decided right now.</em></h2>
+  <p>Start your free 14-day trial. No credit card. Unlimited free tools forever.</p>
+  <a href="/login.html?plan=free" class="btn-primary">Start free 14-day trial →</a>
+  <div class="final-trust">
+    <span>No credit card</span>
+    <span>Cancel anytime</span>
+    <span>Free forever tier</span>
+    <span>14-day Pro trial</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftwrap">
+    <div class="ftgrid">
+      <div class="ftcol ftbrand">
+        <a href="/" class="logo"><img src="/logo-dark.png" alt="MetricVault" onerror="this.style.display='none'"><span>MetricVault</span></a>
+        <p>SEO + AI search intelligence for marketing teams. Watch your brand across Google, ChatGPT, Gemini, and Perplexity — from one workspace.</p>
+        <div class="socials">
+          <a href="https://chromewebstore.google.com/detail/macfgcdhiennkcmhhejbmcgifhbjjkcc" target="_blank" rel="noopener" aria-label="Chrome extension" title="Chrome extension">Cr</a>
+          <a href="mailto:support@metricvaultai.com" aria-label="Email support" title="Email support">@</a>
+          <a href="https://stats.uptimerobot.com/" target="_blank" rel="noopener" aria-label="Status page" title="Status page">↑</a>
+        </div>
+      </div>
+      <div class="ftcol">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#chapters">Features</a></li>
+          <li><a href="/login.html?plan=free">All tools</a></li>
+          <li><a href="#demo">Watch demo</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="/free/schema-validator">Free tools</a></li>
+          <li><a href="https://chromewebstore.google.com/detail/macfgcdhiennkcmhhejbmcgifhbjjkcc" target="_blank" rel="noopener">Chrome extension</a></li>
+        </ul>
+      </div>
+      <div class="ftcol">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="/login.html">Log in</a></li>
+          <li><a href="/login.html?plan=free">Sign up free</a></li>
+          <li><a href="/dashboard">Dashboard</a></li>
+          <li><a href="/login.html?plan=pro">Upgrade to Pro</a></li>
+          <li><a href="mailto:support@metricvaultai.com?subject=Billing%20Question">Billing</a></li>
+        </ul>
+      </div>
+      <div class="ftcol">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="mailto:support@metricvaultai.com?subject=Support%20Request">Support</a></li>
+          <li><a href="mailto:support@metricvaultai.com?subject=Custom%20plan%20enquiry">Talk to sales</a></li>
+          <li><a href="https://stats.uptimerobot.com/" target="_blank" rel="noopener">System status</a></li>
+          <li><a href="mailto:support@metricvaultai.com?subject=Feature%20request">Feature requests</a></li>
+        </ul>
+      </div>
+      <div class="ftcol">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of service</a></li>
+          <li><a href="/privacy.html#cookies">Cookies</a></li>
+          <li><a href="mailto:support@metricvaultai.com?subject=GDPR%20request">GDPR &amp; data</a></li>
+          <li><a href="mailto:support@metricvaultai.com?subject=Security">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftbottom">
+      <div class="lp">
+        <span>© 2026 MetricVault · All rights reserved.</span>
+        <span class="ftbadge">All systems operational</span>
+      </div>
+      <div class="legal">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="mailto:support@metricvaultai.com?subject=Support%20Request">Support</a>
+        <a href="https://stats.uptimerobot.com/" target="_blank" rel="noopener">Status</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Pricing monthly/annual toggle
+(function(){
+  var toggle = document.getElementById('billingToggle');
+  if (!toggle) return;
+  var opts = toggle.querySelectorAll('.opt');
+  var amts = document.querySelectorAll('.plan .plan-price .amt');
+  var notes = {
+    'starterAnnualNote': { monthly: 'Billed monthly', annual: 'Billed annually · Save $48/yr' },
+    'proAnnualNote':     { monthly: 'Billed monthly', annual: 'Billed annually · Save $192/yr' },
+    'agencyAnnualNote':  { monthly: 'Billed monthly', annual: 'Billed annually · Save $600/yr' },
+    'entAnnualNote':     { monthly: 'Billed monthly', annual: 'Billed annually · Save $1,800/yr' }
+  };
+  opts.forEach(function(o){
+    o.addEventListener('click', function(){
+      opts.forEach(function(x){ x.classList.remove('active'); });
+      o.classList.add('active');
+      var mode = o.getAttribute('data-billing');
+      amts.forEach(function(a){
+        var v = a.getAttribute(mode === 'annual' ? 'data-annual' : 'data-monthly');
+        a.textContent = v;
+      });
+      Object.keys(notes).forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.textContent = notes[id][mode];
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

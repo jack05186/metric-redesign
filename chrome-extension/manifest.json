@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "MetricVault \u2014 Instant SEO Intelligence",
+  "short_name": "MetricVault",
+  "version": "2.1.1",
+  "description": "Click any URL to see its SEO authority, traffic, top keywords, tech stack, and AI visibility \u2014 powered by MetricVault.",
+  "author": "MetricVault",
+  "homepage_url": "https://metricvaultai.com",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MetricVault \u2014 SEO Quickview",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://metricvaultai.com/*",
+    "https://www.bing.com/*",
+    "https://www.google.com/*",
+    "https://www.metricvaultai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.bing.com/search*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://metricvaultai.com/*",
+        "https://www.metricvaultai.com/*"
+      ],
+      "js": [
+        "site-marker.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon-16.png",
+        "icons/icon-32.png"
+      ],
+      "matches": [
+        "https://www.google.com/*",
+        "https://www.bing.com/*"
+      ]
+    }
+  ]
+}

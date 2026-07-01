@@ -1,0 +1,47 @@
+name: Deploy to Cloudflare Pages (metricvaultai-seo)
+
+on:
+  push:
+    branches: [main, redesign]
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Stage assets into dist/
+        run: |
+          mkdir -p dist
+          # Best-effort copy of every top-level static + worker file. Each cp
+          # uses '|| true' so a missing file on a particular branch doesn't
+          # fail the whole deploy (the redesign branch may diverge from main).
+          for f in _worker.js index.html dashboard.html dashboard-preview.html admin.html login.html privacy.html terms.html manifest.json mobile.css chat-widget.js pwa-install.js blog.html sw.js icon-192.svg icon-512.svg icon-192.png icon-512.png favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png logo-dark.png logo-light.png og-image.png _headers _routes.json REDESIGN-PLAN.md README.md; do
+            [ -f "$f" ] && cp -p "$f" dist/ || true
+          done
+          # Copy whole icons/ tree (sidebar PNGs etc.)
+          [ -d icons ] && cp -rp icons dist/ || true
+          [ -d free-tools ] && cp -rp free-tools dist/ || true
+          : > dist/.assetsignore
+          ls -la dist/ | head -20
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@latest pages deploy dist/ \
+            --project-name=metricvaultai-seo \
+            --branch="${GITHUB_REF_NAME}" \
+            --commit-dirty=true \
+            --commit-hash="${{ github.sha }}"

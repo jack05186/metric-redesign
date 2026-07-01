@@ -1,0 +1,61 @@
+/* MetricVault SERP badge styles */
+.mv-serp-badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 2px 6px 2px 4px;
+  background: linear-gradient(135deg, rgba(124,92,252,0.08), rgba(217,70,168,0.08));
+  border: 1px solid rgba(124,92,252,0.25);
+  border-radius: 999px;
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #7c5cfc;
+  cursor: pointer;
+  vertical-align: middle;
+  text-decoration: none !important;
+  line-height: 1.2;
+  transition: all 0.12s ease;
+  user-select: none;
+}
+.mv-serp-badge:hover {
+  background: linear-gradient(135deg, rgba(124,92,252,0.15), rgba(217,70,168,0.15));
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(124,92,252,0.2);
+}
+.mv-badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(135deg, #7c5cfc, #D946A8);
+  color: #fff !important;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.mv-badge-label { color: #7c5cfc; font-weight: 600; }
+.mv-badge-score {
+  color: #fff;
+  background: #8B7EB8;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  min-width: 18px;
+  text-align: center;
+}
+.mv-badge-score.mv-loading {
+  background: rgba(124,92,252,0.2);
+  color: #7c5cfc;
+  animation: mv-pulse 1.2s ease-in-out infinite;
+}
+@keyframes mv-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}

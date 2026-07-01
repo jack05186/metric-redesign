@@ -1,0 +1,26 @@
+# MetricVault AI — robots.txt
+User-agent: *
+Allow: /
+
+# Block app-internal pages from indexing
+Disallow: /admin.html
+Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /api/
+Disallow: /functions/
+Disallow: /index-legacy.html
+
+Sitemap: https://metricvaultai.com/sitemap.xml
+
+# AI crawler explicit allows
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /

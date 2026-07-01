@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog — MetricVault AI</title>
+    <meta
+      name="description"
+      content="Honest essays on SEO, AI search visibility, and growth for SaaS founders."
+    />
+    <meta
+      name="keywords"
+      content="AI SEO blog, AI search visibility blog, SaaS SEO tips, growth for SaaS founders, how to measure AI visibility, MetricVault AI"
+    />
+    <link rel="canonical" href="https://metricvaultai.com/blog.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://metricvaultai.com/blog.html" />
+    <meta property="og:title" content="Blog — MetricVault AI" />
+    <meta
+      property="og:description"
+      content="Honest essays on SEO, AI search visibility, and growth for SaaS founders."
+    />
+    <meta
+      property="og:image"
+      content="https://metricvaultai.com/og-image.png"
+    />
+    <meta property="og:site_name" content="MetricVault AI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Blog — MetricVault AI" />
+    <meta
+      name="twitter:description"
+      content="Honest essays on SEO, AI search visibility, and growth for SaaS founders."
+    />
+    <meta
+      name="twitter:image"
+      content="https://metricvaultai.com/og-image.png"
+    />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#7c5cfc" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Blog — MetricVault AI",
+        "description": "Honest essays on SEO, AI search visibility, and growth for SaaS founders.",
+        "url": "https://metricvaultai.com/blog.html",
+        "publisher": {
+          "@type": "Organization",
+          "name": "MetricVault AI",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://metricvaultai.com/logo-dark.png"
+          }
+        },
+        "hasPart": [
+          {
+            "@type": "BlogPosting",
+            "headline": "The 5 SEO things nobody tells SaaS founders",
+            "description": "I spent two years watching founders get steamrolled by the same SEO advice over and over.",
+            "image": "https://metricvaultai.com/blog-hero.jpg",
+            "datePublished": "2026-04-01",
+            "author": {
+              "@type": "Person",
+              "name": "Albert Brown",
+              "jobTitle": "Founder, MetricVault"
+            },
+            "url": "https://metricvaultai.com/blog/the-5-seo-things-nobody-tells-saas-founders.html"
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      /* ===== shared shell ===== */
+      :root {
+        --bg: #05020e;
+        --bg-2: #0a0420;
+        --surface: rgba(255, 255, 255, 0.04);
+        --surface-2: rgba(255, 255, 255, 0.07);
+        --text: #f3f0ff;
+        --text-2: #cbc4e6;
+        --muted: #948cb8;
+        --muted-soft: #6e6892;
+        --purple: #7c5cfc;
+        --purple-bright: #b09cff;
+        --magenta: #d946a8;
+        --magenta-bright: #f472b6;
+        --cyan: #06d6f5;
+        --cyan-bright: #67e8f9;
+        --gold: #e6b347;
+        --gold-bright: #f5c965;
+        --accent: #22d3ee;
+        --accent-soft: #06b6d4;
+        --green: #14b87f;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.14);
+        --border-bright: rgba(124, 92, 252, 0.34);
+        --hairline: rgba(255, 255, 255, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+        overflow-x: clip;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 92px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+      }
+      .bg-cinema {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .bg-cinema .vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center top,
+          transparent 30%,
+          rgba(0, 0, 0, 0.55) 100%
+        );
+      }
+      .bg-cinema .grad-1 {
+        position: absolute;
+        top: -300px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1500px;
+        height: 1200px;
+        background: radial-gradient(
+          ellipse,
+          rgba(124, 92, 252, 0.13) 0%,
+          rgba(217, 70, 168, 0.05) 38%,
+          transparent 65%
+        );
+        animation: drift 60s ease-in-out infinite;
+      }
+      .bg-cinema .grad-3 {
+        position: absolute;
+        bottom: -100px;
+        left: -150px;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(
+          circle,
+          rgba(34, 211, 238, 0.08),
+          transparent 60%
+        );
+        filter: blur(90px);
+      }
+      .bg-cinema .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.015) 1px,
+            transparent 1px
+          );
+        background-size: 120px 120px;
+        mask-image: radial-gradient(
+          ellipse at 50% 0%,
+          black 0%,
+          transparent 60%
+        );
+      }
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(18px, -24px) scale(1.02);
+        }
+      }
+      .topnav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        padding: 20px 0;
+        background: rgba(5, 2, 14, 0.78);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-bottom: 1px solid var(--hairline);
+      }
+      .topnav .row {
+        max-width: 1340px;
+        margin: 0 auto;
+        padding: 0 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+      .brand img {
+        height: 32px;
+        width: auto;
+        display: block;
+      }
+      .nav-mid {
+        display: flex;
+        gap: 36px;
+        font-size: 14px;
+        color: var(--text-2);
+        font-weight: 500;
+      }
+      .nav-mid a {
+        transition: color 0.2s;
+      }
+      .nav-mid a:hover,
+      .nav-mid a.active {
+        color: var(--purple-bright);
+      }
+      .nav-right {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .nav-link {
+        font-size: 14px;
+        color: var(--text-2);
+        font-weight: 500;
+      }
+      .cta-mini {
+        padding: 11px 22px;
+        background: linear-gradient(135deg, var(--purple), var(--magenta));
+        color: #fff;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 13px;
+        box-shadow: 0 6px 16px rgba(124, 92, 252, 0.28);
+        transition: transform 0.2s;
+      }
+      .cta-mini:hover {
+        transform: translateY(-1px);
+      }
+      .nav-toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--border-strong);
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.05);
+        cursor: pointer;
+        padding: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .nav-toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--text);
+        border-radius: 2px;
+        transition:
+          transform 0.25s ease,
+          opacity 0.2s ease;
+      }
+      .topnav.open .nav-toggle span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+      .topnav.open .nav-toggle span:nth-child(2) {
+        opacity: 0;
+      }
+      .topnav.open .nav-toggle span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+      .nav-mid .nav-mobile-only {
+        display: none;
+      }
+      footer {
+        background: linear-gradient(180deg, #0a0418, #05020e);
+        padding: 80px 32px 36px;
+        border-top: 1px solid var(--hairline);
+        color: var(--muted);
+        font-size: 13.5px;
+        position: relative;
+        z-index: 1;
+      }
+      footer .ftwrap {
+        max-width: 1340px;
+        margin: 0 auto;
+      }
+      footer .ftgrid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+        gap: 40px;
+        padding-bottom: 44px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      footer .ftcol h4 {
+        color: #fff;
+        font-family: "Inter Tight";
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      footer .ftcol ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        padding: 0;
+        margin: 0;
+      }
+      footer .ftcol a {
+        color: var(--muted);
+        font-size: 13.5px;
+        transition: color 0.15s ease;
+      }
+      footer .ftcol a:hover {
+        color: var(--text);
+      }
+      footer .ftbrand .logo {
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 23px;
+        letter-spacing: -0.02em;
+        color: #fff;
+        margin-bottom: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      footer .ftbrand .logo img {
+        height: 32px;
+        width: auto;
+      }
+      footer .ftbrand p {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.65;
+        max-width: 290px;
+        margin-bottom: 22px;
+      }
+      footer .ftcontact {
+        list-style: none;
+        margin: 22px 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        font-size: 13px;
+        color: var(--text-2);
+      }
+      footer .ftcontact li {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+      }
+      footer .ftcontact .lbl {
+        flex-shrink: 0;
+        min-width: 52px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted-soft);
+        font-weight: 700;
+      }
+      footer .ftcontact a {
+        color: var(--text-2);
+      }
+      footer .ftbottom {
+        padding-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      footer .ftbottom .lp {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      footer .ftbottom .legal {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      footer .ftbottom .legal a:hover {
+        color: var(--text);
+      }
+      footer .ftbadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 10px;
+        background: rgba(20, 184, 127, 0.12);
+        color: var(--green);
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+      footer .ftbadge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      /* ===== blog index ===== */
+      .blog-wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 80px 40px 90px;
+      }
+      .blog-head {
+        max-width: 720px;
+        margin: 0 0 52px;
+      }
+      .blog-head .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+      .blog-head .kicker .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 14px var(--accent);
+        animation: pulse 2s ease-in-out infinite;
+        flex-shrink: 0;
+      }
+      .blog-head .kicker::after {
+        content: "";
+        width: 40px;
+        height: 1px;
+        background: var(--accent);
+        opacity: 0.4;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.65;
+        }
+      }
+      .blog-head h1 {
+        font-family: "Fraunces", serif;
+        font-weight: 400;
+        font-size: clamp(46px, 7vw, 84px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin: 0 0 18px;
+        color: #fff;
+      }
+      .blog-head p {
+        font-size: 19px;
+        line-height: 1.55;
+        color: var(--text-2);
+        margin: 0;
+        max-width: 600px;
+      }
+
+      .post-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 28px;
+      }
+      .post-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow:
+          0 2px 4px rgba(0, 0, 0, 0.3),
+          0 22px 50px -30px rgba(0, 0, 0, 0.6);
+        transition:
+          transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .post-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--border-bright);
+        box-shadow:
+          0 2px 4px rgba(0, 0, 0, 0.3),
+          0 30px 60px -28px rgba(0, 0, 0, 0.65),
+          0 24px 70px -40px rgba(124, 92, 252, 0.4);
+      }
+      .post-card .thumb {
+        display: block;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: #0a0420;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .post-card .thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .post-card:hover .thumb img {
+        transform: scale(1.04);
+      }
+      .post-card .body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 26px 26px 28px;
+      }
+      .post-card .chip {
+        display: inline-flex;
+        align-self: flex-start;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 13px;
+        background: rgba(34, 211, 238, 0.09);
+        border: 1px solid rgba(34, 211, 238, 0.28);
+        color: var(--accent);
+        border-radius: 999px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .post-card h2 {
+        font-family: "Fraunces", serif;
+        font-weight: 400;
+        font-size: 27px;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin: 0 0 12px;
+        color: #fff;
+      }
+      .post-card .excerpt {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--text-2);
+        margin: 0 0 20px;
+      }
+      .post-card .card-meta {
+        margin-top: auto;
+        padding-top: 18px;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .post-card .card-meta .who {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        color: var(--muted);
+      }
+      .post-card .card-meta .arrow {
+        font-size: 15px;
+        color: var(--purple-bright);
+        transition: transform 0.2s;
+      }
+      .post-card:hover .card-meta .arrow {
+        transform: translateX(3px);
+      }
+
+      /* reveal-on-scroll (matches main site ScrollFX) */
+      .reveal {
+        opacity: 0;
+        transition:
+          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+      }
+      .reveal-up {
+        transform: translateY(34px);
+      }
+      .reveal-scale {
+        transform: scale(0.96);
+      }
+      .reveal.in-view {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (max-width: 980px) {
+        .topnav .row {
+          padding: 0 22px;
+        }
+        .nav-mid {
+          display: none;
+        }
+        .nav-toggle {
+          display: flex;
+        }
+        .topnav.open .nav-mid {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: rgba(5, 2, 14, 0.97);
+          backdrop-filter: blur(24px);
+          -webkit-backdrop-filter: blur(24px);
+          border-bottom: 1px solid var(--hairline);
+          padding: 6px 22px 14px;
+          box-shadow: 0 24px 44px rgba(0, 0, 0, 0.5);
+          z-index: 60;
+        }
+        .topnav.open .nav-mid a {
+          padding: 14px 2px;
+          font-size: 16px;
+          color: var(--text);
+          border-bottom: 1px solid var(--hairline);
+        }
+        .topnav.open .nav-mid a:last-child {
+          border-bottom: none;
+        }
+        .topnav.open .nav-mid .nav-mobile-only {
+          display: block;
+          color: var(--purple-bright);
+        }
+        .blog-wrap {
+          padding: 56px 24px 70px;
+        }
+        .blog-head {
+          margin-bottom: 40px;
+        }
+        footer {
+          padding: 64px 22px 32px;
+        }
+        footer .ftgrid {
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+        footer .ftbrand {
+          grid-column: 1 / -1;
+        }
+        footer .ftbottom {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+      }
+      @media (max-width: 560px) {
+        .topnav {
+          padding: 15px 0;
+        }
+        .topnav .row {
+          padding: 0 18px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .brand img {
+          height: 26px;
+        }
+        .nav-link {
+          display: none;
+        }
+        .cta-mini {
+          padding: 11px 16px;
+          font-size: 12.5px;
+        }
+        .blog-wrap {
+          padding: 44px 18px 60px;
+        }
+        .blog-head h1 {
+          font-size: 38px;
+          line-height: 1.06;
+          overflow-wrap: anywhere;
+        }
+        .blog-head p {
+          font-size: 16.5px;
+        }
+        .post-grid {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .post-card .body {
+          padding: 22px 20px 24px;
+        }
+        .post-card h2 {
+          font-size: 24px;
+        }
+        footer {
+          padding: 56px 18px 32px;
+        }
+        footer .ftgrid {
+          grid-template-columns: 1fr;
+          gap: 26px;
+        }
+      }
+      @media (max-width: 400px) {
+        .blog-wrap {
+          padding: 40px 14px 52px;
+        }
+        .blog-head .kicker {
+          font-size: 10.5px;
+          gap: 11px;
+        }
+        .blog-head .kicker::after {
+          display: none;
+        }
+        .blog-head h1 {
+          font-size: 33px;
+          line-height: 1.08;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+        .blog-head p {
+          font-size: 15.5px;
+        }
+        .post-card .body {
+          padding: 20px 16px 22px;
+        }
+        .post-card h2 {
+          font-size: 22px;
+          overflow-wrap: anywhere;
+        }
+        footer {
+          padding: 52px 16px 30px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .bg-cinema .grad-1 {
+          animation: none !important;
+        }
+        .blog-head .kicker .dot {
+          animation: none !important;
+        }
+        .post-card,
+        .post-card .thumb img,
+        .post-card .card-meta .arrow {
+          transition: none !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-cinema">
+      <div class="grad-1"></div>
+      <div class="grad-3"></div>
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+    </div>
+
+    <header class="topnav">
+      <div class="row">
+        <a href="/" class="brand" aria-label="MetricVault"
+          ><img src="/logo-dark.png" alt="MetricVault AI"
+        /></a>
+        <nav class="nav-mid">
+          <a href="/#chapters">Platform</a>
+          <a href="/#story">Customers</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/blog.html" class="active">Blog</a>
+          <a href="/free-tools/schema-validator">Free tools</a>
+          <a href="/login.html" class="nav-mobile-only">Sign in</a>
+        </nav>
+        <div class="nav-right">
+          <a href="/login.html" class="nav-link">Sign in</a>
+          <a href="/login.html?plan=free" class="cta-mini">Start free &rarr;</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-wrap">
+      <header class="blog-head">
+        <span class="kicker"
+          ><span class="dot"></span>The MetricVault Journal</span
+        >
+        <h1>Honest essays for SaaS founders.</h1>
+        <p>
+          Field notes on SEO, AI search visibility, and growth &mdash; written
+          for the one person wearing 12 hats, not the agency with a 30-person
+          team.
+        </p>
+      </header>
+
+      <div class="post-grid">
+        <a
+          class="post-card"
+          href="/blog/the-5-seo-things-nobody-tells-saas-founders.html"
+          aria-label="Read: The 5 SEO things nobody tells SaaS founders"
+        >
+          <span class="thumb"
+            ><img
+              src="/blog-hero.jpg"
+              alt="SEO and marketing analytics charts on a laptop screen"
+              width="1280"
+              height="720"
+              loading="lazy"
+          /></span>
+          <div class="body">
+            <span class="chip">Honest essay &middot; 8 min read</span>
+            <h2>The 5 SEO things nobody tells SaaS founders.</h2>
+            <p class="excerpt">
+              I spent two years watching founders get steamrolled by the same
+              SEO advice over and over. Most of it is designed for agencies
+              managing Fortune 500 budgets &mdash; not one person with 12 hats.
+              Here's what actually matters when you're shipping a product and
+              also trying to rank.
+            </p>
+            <div class="card-meta">
+              <span class="who">Albert Brown &middot; April 2026</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="ftwrap">
+        <div class="ftgrid">
+          <div class="ftcol ftbrand">
+            <a href="/" class="logo" aria-label="MetricVault"
+              ><img src="/logo-dark.png" alt="MetricVault AI"
+            /></a>
+            <p>
+              SEO + AI search intelligence for marketing teams. Watch your brand
+              across Google, ChatGPT, Gemini, and Perplexity &mdash; from one
+              workspace.
+            </p>
+            <ul class="ftcontact">
+              <li>
+                <span class="lbl">Office</span><span>Hollywood, FL 33020</span>
+              </li>
+              <li>
+                <span class="lbl">Phone</span
+                ><a href="tel:+13055635051">+1 (305) 563-5051</a>
+              </li>
+              <li>
+                <span class="lbl">Email</span
+                ><a href="mailto:hello@metricvaultai.com"
+                  >hello@metricvaultai.com</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="ftcol">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="/#chapters">Features</a></li>
+              <li><a href="/login.html?plan=free">All tools</a></li>
+              <li><a href="/#demo">Watch demo</a></li>
+              <li><a href="/#pricing">Pricing</a></li>
+              <li>
+                <a href="/free-tools/schema-validator">Free tools</a>
+              </li>
+            </ul>
+          </div>
+          <div class="ftcol">
+            <h4>Account</h4>
+            <ul>
+              <li><a href="/login.html">Log in</a></li>
+              <li><a href="/login.html?plan=free">Sign up free</a></li>
+              <li><a href="/dashboard.html">Dashboard</a></li>
+              <li><a href="/login.html?plan=pro">Upgrade to Pro</a></li>
+            </ul>
+          </div>
+          <div class="ftcol">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="/blog.html">Blog</a></li>
+              <li><a href="mailto:hello@metricvaultai.com">Support</a></li>
+              <li>
+                <a href="mailto:hello@metricvaultai.com">Talk to sales</a>
+              </li>
+              <li>
+                <a
+                  href="https://stats.uptimerobot.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >System status</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="ftcol">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="/legal.html#privacy">Privacy policy</a></li>
+              <li><a href="/legal.html#terms">Terms of service</a></li>
+              <li><a href="/legal.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ftbottom">
+          <div class="lp">
+            <span>&copy; 2026 MetricVault &middot; All rights reserved.</span>
+            <span class="ftbadge">All systems operational</span>
+          </div>
+          <div class="legal">
+            <a href="/legal.html#privacy">Privacy</a>
+            <a href="/legal.html#terms">Terms</a>
+            <a
+              href="https://stats.uptimerobot.com/"
+              target="_blank"
+              rel="noopener"
+              >Status</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "939c9fce56364a7b9890acd7efda278d"}'
+    ></script>
+
+    <script>
+      /* Mobile nav hamburger */
+      (function () {
+        var nav = document.querySelector(".topnav");
+        var btn = nav && nav.querySelector(".nav-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        nav.querySelectorAll(".nav-mid a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            nav.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+          });
+        });
+      })();
+
+      /* Reveal-on-scroll (same mechanism as the main site) */
+      (function () {
+        if (!("IntersectionObserver" in window)) return;
+        var groups = [
+          [".blog-head", "reveal-up", false],
+          [".post-card", "reveal-up", true],
+        ];
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("in-view");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+        );
+        groups.forEach(function (g) {
+          var sel = g[0],
+            variant = g[1],
+            stagger = g[2];
+          document.querySelectorAll(sel).forEach(function (el, i) {
+            el.classList.add("reveal", variant);
+            if (stagger) el.style.transitionDelay = Math.min(i, 7) * 0.08 + "s";
+            io.observe(el);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+_worker.js
+wrangler.toml
+.assetsignore
+.git/**
+.github/**
+.wrangler/**
+README.md
+.gitignore
+C:*
+
+# Binding MONITOR_DB added to Pages production — forces redeploy 2026-04-19T18:58:41Z

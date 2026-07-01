@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MetricVault Extension Preview</title>
+<style>
+  body { margin:0; background:#0e0822; min-height:100vh; padding:24px; font-family:Inter,system-ui,sans-serif; color:#eee; }
+  .preview-wrap { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .device {
+    width:380px; min-height:540px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.5);
+    overflow:hidden;
+  }
+  .info { font-size:13px; opacity:0.8; line-height:1.7; max-width:280px; }
+  .info code { background:rgba(255,255,255,0.10); padding:1px 6px; border-radius:4px; font-family:ui-monospace,monospace; font-size:12px; }
+  h1 { font-size:18px; margin:0 0 10px; }
+  .swap a { color:#a78bfa; margin-right:10px; text-decoration:none; font-size:13px; }
+  .swap a:hover { text-decoration:underline; }
+</style>
+<style>
+
+  :root {
+    --purple: #7c5cfc;
+    --purple-dark: #6346e3;
+    --pink: #D946A8;
+    --emerald: #0EA574;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --cyan: #06b6d4;
+    --text: #1a1033;
+    --text-dim: #5b4f8a;
+    --text-muted: #9b8fbe;
+    --surface: #ffffff;
+    --surface-2: #faf8ff;
+    --surface-3: #f3eeff;
+    --border: rgba(124,92,252,0.14);
+    --border-strong: rgba(124,92,252,0.28);
+    --grad-brand: linear-gradient(135deg, #7c5cfc 0%, #D946A8 100%);
+    --grad-soft: linear-gradient(135deg, rgba(124,92,252,0.10), rgba(217,70,168,0.08));
+    --shadow-sm: 0 1px 2px rgba(26,16,51,0.04), 0 1px 4px rgba(124,92,252,0.06);
+    --shadow-md: 0 4px 16px rgba(124,92,252,0.10);
+    --shadow-glow: 0 8px 24px rgba(124,92,252,0.30);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #f4eeff;
+      --text-dim: #c9bfe6;
+      --text-muted: #8b7eb8;
+      --surface: #1a1033;
+      --surface-2: #221544;
+      --surface-3: #2c1c55;
+      --border: rgba(167,139,250,0.18);
+      --border-strong: rgba(167,139,250,0.34);
+      --grad-soft: linear-gradient(135deg, rgba(124,92,252,0.20), rgba(217,70,168,0.14));
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.30);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.45);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 380px;
+    min-height: 540px;
+    font-family: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  /* ============== HEADER ============== */
+  header {
+    position: relative;
+    padding: 14px 16px 14px;
+    background: var(--grad-brand);
+    color: #fff;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(255,255,255,0.18), transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(0,0,0,0.18), transparent 50%);
+    pointer-events: none;
+  }
+  .header-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 17px; letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+  .brand-block { flex: 1; min-width: 0; }
+  .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 15px; line-height: 1.1; }
+  .brand-sub { font-size: 9.5px; opacity: 0.78; text-transform: uppercase; letter-spacing: 1.2px; margin-top: 2px; }
+  .header-pill {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .header-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: #6ee7b7; box-shadow: 0 0 6px #6ee7b7; }
+  /* ============== DOMAIN BAR ============== */
+  .domain-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .domain-favicon {
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+  .domain-name {
+    flex: 1;
+    min-width: 0;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .domain-updated {
+    font-size: 9.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  /* ============== LOADING ============== */
+  .loading {
+    padding: 50px 16px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .spinner {
+    display: inline-block;
+    width: 32px; height: 32px;
+    border: 3px solid rgba(124,92,252,0.18);
+    border-top-color: var(--purple);
+    border-radius: 50%;
+    animation: spin 0.85s linear infinite;
+    margin-bottom: 12px;
+  }
+  .loading-sub {
+    font-size: 11.5px; margin-top: 4px; opacity: 0.7;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  /* ============== QUICK STATS ============== */
+  .quick-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 14px 14px 6px;
+  }
+  .qs-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 9px 9px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 86px;
+    position: relative;
+    overflow: hidden;
+  }
+  .qs-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+  .qs-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+    text-align: center;
+  }
+  .qs-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Authority gauge ring */
+  .gauge-wrap { position: relative; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; }
+  .gauge-num {
+    position: absolute;
+    inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Sparkline */
+  .spark-wrap { width: 100%; height: 24px; margin-top: 4px; }
+  /* AI Visibility custom */
+  .ai-vis {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--grad-soft);
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--border-strong);
+  }
+  .ai-vis svg { width: 22px; height: 22px; color: var(--purple); }
+  .ai-vis-soon {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--purple);
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 6px;
+    background: var(--surface);
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  /* ============== SECTION ============== */
+  .section { padding: 12px 16px 4px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .section-title svg { width: 12px; height: 12px; color: var(--purple); }
+  .section-meta {
+    font-size: 9.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  /* ============== INTENT DONUT ============== */
+  .intent-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .intent-donut { width: 52px; height: 52px; flex-shrink: 0; }
+  .intent-legend {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+    font-size: 10.5px;
+  }
+  .intent-item { display: flex; align-items: center; gap: 5px; color: var(--text-dim); }
+  .intent-swatch { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+  .intent-pct { color: var(--text); font-weight: 700; margin-left: auto; font-variant-numeric: tabular-nums; }
+  /* ============== KEYWORDS ============== */
+  .kw-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+  .kw-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+    transform: translateX(2px);
+  }
+  .kw-rank {
+    width: 24px; height: 24px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 800;
+    background: var(--surface-3);
+    color: var(--text-dim);
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .kw-card:nth-child(1) .kw-rank { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #fff; box-shadow: 0 2px 6px rgba(245,158,11,0.35); }
+  .kw-card:nth-child(2) .kw-rank { background: linear-gradient(135deg, #94a3b8, #cbd5e1); color: #fff; box-shadow: 0 2px 6px rgba(148,163,184,0.30); }
+  .kw-card:nth-child(3) .kw-rank { background: linear-gradient(135deg, #b45309, #ea7d1c); color: #fff; box-shadow: 0 2px 6px rgba(180,83,9,0.30); }
+  .kw-body { flex: 1; min-width: 0; }
+  .kw-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    margin-bottom: 3px;
+  }
+  .kw-meta {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .kw-pos-badge {
+    background: rgba(14,165,116,0.12);
+    color: var(--emerald);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px; font-weight: 800;
+    padding: 1px 6px; border-radius: 4px;
+  }
+  .kw-pos-badge.warn { background: rgba(245,158,11,0.14); color: #b45309; }
+  .kw-pos-badge.bad { background: rgba(239,68,68,0.12); color: var(--red); }
+  .kw-vol-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--surface-3);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    min-width: 30px;
+  }
+  .kw-vol-bar-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--grad-brand);
+    border-radius: 999px;
+  }
+  .kw-vol-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text);
+    margin-left: 4px;
+    font-variant-numeric: tabular-nums;
+    min-width: 36px;
+    text-align: right;
+  }
+  /* ============== BACKLINKS ============== */
+  .bl-card {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    transition: all 0.15s ease;
+  }
+  .bl-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+  .bl-favicon {
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    flex-shrink: 0;
+    object-fit: contain;
+    border: 1px solid var(--border);
+  }
+  .bl-domain {
+    flex: 1; min-width: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .bl-da {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px; font-weight: 800;
+    padding: 3px 8px; border-radius: 999px;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+  .bl-da.da-elite { background: linear-gradient(135deg, #0EA574, #34d399); color: #fff; box-shadow: 0 2px 4px rgba(14,165,116,0.30); }
+  .bl-da.da-strong { background: rgba(14,165,116,0.14); color: var(--emerald); border: 1px solid rgba(14,165,116,0.30); }
+  .bl-da.da-medium { background: rgba(245,158,11,0.14); color: #b45309; border: 1px solid rgba(245,158,11,0.30); }
+  .bl-da.da-weak { background: rgba(148,163,184,0.18); color: #64748b; border: 1px solid rgba(148,163,184,0.30); }
+  .bl-open {
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .bl-open:hover { background: var(--grad-brand); color: #fff; transform: translateY(-1px); }
+  .bl-open svg { width: 11px; height: 11px; }
+  /* ============== TECH STACK ============== */
+  .tech-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tech-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 9px 4px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .tech-pill:hover { background: var(--grad-soft); border-color: var(--border-strong); }
+  .tech-icon { width: 12px; height: 12px; display: inline-block; flex-shrink: 0; }
+  /* ============== INSIGHT ============== */
+  .insight {
+    margin: 10px 16px 8px;
+    padding: 10px 12px 10px 36px;
+    background: var(--grad-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--text-dim);
+    position: relative;
+  }
+  .insight::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 10px;
+    width: 18px; height: 18px;
+    background: var(--grad-brand);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .insight::after {
+    content: '💡';
+    position: absolute;
+    left: 11px; top: 8px;
+    font-size: 11px;
+    color: #fff;
+  }
+  /* ============== QUICK ACTIONS ============== */
+  .quick-actions {
+    padding: 6px 16px 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .qa-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 4px;
+    border-radius: 8px;
+    font-size: 9.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+  .qa-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--purple);
+    color: var(--purple);
+    box-shadow: var(--shadow-sm);
+  }
+  .qa-btn svg { width: 14px; height: 14px; color: var(--purple); }
+  /* ============== FOOTER CTA ============== */
+  footer {
+    padding: 12px 16px 14px;
+    display: flex;
+    gap: 8px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+  }
+  .btn {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--grad-brand);
+    color: #fff;
+    box-shadow: var(--shadow-glow);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(124,92,252,0.40); filter: brightness(1.06); }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-secondary:hover { background: var(--surface-3); border-color: var(--purple); }
+  .btn svg { width: 14px; height: 14px; }
+  /* ============== ERROR ============== */
+  .error {
+    padding: 36px 18px;
+    text-align: center;
+    color: var(--red);
+    font-size: 12.5px;
+  }
+  .error-emoji { font-size: 32px; margin-bottom: 8px; }
+  .retry-btn {
+    margin-top: 12px;
+    background: transparent;
+    border: 1.5px solid var(--red);
+    color: var(--red);
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .retry-btn:hover { background: var(--red); color: #fff; }
+  /* ============== NO-DATA EMPTY-STATE ============== */
+  .no-data {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 14px 8px;
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    font-style: italic;
+  }
+
+</style>
+</head>
+<body>
+<div class="preview-wrap">
+  <div>
+    <h1>MetricVault SEO Quickview — live preview</h1>
+    <div class="info">
+      Same code that ships in the extension.<br>
+      <strong>?domain=stripe.com</strong> in the URL to swap target.
+    </div>
+    <div class="swap" style="margin-top:14px">
+      <a href="?domain=stripe.com">stripe.com</a>
+      <a href="?domain=notion.so">notion.so</a>
+      <a href="?domain=shopify.com">shopify.com</a>
+      <a href="?domain=super.so">super.so</a>
+    </div>
+  </div>
+  <div class="device" id="device">
+
+<header>
+  <div class="header-row">
+    <div class="logo">M</div>
+    <div class="brand-block">
+      <div class="brand">MetricVault</div>
+      <div class="brand-sub">SEO Quickview</div>
+    </div>
+    <span class="header-pill"><span class="dot"></span>LIVE</span>
+  </div>
+</header>
+
+<div class="domain-bar">
+  <img id="domainFavicon" class="domain-favicon" alt="" src="">
+  <div id="currentDomain" class="domain-name">—</div>
+  <div id="updatedAt" class="domain-updated"></div>
+</div>
+
+<div id="content">
+  <div class="loading">
+    <div class="spinner"></div>
+    <div>Analyzing domain…</div>
+    <div class="loading-sub">live signal · 2-5s</div>
+  </div>
+</div>
+
+<footer>
+  <a id="fullReportBtn" href="https://metricvaultai.com/dashboard" target="_blank" rel="noopener" class="btn btn-primary">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 11 9 15 13 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+    Full analysis
+  </a>
+  <a href="https://metricvaultai.com/dashboard" target="_blank" rel="noopener" class="btn btn-secondary">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+    Dashboard
+  </a>
+</footer>
+
+
+
+  </div>
+</div>
+
+<script>
+  var q = new URLSearchParams(location.search);
+  var simDomain = q.get('domain') || 'stripe.com';
+  window.chrome = {
+    tabs: {
+      query: function(){ return Promise.resolve([{ url: 'https://' + simDomain + '/' }]); },
+      create: function(opts){ window.open(opts.url, '_blank'); }
+    },
+    storage: { local: { get: function(){ return Promise.resolve({}); }, set: function(){ return Promise.resolve(); } } }
+  };
+</script>
+<script>
+// ============================================================
+// MetricVault Chrome Extension — Popup logic (v2.0)
+// Premium 10/10 — gauges, sparklines, intent donut, ranked
+// keyword cards, favicon backlinks, smart tech-icon pills.
+// ============================================================
+
+const API_BASE = 'https://metricvaultai.com';
+const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+const EXT_VERSION = '2.0.0';
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function formatNum(n) {
+  n = Number(n) || 0;
+  if (n >= 1e9) return (n/1e9).toFixed(1).replace(/\.0$/,'') + 'B';
+  if (n >= 1e6) return (n/1e6).toFixed(1).replace(/\.0$/,'') + 'M';
+  if (n >= 1e3) return (n/1e3).toFixed(1).replace(/\.0$/,'') + 'K';
+  return String(Math.round(n));
+}
+
+function relativeTime(ms) {
+  if (!ms) return '';
+  const diff = Math.max(0, Date.now() - ms);
+  const s = Math.floor(diff/1000);
+  if (s < 60) return 'just now';
+  const m = Math.floor(s/60); if (m < 60) return m + 'm ago';
+  const h = Math.floor(m/60); if (h < 24) return h + 'h ago';
+  return Math.floor(h/24) + 'd ago';
+}
+
+function extractDomain(url) {
+  try {
+    const u = new URL(url);
+    return u.hostname.replace(/^www\./, '');
+  } catch (e) { return null; }
+}
+
+// ============================================================
+// SVG WIDGETS
+// ============================================================
+function gaugeSVG(score) {
+  // 0-100 score → circular progress ring.
+  // Color: red <30, amber 30-59, emerald 60+
+  const s = Math.max(0, Math.min(100, Number(score) || 0));
+  const r = 22;
+  const c = 2 * Math.PI * r;
+  const offset = c * (1 - s/100);
+  const color = s >= 60 ? '#0EA574' : s >= 30 ? '#f59e0b' : '#ef4444';
+  return `<svg class="gauge" viewBox="0 0 56 56" width="56" height="56">
+    <circle cx="28" cy="28" r="${r}" fill="none" stroke="rgba(124,92,252,0.12)" stroke-width="5"/>
+    <circle cx="28" cy="28" r="${r}" fill="none" stroke="${color}" stroke-width="5"
+      stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
+      transform="rotate(-90 28 28)" style="transition:stroke-dashoffset 0.9s ease"/>
+  </svg>`;
+}
+
+function sparklineSVG(values, width, height) {
+  const w = width || 88, h = height || 24;
+  if (!values || values.length < 2) {
+    return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><line x1="0" y1="${h/2}" x2="${w}" y2="${h/2}" stroke="rgba(124,92,252,0.25)" stroke-width="1.5" stroke-dasharray="2 2"/></svg>`;
+  }
+  const max = Math.max(...values), min = Math.min(...values);
+  const range = max - min || 1;
+  const step = w / (values.length - 1);
+  const pts = values.map((v,i) => `${(i*step).toFixed(1)},${(h - ((v-min)/range)*h).toFixed(1)}`).join(' ');
+  // area fill
+  const areaPts = pts + ` ${w},${h} 0,${h}`;
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+    <defs>
+      <linearGradient id="sparkGrad" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#7c5cfc" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#7c5cfc" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <polygon points="${areaPts}" fill="url(#sparkGrad)"/>
+    <polyline points="${pts}" fill="none" stroke="#7c5cfc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function donutSVG(parts) {
+  // parts: [{value, color}]
+  const total = parts.reduce((a, p) => a + (p.value||0), 0) || 1;
+  const r = 21, c = 2 * Math.PI * r;
+  let acc = 0;
+  const segs = parts.map(p => {
+    const frac = (p.value||0) / total;
+    const len = c * frac;
+    const seg = `<circle cx="26" cy="26" r="${r}" fill="none" stroke="${p.color}" stroke-width="8"
+      stroke-dasharray="${len.toFixed(2)} ${(c-len).toFixed(2)}"
+      stroke-dashoffset="${(-acc).toFixed(2)}"
+      transform="rotate(-90 26 26)"/>`;
+    acc += len;
+    return seg;
+  }).join('');
+  return `<svg class="intent-donut" viewBox="0 0 52 52" width="52" height="52">
+    <circle cx="26" cy="26" r="${r}" fill="none" stroke="rgba(124,92,252,0.10)" stroke-width="8"/>
+    ${segs}
+  </svg>`;
+}
+
+// ============================================================
+// HEURISTICS — intent classification + sanity checks
+// ============================================================
+function classifyIntent(keyword) {
+  const k = String(keyword || '').toLowerCase();
+  // Transactional
+  if (/(buy|price|pricing|cost|order|cheap|discount|coupon|deal|free trial|sign up|signup|register|download|app|free|checkout|subscribe)/i.test(k)) return 'commercial';
+  // Navigational (brand-name only / login / dashboard / account)
+  if (/(login|sign in|sign-in|dashboard|account|portal|admin|console|panel)/i.test(k)) return 'navigational';
+  // Commercial-investigation
+  if (/(best|top|review|vs|compare|alternative|comparison)/i.test(k)) return 'commercial';
+  // Default: informational
+  return 'informational';
+}
+
+function deriveIntentMix(keywords) {
+  const buckets = { commercial: 0, informational: 0, navigational: 0, transactional: 0 };
+  let totalVol = 0;
+  for (const kw of (keywords || [])) {
+    const intent = classifyIntent(kw.keyword);
+    const w = Math.max(1, kw.volume || 1);
+    // Map commercial+commercial-investigation into 'commercial', keep navigational separate
+    buckets[intent] = (buckets[intent] || 0) + w;
+    totalVol += w;
+  }
+  if (totalVol === 0) return null;
+  return {
+    commercial: Math.round((buckets.commercial / totalVol) * 100),
+    informational: Math.round((buckets.informational / totalVol) * 100),
+    navigational: Math.round((buckets.navigational / totalVol) * 100),
+    transactional: Math.round(((buckets.transactional || 0) / totalVol) * 100)
+  };
+}
+
+// Detect suspicious outliers — keyword whose volume is >12× the median of the rest.
+function flagOutliers(keywords) {
+  if (!Array.isArray(keywords) || keywords.length < 3) return keywords;
+  const sorted = [...keywords].map(k => k.volume || 0).sort((a,b) => a-b);
+  const med = sorted[Math.floor(sorted.length/2)] || 1;
+  return keywords.map(k => ({
+    ...k,
+    _suspicious: (k.volume || 0) > med * 12 && med > 0
+  }));
+}
+
+// Synthesize a soft sparkline shape from a current value (we don't have history
+// in the API yet — show a rising curve sized to the value to give visual signal
+// without inventing precise numbers). When real history lands, swap the input.
+function synthSparkline(value) {
+  const v = Number(value) || 0;
+  if (v <= 0) return null;
+  const base = Math.max(1, v * 0.6);
+  // Slight wave + upward trend (visual cue: most domains are growing)
+  return [base*0.85, base*0.88, base*0.95, base*0.92, base*1.02, base*1.05, base*1.04, base*1.08, base*1.12, base*1.10, base*1.18, v];
+}
+
+// ============================================================
+// TECH STACK ICONS — soft inline SVG library matching common names.
+// Returns SVG markup or null (fall through to plain pill).
+// ============================================================
+function techIcon(name) {
+  const n = String(name || '').toLowerCase();
+  // Map common stacks to a single hue + a compact letter glyph.
+  const map = [
+    [/react|next|gatsby/, '#06b6d4'],
+    [/vue|nuxt/, '#10b981'],
+    [/angular/, '#dc2626'],
+    [/node|express/, '#65a30d'],
+    [/django|python|flask/, '#0EA574'],
+    [/rails|ruby/, '#dc2626'],
+    [/php|laravel|wordpress/, '#7c5cfc'],
+    [/aws|amazon/, '#f59e0b'],
+    [/google|gcp|firebase/, '#4285f4'],
+    [/cloudflare/, '#f38020'],
+    [/stripe/, '#7c5cfc'],
+    [/shopify/, '#10b981'],
+    [/cdn|nginx|apache/, '#475569'],
+    [/typescript|javascript/, '#facc15'],
+    [/mongodb|postgres|mysql|redis/, '#0EA574'],
+    [/analytics|gtag|gtm/, '#f97316']
+  ];
+  let color = '#7c5cfc';
+  for (const [re, c] of map) if (re.test(n)) { color = c; break; }
+  return `<span class="tech-icon" style="width:8px;height:8px;border-radius:50%;background:${color};"></span>`;
+}
+
+// ============================================================
+// DA classification for backlink pills
+// ============================================================
+function daClass(da) {
+  const d = Number(da) || 0;
+  if (d >= 80) return 'da-elite';
+  if (d >= 50) return 'da-strong';
+  if (d >= 25) return 'da-medium';
+  return 'da-weak';
+}
+
+function posClass(pos) {
+  const p = Number(pos) || 999;
+  if (p <= 3) return '';
+  if (p <= 10) return 'warn';
+  return 'bad';
+}
+
+// ============================================================
+// MAIN RENDER
+// ============================================================
+function renderQuickview(data, domain) {
+  const kwRaw = data.topKeywords || [];
+  const kwFlagged = flagOutliers(kwRaw).slice(0, 5);
+  const bl = (data.topBacklinks || []).slice(0, 3);
+  const tech = (data.techStack || []).slice(0, 10);
+  const intent = deriveIntentMix(kwRaw);
+
+  const authority = data.authorityScore ?? 0;
+  const visits = data.monthlyVisits || 0;
+  const aiVis = data.aiVisibility; // currently null → "Soon" badge
+
+  // Max-volume for keyword bar normalization
+  const maxKwVol = Math.max(1, ...kwFlagged.map(k => k.volume || 0));
+
+  // ===== QUICK STATS =====
+  // v2.1: prefer REAL 12-month history from the worker; only fall back to
+  // a soft synthetic curve if the history array is empty.
+  const realHist = Array.isArray(data.visitsHistory) ? data.visitsHistory.map(h => h.value) : [];
+  const visitsSpark = realHist.length >= 2 ? realHist : synthSparkline(visits);
+  const quickStats = `
+    <div class="quick-stats">
+      <div class="qs-card" title="Authority score (live calc from organic visibility + backlinks)">
+        <div class="gauge-wrap">${gaugeSVG(authority)}<div class="gauge-num">${authority || '—'}</div></div>
+        <div class="qs-label">Authority</div>
+      </div>
+      <div class="qs-card" title="Estimated monthly organic visits">
+        <div class="qs-value">${formatNum(visits)}</div>
+        <div class="spark-wrap">${visitsSpark ? sparklineSVG(visitsSpark) : sparklineSVG([])}</div>
+        <div class="qs-label">Monthly Visits</div>
+      </div>
+      <div class="qs-card" title="AI Visibility — composite score from organic top-3 share, backlink rank, and referring-domain authority">
+        ${aiVis != null
+          ? `<div class="gauge-wrap">${gaugeSVG(aiVis)}<div class="gauge-num">${esc(String(aiVis))}</div></div>`
+          : `<div class="ai-vis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>`
+        }
+        <div class="qs-label">AI Visibility</div>
+        ${aiVis == null ? '<div class="ai-vis-soon" style="position:static;margin-top:3px">SOON</div>' : ''}
+      </div>
+    </div>`;
+
+  // ===== INTENT MIX =====
+  let intentBlock = '';
+  if (intent && (intent.commercial + intent.informational + intent.navigational) > 0) {
+    const parts = [
+      { label: 'Commercial',    value: intent.commercial,    color: '#7c5cfc' },
+      { label: 'Informational', value: intent.informational, color: '#06b6d4' },
+      { label: 'Navigational',  value: intent.navigational,  color: '#f59e0b' },
+      { label: 'Transactional', value: intent.transactional, color: '#0EA574' }
+    ].filter(p => p.value > 0);
+    intentBlock = `<div class="section" style="padding-bottom:0">
+      <div class="section-header">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2 v10 l7 4"/></svg>
+          Keyword intent mix
+        </div>
+        <div class="section-meta">${parts.length} types</div>
+      </div>
+      <div class="intent-row">
+        ${donutSVG(parts)}
+        <div class="intent-legend">
+          ${parts.map(p => `<div class="intent-item">
+            <span class="intent-swatch" style="background:${p.color}"></span>
+            <span>${p.label}</span>
+            <span class="intent-pct">${p.value}%</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ===== KEYWORDS =====
+  const kwBlock = kwFlagged.length ? `
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Top Keywords
+        </div>
+        <div class="section-meta">${kwFlagged.length} live</div>
+      </div>
+      ${kwFlagged.map((k, idx) => {
+        const volFill = Math.max(8, Math.min(100, ((k.volume || 0) / maxKwVol) * 100));
+        return `<div class="kw-card" data-kw="${esc(k.keyword)}">
+          <div class="kw-rank">${idx + 1}</div>
+          <div class="kw-body">
+            <div class="kw-text" title="${esc(k.keyword)}${k._suspicious ? ' (volume looks unusually high — verify on full report)' : ''}">${esc(k.keyword)}${k._suspicious ? ' <span style="color:#f59e0b;font-weight:800" title="Unusually high volume — verify">⚠</span>' : ''}</div>
+            <div class="kw-meta">
+              <span class="kw-pos-badge ${posClass(k.position)}">#${esc(String(k.position || '?'))}</span>
+              <div class="kw-vol-bar"><div class="kw-vol-bar-fill" style="width:${volFill}%"></div></div>
+              <span class="kw-vol-num">${formatNum(k.volume || 0)}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>` : '';
+
+  // ===== BACKLINKS =====
+  const blBlock = bl.length ? `
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Top Backlinks
+        </div>
+        <div class="section-meta">${bl.length} authority sources</div>
+      </div>
+      ${bl.map(b => `<div class="bl-card">
+        <img class="bl-favicon" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(b.sourceDomain)}&sz=32" alt="" onerror="this.style.display='none'">
+        <div class="bl-domain" title="${esc(b.sourceDomain)}">${esc(b.sourceDomain)}</div>
+        <span class="bl-da ${daClass(b.da)}" title="Domain authority ${esc(String(b.da))}">DA ${esc(String(b.da ?? '—'))}</span>
+        <a class="bl-open" href="https://${esc(b.sourceDomain)}" target="_blank" rel="noopener" title="Open ${esc(b.sourceDomain)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>`).join('')}
+    </div>` : '';
+
+  // ===== TECH STACK =====
+  const techBlock = tech.length ? `
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Tech Stack
+        </div>
+        <div class="section-meta">${tech.length} detected</div>
+      </div>
+      <div class="tech-list">
+        ${tech.map(t => `<span class="tech-pill">${techIcon(t)}<span>${esc(t)}</span></span>`).join('')}
+      </div>
+    </div>` : '';
+
+  // ===== INSIGHT =====
+  const insightBlock = data.quickInsight ? `<div class="insight">${esc(data.quickInsight)}</div>` : '';
+
+  // ===== QUICK ACTIONS =====
+  const qa = `
+    <div class="quick-actions">
+      <a class="qa-btn" href="${API_BASE}/dashboard?domain=${encodeURIComponent(domain)}" target="_blank" rel="noopener" title="Full domain analysis">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Full audit
+      </a>
+      <a class="qa-btn" href="${API_BASE}/dashboard?domain=${encodeURIComponent(domain)}&tool=keyword_gap" target="_blank" rel="noopener" title="Find content gaps vs competitors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+        Content gaps
+      </a>
+      <a class="qa-btn" href="${API_BASE}/dashboard?domain=${encodeURIComponent(domain)}&tool=competitor_battle" target="_blank" rel="noopener" title="Compare with a competitor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><circle cx="17" cy="7" r="4"/><path d="M5 21v-2a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v2"/></svg>
+        VS rival
+      </a>
+    </div>`;
+
+  // Inject
+  document.getElementById('content').innerHTML =
+    quickStats + intentBlock + kwBlock + blBlock + techBlock + insightBlock + qa;
+
+  // Wire keyword cards → click to research in dashboard
+  document.querySelectorAll('.kw-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const k = card.getAttribute('data-kw');
+      if (k) chrome.tabs.create({ url: `${API_BASE}/dashboard?tool=keyword_overview&keyword=${encodeURIComponent(k)}` });
+    });
+  });
+
+  // Update header CTA
+  const btn = document.getElementById('fullReportBtn');
+  if (btn) btn.href = `${API_BASE}/dashboard?domain=${encodeURIComponent(domain)}`;
+}
+
+function renderError(message) {
+  document.getElementById('content').innerHTML = `
+    <div class="error">
+      <div class="error-emoji">⚠️</div>
+      <div>${esc(message)}</div>
+      <button class="retry-btn" id="retryBtn">Retry</button>
+    </div>`;
+  document.getElementById('retryBtn')?.addEventListener('click', init);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+async function init() {
+  document.getElementById('content').innerHTML = `
+    <div class="loading">
+      <div class="spinner"></div>
+      <div>Analyzing domain…</div>
+      <div class="loading-sub">live signal · 2-5s</div>
+    </div>`;
+
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab?.url) { renderError('No active tab found.'); return; }
+
+  if (tab.url.startsWith('chrome://') || tab.url.startsWith('chrome-extension://') || tab.url.startsWith('edge://') || tab.url.startsWith('about:')) {
+    renderError('MetricVault cannot analyze browser-internal pages.');
+    return;
+  }
+
+  const domain = extractDomain(tab.url);
+  if (!domain) { renderError('This URL does not have a valid domain.'); return; }
+
+  document.getElementById('currentDomain').textContent = domain;
+  const fav = document.getElementById('domainFavicon');
+  if (fav) {
+    fav.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`;
+    fav.onerror = () => { fav.style.visibility = 'hidden'; };
+  }
+
+  // Cache check
+  const cacheKey = `quickview:${domain}`;
+  let cachedAt = 0;
+  try {
+    const cached = await chrome.storage.local.get(cacheKey);
+    const entry = cached[cacheKey];
+    if (entry && (Date.now() - entry.savedAt) < CACHE_TTL_MS) {
+      cachedAt = entry.savedAt;
+      document.getElementById('updatedAt').textContent = relativeTime(cachedAt);
+      renderQuickview(entry.data, domain);
+      return;
+    }
+  } catch (e) {}
+
+  // Fetch
+  try {
+    const res = await fetch(`${API_BASE}/api/extension/quickview`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Extension-Version': EXT_VERSION },
+      body: JSON.stringify({ domain })
+    });
+    const data = await res.json();
+    if (data.error) { renderError(data.error); return; }
+    try { await chrome.storage.local.set({ [cacheKey]: { savedAt: Date.now(), data } }); } catch (e) {}
+    document.getElementById('updatedAt').textContent = 'just now';
+    renderQuickview(data, domain);
+  } catch (e) {
+    renderError('Network error: ' + (e.message || 'unknown'));
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>

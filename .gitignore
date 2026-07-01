@@ -1,0 +1,6 @@
+dist/
+.wrangler/
+C:\Users\brown\AppData\Local\Temp/
+
+# Windows temp files accidentally appearing in the repo sandbox
+C:\Users/

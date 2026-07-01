@@ -1,0 +1,4127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#7c5cfc">
+    <title>MetricVault Admin Dashboard</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <!-- Gmail OAuth uses standard implicit flow with full-page redirect -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #F7F5FF;
+            --bg-main: #F7F5FF;
+            --surface: #FFFFFF;
+            --surface-hover: #F0ECFE;
+            --border: rgba(124,92,252,0.08);
+            --border-hover: rgba(124,92,252,0.18);
+            --text: #1A1033;
+            --text-primary: #1A1033;
+            --text-secondary: #5B4F8A;
+            --text-tertiary: #8B7EB8;
+            --gold: #D4A853;
+            --gold-light: #fbbf24;
+            --gold-dim: rgba(212,168,83,0.15);
+            --purple: #7c5cfc;
+            --purple-light: #a78bfa;
+            --purple-dim: rgba(124,92,252,0.15);
+            --pink: #D946A8;
+            --navy: #000000;
+            --navy-light: #12122a;
+            --emerald: #22c55e;
+            --emerald-dim: rgba(34,197,94,0.12);
+            --gradient: linear-gradient(135deg, #7c5cfc, #D946A8);
+            --gradient-text: linear-gradient(135deg, #7c5cfc, #D946A8);
+            --gradient-navy: linear-gradient(135deg, #000000, #12122a);
+            --primary: #7c5cfc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow-sm: 0 2px 8px rgba(124,92,252,0.05);
+            --shadow-md: 0 8px 24px rgba(124,92,252,0.08);
+            --shadow-lg: 0 16px 48px rgba(124,92,252,0.12);
+        }
+
+        [data-theme="dark"] {
+            --bg: #000000;
+            --surface: rgba(255,255,255,0.04);
+            --surface-hover: rgba(255,255,255,0.07);
+            --border: rgba(124,92,252,0.12);
+            --border-hover: rgba(124,92,252,0.25);
+            --text: #e2e8f0;
+            --text-secondary: rgba(255,255,255,0.6);
+            --text-tertiary: rgba(255,255,255,0.35);
+            --gold: #D4A853;
+            --gold-light: #fbbf24;
+            --gold-dim: rgba(212,168,83,0.15);
+            --purple: #7c5cfc;
+            --purple-light: #a78bfa;
+            --purple-dim: rgba(124,92,252,0.15);
+            --pink: #D946A8;
+            --navy: #000000;
+            --navy-light: #12122a;
+            --emerald: #22c55e;
+            --emerald-dim: rgba(34,197,94,0.12);
+            --gradient: linear-gradient(135deg, #7c5cfc, #D946A8);
+            --gradient-text: linear-gradient(135deg, #7c5cfc, #D946A8);
+            --gradient-navy: linear-gradient(135deg, #000000, #12122a);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.35);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+            --bg-main: #000000;
+            --text-primary: #e2e8f0;
+            --primary: #7c5cfc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        [data-theme="dark"] body::before {
+            content: ''; position: fixed; top: -100px; left: -100px; width: 400px; height: 400px;
+            background: linear-gradient(135deg, #7c5cfc, #a855f7); border-radius: 50%; filter: blur(80px); opacity: 0.3; z-index: 0; pointer-events: none;
+        }
+        [data-theme="dark"] body::after {
+            content: ''; position: fixed; bottom: -50px; right: -50px; width: 350px; height: 350px;
+            background: linear-gradient(135deg, #D946A8, #ec4899); border-radius: 50%; filter: blur(80px); opacity: 0.25; z-index: 0; pointer-events: none;
+        }
+        [data-theme="light"] body::before {
+            content: ''; position: fixed; top: -120px; left: -80px; width: 380px; height: 380px;
+            background: linear-gradient(135deg, #7c5cfc, #a78bfa); border-radius: 50%; filter: blur(100px); opacity: 0.06; z-index: 0; pointer-events: none;
+        }
+        [data-theme="light"] body::after {
+            content: ''; position: fixed; bottom: -80px; right: -60px; width: 320px; height: 320px;
+            background: linear-gradient(135deg, #D946A8, #f0abfc); border-radius: 50%; filter: blur(100px); opacity: 0.05; z-index: 0; pointer-events: none;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--pink) 100%);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container.active {
+            display: flex;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(124, 92, 252, 0.3);
+        }
+
+        .login-box h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .login-box p {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 92, 252, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--pink));
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 92, 252, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: #d4cce8;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(124, 92, 252, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: none;
+            min-height: 100vh;
+            background-color: var(--bg-main);
+        }
+
+        .main-container.active {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .sidebar-header::before {
+            content: '';
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--pink));
+            border-radius: 8px;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-main);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(124, 92, 252, 0.1), rgba(217, 70, 168, 0.1));
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+            padding-left: 12px;
+        }
+
+        .nav-badge {
+            display: inline-block;
+            background: #ef4444;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 10px;
+            margin-left: 6px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .message-card, .bug-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            transition: border-color 0.15s ease;
+        }
+        .message-card.unread, .bug-card.unread {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px rgba(124,92,252,0.15);
+        }
+        .message-card .msg-head, .bug-card .bug-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .message-card .msg-from, .bug-card .bug-from {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .message-card .msg-meta, .bug-card .bug-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .message-card .msg-subject {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+        .message-card .msg-body, .bug-card .bug-body {
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            line-height: 1.5;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .message-card .msg-actions, .bug-card .bug-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .bug-category {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .bug-category.bug { background: rgba(239,68,68,0.12); color: #ef4444; }
+        .bug-category.feature { background: rgba(14,165,116,0.12); color: #0EA574; }
+        .bug-category.ui { background: rgba(59,130,246,0.12); color: #3b82f6; }
+        .bug-category.performance { background: rgba(251,146,60,0.12); color: #fb923c; }
+        .bug-category.other { background: rgba(156,163,175,0.15); color: #6b7280; }
+
+        .email-setup-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            max-width: 640px;
+            margin: 20px auto;
+        }
+        .email-setup-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+        .email-setup-card p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .email-setup-steps {
+            text-align: left;
+            background: var(--bg-main);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .email-setup-steps ol {
+            margin: 0;
+            padding-left: 22px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .user-info {
+            padding: 12px;
+            background: var(--bg-main);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .user-email {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: var(--text-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] .card, [data-theme="dark"] .admin-card, [data-theme="dark"] .panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* === Dark-mode container fixes — these wrappers were hardcoded background:white === */
+        [data-theme="dark"] .table-container,
+        [data-theme="dark"] .form-container,
+        [data-theme="dark"] .activity-feed,
+        [data-theme="dark"] .chart-container,
+        [data-theme="dark"] .modal-content {
+            background: #1a1a1a;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        [data-theme="dark"] thead {
+            background: rgba(255,255,255,0.03);
+        }
+        [data-theme="dark"] th {
+            color: var(--text-secondary);
+        }
+        [data-theme="dark"] td {
+            color: var(--text);
+        }
+        [data-theme="dark"] tbody tr:hover {
+            background: rgba(255,255,255,0.04);
+        }
+        [data-theme="dark"] .search-box input,
+        [data-theme="dark"] .form-group input,
+        [data-theme="dark"] .form-group textarea,
+        [data-theme="dark"] .textarea,
+        [data-theme="dark"] .form-container input,
+        [data-theme="dark"] .form-container select,
+        [data-theme="dark"] .form-container textarea,
+        [data-theme="dark"] .table-header input,
+        [data-theme="dark"] .table-header select {
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        [data-theme="dark"] .search-box input::placeholder,
+        [data-theme="dark"] .form-group input::placeholder,
+        [data-theme="dark"] .form-group textarea::placeholder,
+        [data-theme="dark"] .textarea::placeholder,
+        [data-theme="dark"] .form-container input::placeholder,
+        [data-theme="dark"] .form-container textarea::placeholder {
+            color: var(--text-tertiary);
+        }
+        [data-theme="dark"] .form-container option,
+        [data-theme="dark"] .table-header option {
+            background: #1a1a1a;
+            color: var(--text);
+        }
+        [data-theme="dark"] .form-group label,
+        [data-theme="dark"] .permission-item label,
+        [data-theme="dark"] .form-container label {
+            color: var(--text);
+        }
+        [data-theme="dark"] .editor-btn {
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        [data-theme="dark"] .activity-text {
+            color: var(--text);
+        }
+        /* === end dark-mode container fixes === */
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(124, 92, 252, 0.1), rgba(217, 70, 168, 0.1));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .card-change {
+            font-size: 12px;
+            color: var(--success);
+        }
+
+        .card-change.negative {
+            color: var(--danger);
+        }
+
+        /* Tables */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .table-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box input {
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            min-width: 250px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 92, 252, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--bg-main);
+            border-bottom: 2px solid var(--border);
+        }
+
+        th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-main);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .badge-primary {
+            background: rgba(124, 92, 252, 0.1);
+            color: var(--primary);
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .activity-item {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(124, 92, 252, 0.1), rgba(217, 70, 168, 0.1));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 18px;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .activity-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Forms */
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 92, 252, 0.1);
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            flex-wrap: wrap;
+        }
+
+        .editor-btn {
+            padding: 8px 12px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .editor-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .editor-content {
+            width: 100%;
+            min-height: 300px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            font-size: 14px;
+            overflow-y: auto;
+            outline: none;
+        }
+
+        .editor-content:focus {
+            border-color: var(--primary);
+            box-shadow: inset 0 0 0 3px rgba(124, 92, 252, 0.1);
+        }
+
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .permission-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .permission-item label {
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            font-size: 22px;
+        }
+
+        .modal-actions {
+            margin-top: 24px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .alert-info {
+            background: rgba(124, 92, 252, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(124, 92, 252, 0.2);
+        }
+
+        .alert-close {
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: auto;
+        }
+
+        /* Chart (simple bar chart) */
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            height: 300px;
+            margin-top: 20px;
+        }
+
+        .bar-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bar {
+            width: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--pink));
+            border-radius: 6px 6px 0 0;
+            min-height: 20px;
+            transition: all 0.3s;
+        }
+
+        .bar:hover {
+            filter: brightness(1.1);
+        }
+
+        .bar-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 8px;
+            white-space: nowrap;
+        }
+
+        .bar-value {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .sidebar-nav {
+                display: none;
+            }
+
+            .sidebar.active .sidebar-nav {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box input {
+                min-width: 100%;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 12px 8px;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+
+        /* No data state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .empty-state p {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* PWA Install Banner */
+        .install-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #7c5cfc 0%, #D946A8 100%);
+            color: white;
+            padding: 16px 24px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1001;
+            animation: slideDown 0.4s ease-out;
+            box-shadow: 0 4px 12px rgba(124, 92, 252, 0.3);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .install-banner.show {
+            display: flex;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .install-banner-text {
+            flex: 1;
+            min-width: 200px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .install-banner-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .install-btn {
+            background: white;
+            color: #7c5cfc;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .install-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .install-close {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            transition: all 0.3s ease;
+        }
+
+        .install-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 640px) {
+            .install-banner {
+                flex-direction: column;
+                padding: 12px;
+            }
+
+            .install-banner-text {
+                text-align: center;
+                font-size: 13px;
+            }
+
+            .install-banner-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .install-btn {
+                flex: 1;
+                max-width: 200px;
+            }
+        }
+
+        body.install-banner-active {
+            padding-top: 56px;
+        }
+    </style>
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+<!-- Open Graph + Twitter share image -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://metricvaultai.com/">
+<meta property="og:title" content="MetricVault AI — SEO + AI search intelligence">
+<meta property="og:description" content="Watch your brand across Google, ChatGPT, Gemini, and Perplexity. 30+ tools, one workspace, from $19/mo.">
+<meta property="og:image" content="https://metricvaultai.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://metricvaultai.com/">
+<meta name="twitter:title" content="MetricVault AI — SEO + AI search intelligence">
+<meta name="twitter:description" content="Watch your brand across Google, ChatGPT, Gemini, and Perplexity. 30+ tools, one workspace.">
+<meta name="twitter:image" content="https://metricvaultai.com/og-image.png">
+</head>
+<body class="admin-body">
+    <!-- PWA Install Banner -->
+    <div id="installBanner" class="install-banner">
+        <div class="install-banner-text" id="bannerText">Get the MetricVault AI App - Install for the best experience</div>
+        <div class="install-banner-actions">
+            <button class="install-btn" id="installBtn">Install</button>
+            <button class="install-close" id="dismissBtn">&times;</button>
+        </div>
+    </div>
+
+    <!-- Chrome Extension Install CTA -->
+    <div id="mvExtBanner" style="display:none;position:relative;background:linear-gradient(135deg,#7c5cfc,#D946A8);color:white;padding:10px 20px;text-align:center;font-size:13px;line-height:1.4;z-index:60;">
+        <span>⚡ <strong>Get the MetricVault Chrome extension</strong> — instant SEO data on every site you visit.</span>
+        <a id="mvExtInstallBtn" href="https://chromewebstore.google.com/detail/macfgcdhiennkcmhhejbmcgifhbjjkcc" target="_blank" rel="noopener"
+           style="display:inline-block;margin:0 8px;padding:5px 12px;background:white;color:#7c5cfc;font-weight:700;border-radius:6px;text-decoration:none">+ Add to Chrome</a>
+        <a id="mvExtHaveItBtn" href="#" style="color:white;opacity:0.85;margin-left:6px;font-size:12px;text-decoration:underline">I already have it</a>
+        <button id="mvExtCloseBtn" type="button" aria-label="Close" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:white;font-size:20px;cursor:pointer">&times;</button>
+    </div>
+    <script>
+    (function(){
+        var KEY = 'mvExtCtaDismissed';
+        var b = document.getElementById('mvExtBanner');
+        if (!b) return;
+        var dismissed = false; try { dismissed = localStorage.getItem(KEY) === '1'; } catch(e){}
+        var isChrome = /Chrome\//.test(navigator.userAgent) && !/Edg\/|OPR\//.test(navigator.userAgent);
+        if (!isChrome || dismissed) return;
+        function ext(){ return !!(window.mvExtensionInstalled || document.documentElement.getAttribute('data-mv-extension')); }
+        setTimeout(function(){
+            if (ext()) return;
+            b.style.display = 'block';
+        }, 800);
+        document.getElementById('mvExtCloseBtn').addEventListener('click', function(){ try{localStorage.setItem(KEY,'1');}catch(e){} b.style.display='none'; });
+        document.getElementById('mvExtHaveItBtn').addEventListener('click', function(e){ e.preventDefault(); try{localStorage.setItem(KEY,'1');}catch(e){} b.style.display='none'; });
+        document.getElementById('mvExtInstallBtn').addEventListener('click', function(){ try{localStorage.setItem(KEY,'1');}catch(e){} });
+    })();
+    </script>
+
+    <!-- Login Screen -->
+    <div class="login-container active" id="loginContainer">
+        <div class="login-box">
+            <h1>MetricVault</h1>
+            <p>Admin Dashboard</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <div style="text-align:right;margin-top:6px;">
+                        <a href="#" id="forgotPasswordLink" style="color:#7c5cfc;font-size:13px;text-decoration:none;">Forgot password?</a>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span id="loginBtnText">Sign In</span>
+                    <span id="loginSpinner" style="display: none; margin-left: 8px;" class="loading-spinner"></span>
+                </button>
+            </form>
+            <div style="display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text-secondary,#888);font-size:13px;">
+                <div style="flex:1;height:1px;background:var(--border,#333);"></div>
+                <span>OR</span>
+                <div style="flex:1;height:1px;background:var(--border,#333);"></div>
+            </div>
+            <button type="button" id="googleSignInBtn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;background:#fff;color:#3c4043;border:1px solid #dadce0;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:background 0.2s,box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 1px 3px rgba(60,64,67,.3)'" onmouseout="this.style.boxShadow='none'">
+                <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>
+                <span id="googleBtnText">Continue with Google</span>
+                <span id="googleSpinner" style="display: none;" class="loading-spinner"></span>
+            </button>
+            <div id="loginError" style="display: none; margin-top: 16px;" class="alert alert-error">
+                <span id="loginErrorText"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="main-container" id="mainContainer">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header" style="display:flex;align-items:center;justify-content:space-between;">
+                <span>MetricVault</span>
+                <button id="themeToggleBtn" type="button" title="Toggle light/dark theme"
+                        style="background:transparent;border:1px solid var(--border,#444);border-radius:6px;padding:4px 8px;cursor:pointer;color:var(--text,#fff);font-size:14px;line-height:1;">
+                    <span id="themeToggleIcon">🌙</span>
+                </button>
+            </div>
+            <div class="user-info">
+                Logged in as:<br>
+                <span class="user-email" id="userEmail">user@example.com</span>
+            </div>
+            <div class="sidebar-nav">
+                <div class="nav-item active" data-section="dashboard">📊 Dashboard</div>
+                <div class="nav-item" data-section="subscribers">👥 Subscribers</div>
+                <div class="nav-item" data-section="team">👨‍💼 Team / Invitations</div>
+                <div class="nav-item" data-section="blog">📝 Blog Management</div>
+                <div class="nav-item" data-section="messages">💬 Messages <span id="navMessagesBadge" class="nav-badge" style="display:none"></span></div>
+                <div class="nav-item" data-section="bugs">🐛 Bug Reports <span id="navBugsBadge" class="nav-badge" style="display:none"></span></div>
+                <div class="nav-item" data-section="workflow-failures">🚨 Workflow Failures <span id="navWfFailuresBadge" class="nav-badge" style="display:none"></span></div>
+                <div class="nav-item" data-section="email">📧 Email Inbox</div>
+                <div class="nav-item" data-section="usage">📋 Usage & Activity</div>
+                <div class="nav-item" data-section="settings">⚙️ Site Settings</div>
+            </div>
+            <button class="btn btn-secondary logout-btn" id="logoutBtn">Logout</button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Dashboard Overview -->
+            <section class="section active" id="section-dashboard">
+                <div class="header">
+                    <h1>Dashboard Overview</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" id="setupDbBtn">🔧 Setup Database</button>
+                        <button class="btn btn-primary" id="refreshBtn">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <div id="dashboardAlerts"></div>
+
+                <div class="cards-grid" id="statsCards">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Total Subscribers</div>
+                                <div class="card-value" id="totalSubscribers">0</div>
+                            </div>
+                            <div class="card-icon">👥</div>
+                        </div>
+                        <div class="card-change">+0 this month</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">New This Month</div>
+                                <div class="card-value" id="activeUsers">0</div>
+                            </div>
+                            <div class="card-icon">🔥</div>
+                        </div>
+                        <div class="card-change">subscribers this month</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Blog Posts</div>
+                                <div class="card-value" id="blogPostCount">0</div>
+                            </div>
+                            <div class="card-icon">📝</div>
+                        </div>
+                        <div class="card-change">0 published</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Team Members</div>
+                                <div class="card-value" id="teamMemberCount">0</div>
+                            </div>
+                            <div class="card-icon">👨‍💼</div>
+                        </div>
+                        <div class="card-change">Including you</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+                    <div class="activity-feed">
+                        <h2 style="margin-bottom: 20px; color: var(--text-primary);">Recent Activity</h2>
+                        <div id="activityFeed">
+                            <div class="empty-state">
+                                <p>No activity yet</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-feed">
+                        <h2 style="margin-bottom: 20px; color: var(--text-primary);">Quick Actions</h2>
+                        <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" id="inviteTeamBtn">
+                            ➕ Invite Team Member
+                        </button>
+                        <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" id="newBlogBtn">
+                            ✍️ New Blog Post
+                        </button>
+                        <button class="btn btn-secondary" style="width: 100%;" id="viewAnalyticsBtn">
+                            📊 View Analytics
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subscribers -->
+            <section class="section" id="section-subscribers">
+                <div class="header">
+                    <h1>Subscribers</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" id="exportCsvBtn">📥 Export CSV</button>
+                    </div>
+                </div>
+
+                <div id="subscribersAlerts"></div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="search-box">
+                            <input type="text" id="subscriberSearch" placeholder="Search by email or name...">
+                            <select id="subscriberFilter" style="padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;">
+                                <option value="">All Plans</option>
+                                <option value="starter">Starter</option>
+                                <option value="pro">Pro</option>
+                                <option value="agency">Agency</option>
+                                <option value="enterprise">Enterprise</option>
+                            </select>
+                            <select id="statusFilter" style="padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Name</th>
+                                <th>Plan</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subscribersTable">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 40px;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Analytics -->
+            <!-- Team / Invitations -->
+            <section class="section" id="section-team">
+                <div class="header">
+                    <h1>Team Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="inviteTeamBtnHeader">➕ Invite Team Member</button>
+                    </div>
+                </div>
+
+                <div id="teamAlerts"></div>
+
+                <div class="form-container">
+                    <h2 style="margin-bottom: 20px; color: var(--text-primary);">Invite New Team Member</h2>
+                    <form id="inviteForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="inviteEmail" placeholder="team@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Role</label>
+                                <select id="inviteRole" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;">
+                                    <option value="viewer">Viewer (Read-only)</option>
+                                    <option value="editor">Editor (Write Blogs)</option>
+                                    <option value="admin">Admin (Full Access)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Permissions</label>
+                            <div class="permissions-grid">
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-analytics" checked>
+                                    <label for="perm-analytics">View Analytics</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-subscribers" checked>
+                                    <label for="perm-subscribers">Manage Subscribers</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-blogs" checked>
+                                    <label for="perm-blogs">Write Blogs</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-settings">
+                                    <label for="perm-settings">Edit Site Settings</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="rolePermNote" style="margin-top:8px;padding:8px 12px;border-radius:6px;font-size:12px;color:var(--text-secondary);background:var(--purple-dim);display:none;"></div>
+                        <button type="submit" class="btn btn-primary" style="margin-top: 20px;">Send Invitation</button>
+                    </form>
+                    <script>
+                    // Auto-set permissions based on role selection
+                    document.getElementById('inviteRole').addEventListener('change', function(){
+                        var role = this.value;
+                        var perms = {
+                            viewer:  {analytics:true, subscribers:false, blogs:false, settings:false},
+                            editor:  {analytics:true, subscribers:false, blogs:true,  settings:false},
+                            admin:   {analytics:true, subscribers:true,  blogs:true,  settings:true}
+                        };
+                        var p = perms[role] || perms.viewer;
+                        document.getElementById('perm-analytics').checked = p.analytics;
+                        document.getElementById('perm-subscribers').checked = p.subscribers;
+                        document.getElementById('perm-blogs').checked = p.blogs;
+                        document.getElementById('perm-settings').checked = p.settings;
+                        var notes = {
+                            viewer: '👁️ Viewers can only view analytics data. They cannot modify anything.',
+                            editor: '✏️ Editors can view analytics and write/edit blog posts.',
+                            admin:  '🔑 Admins have full access to all features including settings.'
+                        };
+                        var noteEl = document.getElementById('rolePermNote');
+                        noteEl.textContent = notes[role] || '';
+                        noteEl.style.display = 'block';
+                    });
+                    </script>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 style="margin: 0; color: var(--text-primary);">Current Team Members</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teamMembersTable">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 style="margin: 0; color: var(--text-primary);">Pending Invitations</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Invited On</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invitationsTable">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px;">No pending invitations</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Blog Management -->
+            <section class="section" id="section-blog">
+                <div class="header">
+                    <h1>Blog Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="newBlogBtnHeader">✍️ New Blog Post</button>
+                    </div>
+                </div>
+
+                <div id="blogAlerts"></div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="search-box">
+                            <input type="text" id="blogSearch" placeholder="Search posts...">
+                            <select id="blogStatusFilter" style="padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;">
+                                <option value="">All Status</option>
+                                <option value="draft">Draft</option>
+                                <option value="published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="blogTable">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Contact Messages -->
+            <section class="section" id="section-messages">
+                <div class="header">
+                    <h1>Contact Messages</h1>
+                    <div class="header-actions">
+                        <select id="messagesFilter" style="padding:10px 16px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--surface);color:var(--text-primary)">
+                            <option value="all">All Messages</option>
+                            <option value="unread">Unread Only</option>
+                            <option value="unresponded">Needs Response</option>
+                        </select>
+                        <button class="btn btn-primary" id="refreshMessagesBtn">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <div id="messagesAlerts"></div>
+
+                <div class="cards-grid" style="margin-bottom:20px">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Total Messages</div>
+                                <div class="card-value" id="msgTotalCount">0</div>
+                            </div>
+                            <div class="card-icon">💬</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Unread</div>
+                                <div class="card-value" id="msgUnreadCount">0</div>
+                            </div>
+                            <div class="card-icon">📩</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Needs Response</div>
+                                <div class="card-value" id="msgPendingCount">0</div>
+                            </div>
+                            <div class="card-icon">⏳</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">This Week</div>
+                                <div class="card-value" id="msgWeekCount">0</div>
+                            </div>
+                            <div class="card-icon">📅</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="messagesList">
+                    <div class="empty-state" style="padding:60px 20px;text-align:center;color:var(--text-secondary)">
+                        <div style="font-size:48px;margin-bottom:16px">💬</div>
+                        <p>Loading messages...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bug Reports -->
+            <section class="section" id="section-bugs">
+                <div class="header">
+                    <h1>Bug Reports</h1>
+                    <div class="header-actions">
+                        <input type="text" id="bugsSearch" placeholder="Search bugs..." style="padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--surface);color:var(--text-primary);min-width:200px">
+                        <select id="bugsStatusFilter" style="padding:10px 16px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--surface);color:var(--text-primary)">
+                            <option value="all">All</option>
+                            <option value="open">Open</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                        <select id="bugsCategoryFilter" style="padding:10px 16px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--surface);color:var(--text-primary)">
+                            <option value="all">All Categories</option>
+                            <option value="bug">Bug</option>
+                            <option value="feature">Feature</option>
+                            <option value="ui">UI</option>
+                            <option value="performance">Performance</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <button class="btn btn-primary" id="refreshBugsBtn">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <div id="bugsAlerts"></div>
+
+                <div class="cards-grid" style="margin-bottom:20px">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Total Reports</div>
+                                <div class="card-value" id="bugTotalCount">0</div>
+                            </div>
+                            <div class="card-icon">🐛</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Open</div>
+                                <div class="card-value" id="bugOpenCount">0</div>
+                            </div>
+                            <div class="card-icon">🔴</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Resolved</div>
+                                <div class="card-value" id="bugResolvedCount">0</div>
+                            </div>
+                            <div class="card-icon">✅</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">This Week</div>
+                                <div class="card-value" id="bugWeekCount">0</div>
+                            </div>
+                            <div class="card-icon">📅</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="bugsList">
+                    <div class="empty-state" style="padding:60px 20px;text-align:center;color:var(--text-secondary)">
+                        <div style="font-size:48px;margin-bottom:16px">🐛</div>
+                        <p>Loading bug reports...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Email Inbox -->
+            
+            <section class="section" id="section-workflow-failures">
+                <div class="header">
+                    <h1>Workflow Failures</h1>
+                    <div class="header-actions">
+                        <input type="text" id="wfFailuresSearch" placeholder="Search failures..." style="padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--surface);color:var(--text-primary);min-width:200px">
+                        <select id="wfFailuresFilter" style="padding:10px 16px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--surface);color:var(--text-primary)">
+                            <option value="open">Open only</option>
+                            <option value="all">All</option>
+                            <option value="resolved">Resolved only</option>
+                            <option value="timeouts">Timeouts only</option>
+                        </select>
+                        <button class="btn btn-primary" id="refreshWfFailuresBtn">Refresh</button>
+                    </div>
+                </div>
+
+                <div id="wfFailuresAlerts"></div>
+
+                <div class="cards-grid" style="margin-bottom:20px">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Total Failures</div>
+                                <div class="card-value" id="wfFailTotalCount">0</div>
+                            </div>
+                            <div class="card-icon">🚨</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Open</div>
+                                <div class="card-value" id="wfFailOpenCount">0</div>
+                            </div>
+                            <div class="card-icon">🔴</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Last 24h</div>
+                                <div class="card-value" id="wfFail24hCount">0</div>
+                            </div>
+                            <div class="card-icon">⏱️</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Timeouts</div>
+                                <div class="card-value" id="wfFailTimeoutCount">0</div>
+                            </div>
+                            <div class="card-icon">⌛</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom:20px">
+                    <div class="card-header" style="margin-bottom:12px">
+                        <div class="card-title" style="font-size:14px;font-weight:700">Most Failing Steps</div>
+                        <div class="card-icon">📊</div>
+                    </div>
+                    <div id="wfFailTopSteps" style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px">
+                        <span style="color:var(--text-secondary)">No data yet.</span>
+                    </div>
+                </div>
+
+                <div id="wfFailuresList">
+                    <div class="empty-state" style="padding:60px 20px;text-align:center;color:var(--text-secondary)">
+                        <div style="font-size:48px;margin-bottom:12px">✅</div>
+                        <div style="font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:6px">No failures yet</div>
+                        <div>Failed workflow steps will appear here for triage.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="section-email">
+                <div class="header">
+                    <h1>Email Inbox</h1>
+                    <div class="header-actions">
+                        <span id="emailStatusBadge" class="badge badge-warning">Not Connected</span>
+                        <button class="btn btn-secondary" id="emailRefreshBtn" style="display:none">🔄 Refresh</button>
+                        <button class="btn btn-secondary" id="emailDisconnectBtn" style="display:none">Disconnect</button>
+                    </div>
+                </div>
+
+                <!-- Setup card: shown when not connected -->
+                <div id="emailSetupPanel" class="email-setup-card">
+                    <div style="font-size:56px;margin-bottom:12px">📧</div>
+                    <h3>Connect your Gmail mailbox</h3>
+                    <p>Read and reply to emails sent to <strong>hello@metricvaultai.com</strong> (or any Google mailbox you own) directly from this dashboard.</p>
+
+                    <div class="email-setup-steps">
+                        <strong style="display:block;margin-bottom:10px;color:var(--text-primary)">One-time setup (in Google Cloud Console):</strong>
+                        <ol>
+                            <li>Open <a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" style="color:var(--primary)">Gmail API library</a> and click <strong>Enable</strong></li>
+                            <li>Open <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" style="color:var(--primary)">OAuth Consent Screen</a> → add Gmail scopes <code>gmail.readonly</code>, <code>gmail.send</code>, <code>gmail.modify</code></li>
+                            <li>If app is in <em>Testing</em> mode, add <code>hello@metricvaultai.com</code> as a test user</li>
+                            <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color:var(--primary)">Credentials</a> → edit your OAuth Client → add <code>https://metricvaultai.com</code> to <strong>Authorized JavaScript origins</strong></li>
+                        </ol>
+                    </div>
+
+                    <button class="btn btn-primary" id="connectGmailBtn" style="margin-top:14px">🔌 Connect Gmail</button>
+                    <p style="font-size:12px;margin-top:14px;color:var(--text-secondary)">When you click Connect, Google will ask which mailbox to grant access to. Pick <strong>hello@metricvaultai.com</strong>.</p>
+                    <div id="gmailConnectError" style="display:none;margin-top:14px;padding:12px;background:#fee;color:#900;border-radius:8px;font-size:14px"></div>
+                </div>
+
+                <!-- Inbox: shown when connected -->
+                <div id="emailInboxPanel" style="display:none">
+                    <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;min-height:500px">
+                        <div class="table-container" style="max-height:700px;overflow-y:auto">
+                            <div class="table-header" style="padding:16px;border-bottom:1px solid var(--border)">
+                                <input type="text" id="emailSearch" placeholder="Search inbox..." style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text-primary)">
+                            </div>
+                            <div id="emailList" style="padding:0">
+                                <div style="padding:40px;text-align:center;color:var(--text-secondary)">Loading messages...</div>
+                            </div>
+                            <div style="padding:12px;text-align:center;border-top:1px solid var(--border)">
+                                <button class="btn btn-secondary" id="emailLoadMoreBtn" style="display:none">Load more</button>
+                            </div>
+                        </div>
+                        <div class="table-container" style="padding:20px;max-height:700px;overflow-y:auto">
+                            <div id="emailDetail">
+                                <p style="color:var(--text-secondary);text-align:center;padding:60px 0">Select an email to view</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Usage & Activity -->
+            <section class="section" id="section-usage">
+                <div class="header">
+                    <h1>Usage & Activity Dashboard</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="exportUsageBtn">📥 Export CSV</button>
+                        <button class="btn btn-primary" id="refreshUsageBtn">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <div id="usageAlerts"></div>
+
+                <!-- Usage Stats Cards -->
+                <div class="stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:30px;">
+                    <div class="stat-card" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;">
+                        <div style="color:var(--text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Total Actions Today</div>
+                        <div id="usageTodayCount" style="font-size:32px;font-weight:700;color:var(--primary);">0</div>
+                        <div style="color:var(--text-tertiary);font-size:13px;margin-top:4px;">User interactions</div>
+                    </div>
+                    <div class="stat-card" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;">
+                        <div style="color:var(--text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Active Users (24h)</div>
+                        <div id="usageActiveUsers" style="font-size:32px;font-weight:700;color:#22c55e;">0</div>
+                        <div style="color:var(--text-tertiary);font-size:13px;margin-top:4px;">Unique sessions</div>
+                    </div>
+                    <div class="stat-card" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;">
+                        <div style="color:var(--text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Analyses Run (24h)</div>
+                        <div id="usageAnalysesCount" style="font-size:32px;font-weight:700;color:#D946A8;">0</div>
+                        <div style="color:var(--text-tertiary);font-size:13px;margin-top:4px;">Domain lookups</div>
+                    </div>
+                    <div class="stat-card" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;">
+                        <div style="color:var(--text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Stripe Connected</div>
+                        <div id="usageStripeCount" style="font-size:32px;font-weight:700;color:#f59e0b;">0</div>
+                        <div style="color:var(--text-tertiary);font-size:13px;margin-top:4px;">Paying customers</div>
+                    </div>
+                </div>
+
+                <!-- Usage Filters -->
+                <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:center;">
+                    <div class="search-box" style="flex:1;min-width:200px;">
+                        <input type="text" id="usageSearch" placeholder="Search by email, action, or domain..." style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--surface);color:var(--text);">
+                    </div>
+                    <select id="usageActionFilter" style="padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--surface);color:var(--text);">
+                        <option value="">All Actions</option>
+                        <option value="login">Login</option>
+                        <option value="analysis">Analysis</option>
+                        <option value="page_view">Page View</option>
+                        <option value="export">Export</option>
+                        <option value="settings_change">Settings Change</option>
+                        <option value="team_action">Team Action</option>
+                        <option value="blog_action">Blog Action</option>
+                    </select>
+                    <select id="usageDateFilter" style="padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--surface);color:var(--text);">
+                        <option value="today">Today</option>
+                        <option value="7d">Last 7 Days</option>
+                        <option value="30d">Last 30 Days</option>
+                        <option value="all">All Time</option>
+                    </select>
+                </div>
+
+                <!-- Usage Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 style="margin:0;color:var(--text-primary);">Activity Log</h3>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User Email</th>
+                                    <th>Action</th>
+                                    <th>Details</th>
+                                    <th>Stripe Customer ID</th>
+                                    <th>Plan</th>
+                                    <th>IP / Device</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usageTable">
+                                <tr>
+                                    <td colspan="7" style="text-align:center;padding:40px;">Loading usage data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Usage Chart Area -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;">
+                    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;">
+                        <h3 style="margin:0 0 16px;color:var(--text-primary);font-size:16px;">Actions Over Time</h3>
+                        <div id="usageChart" style="height:200px;display:flex;align-items:flex-end;gap:4px;padding-top:20px;">
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--text-tertiary);" id="usageChartLabels"></div>
+                    </div>
+                    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;">
+                        <h3 style="margin:0 0 16px;color:var(--text-primary);font-size:16px;">Top Actions</h3>
+                        <div id="topActionsChart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Site Settings -->
+            <section class="section" id="section-settings">
+                <div class="header">
+                    <h1>Site Settings</h1>
+                </div>
+
+                <div id="settingsAlerts"></div>
+
+                <div class="form-container">
+                    <h2 style="margin-bottom: 20px; color: var(--text-primary);">General Settings</h2>
+                    <form id="settingsForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Site Name</label>
+                                <input type="text" id="siteName" placeholder="MetricVault AI">
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Email</label>
+                                <input type="email" id="contactEmail" placeholder="contact@example.com">
+                            </div>
+                        </div>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label>Tagline</label>
+                                <input type="text" id="siteTagline" placeholder="Your site tagline">
+                            </div>
+                        </div>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea class="textarea" id="siteDescription" placeholder="Site description for SEO..."></textarea>
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: 30px; margin-bottom: 16px; color: var(--text-primary);">Social Media Links</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Twitter URL</label>
+                                <input type="url" id="socialTwitter" placeholder="https://twitter.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label>LinkedIn URL</label>
+                                <input type="url" id="socialLinkedin" placeholder="https://linkedin.com/...">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>GitHub URL</label>
+                                <input type="url" id="socialGithub" placeholder="https://github.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label>Discord Server URL</label>
+                                <input type="url" id="socialDiscord" placeholder="https://discord.gg/...">
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: 30px; margin-bottom: 16px; color: var(--text-primary);">Site Status</h3>
+                        <div class="permission-item" style="margin-bottom: 20px;">
+                            <input type="checkbox" id="maintenanceMode">
+                            <label for="maintenanceMode">Enable Maintenance Mode</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top: 20px; width: 100%;">💾 Save Settings</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Blog Editor Modal -->
+    <div class="modal" id="blogEditorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="blogModalTitle">New Blog Post</h2>
+            </div>
+            <form id="blogEditorForm">
+                <input type="hidden" id="blogPostId">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Title</label>
+                    <input type="text" id="blogTitle" placeholder="Post title" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Content</label>
+                    <div class="editor-toolbar">
+                        <button type="button" class="editor-btn" onclick="document.execCommand('bold')">
+                            <strong>B</strong>
+                        </button>
+                        <button type="button" class="editor-btn" onclick="document.execCommand('italic')">
+                            <em>I</em>
+                        </button>
+                        <button type="button" class="editor-btn" onclick="document.execCommand('formatBlock', false, 'h2')">
+                            H2
+                        </button>
+                        <button type="button" class="editor-btn" onclick="document.execCommand('createLink', false, prompt('URL:'))">
+                            🔗 Link
+                        </button>
+                        <button type="button" class="editor-btn" onclick="insertImage()">
+                            🖼️ Image
+                        </button>
+                    </div>
+                    <div class="editor-content" id="blogContent" contenteditable="true"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category/Tags</label>
+                        <input type="text" id="blogTags" placeholder="tag1, tag2, tag3">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="blogStatus" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;">
+                            <option value="draft">Draft</option>
+                            <option value="published">Published</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeBlogModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">📄 Save & Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Subscriber Detail Modal -->
+    <div class="modal" id="subscriberDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Subscriber Details</h2>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <p><strong>Email:</strong> <span id="detailEmail"></span></p>
+                <p><strong>Name:</strong> <span id="detailName"></span></p>
+                <p><strong>Plan:</strong> <span id="detailPlan"></span></p>
+                <p><strong>Status:</strong> <span id="detailStatus"></span></p>
+                <p><strong>Joined:</strong> <span id="detailJoined"></span></p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeSubscriberModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false">
+    (function(){
+        // Expose handlers for inline onclick="..." (functions are hoisted within this IIFE)
+        // Also expose supabase + subscribers so the separate "Usage Dashboard Logic" IIFE script can use them
+        window.__sb = null;  // populated below once supabase client is created
+        window.markRead = markRead;
+        window.markResponded = markResponded;
+        window.deleteMessage = deleteMessage;
+        window.toggleBugStatus = toggleBugStatus;
+        window.deleteBug = deleteBug;
+        window.viewSubscriber = viewSubscriber;
+        window.closeSubscriberModal = closeSubscriberModal;
+        window.editBlog = editBlog;
+        window.deleteBlog = deleteBlog;
+        window.closeBlogModal = closeBlogModal;
+        window.insertImage = insertImage;
+        window.removeTeamMember = removeTeamMember;
+        window.revokeInvitation = revokeInvitation;
+
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://cnjycxhmnepvqsuyrwem.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNuanljeGhtbmVwdnFzdXlyd2VtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzNzY2NTAsImV4cCI6MjA4OTk1MjY1MH0.S5n4bGO3ifAyCN9RysMdu9clsMEjaYSA21bAMB5UftA';
+        const ADMIN_EMAIL = 'albertdbrown85@gmail.com';
+
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        window.__sb = supabase;  // expose to the separate usage-logic IIFE
+        window.__getSubscribers = () => subscribers;  // expose subscribers array for usage IIFE
+
+        let currentUser = null;
+        let subscribers = [];
+        let teamMembers = [];
+        let blogPosts = [];
+        let invitations = [];
+
+        // UI Elements
+        const loginContainer = document.getElementById('loginContainer');
+        const mainContainer = document.getElementById('mainContainer');
+        const loginForm = document.getElementById('loginForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userEmail = document.getElementById('userEmail');
+
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                const section = item.getAttribute('data-section');
+                showSection(section);
+            });
+        });
+
+        // Show section
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`section-${sectionId}`).classList.add('active');
+        }
+
+        // Login
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (email !== ADMIN_EMAIL) {
+                showLoginError('You are not authorized to access this dashboard.');
+                return;
+            }
+
+            try {
+                document.getElementById('loginBtnText').style.display = 'none';
+                document.getElementById('loginSpinner').style.display = 'inline-block';
+
+                const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+                if (error) {
+                    showLoginError('Invalid email or password.');
+                } else {
+                    currentUser = data.user;
+                    userEmail.textContent = currentUser.email;
+                    loginContainer.classList.remove('active');
+                    mainContainer.classList.add('active');
+                    loadDashboard();
+                }
+            } catch (err) {
+                showLoginError('An error occurred. Please try again.');
+            } finally {
+                document.getElementById('loginBtnText').style.display = 'inline';
+                document.getElementById('loginSpinner').style.display = 'none';
+            }
+        });
+
+        function showLoginError(message) {
+            const errorDiv = document.getElementById('loginError');
+            document.getElementById('loginErrorText').textContent = message;
+            errorDiv.style.display = 'flex';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Logout
+        logoutBtn.addEventListener('click', async () => {
+            await supabase.auth.signOut();
+            currentUser = null;
+            loginContainer.classList.add('active');
+            mainContainer.classList.remove('active');
+            loginForm.reset();
+            document.getElementById('loginError').style.display = 'none';
+        });
+
+        // Theme toggle — persists choice in localStorage and updates the icon
+        function applyThemeIcon() {
+            const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+            const icon = document.getElementById('themeToggleIcon');
+            if (icon) icon.textContent = theme === 'dark' ? '🌙' : '☀️';
+        }
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            applyThemeIcon();
+        });
+        applyThemeIcon();
+
+        // Sign in with Google (OAuth)
+        document.getElementById('googleSignInBtn').addEventListener('click', async () => {
+            try {
+                document.getElementById('googleBtnText').style.display = 'none';
+                document.getElementById('googleSpinner').style.display = 'inline-block';
+                const { error } = await supabase.auth.signInWithOAuth({
+                    provider: 'google',
+                    options: { redirectTo: window.location.origin + '/admin.html' }
+                });
+                if (error) {
+                    showLoginError('Google sign-in failed: ' + error.message);
+                    document.getElementById('googleBtnText').style.display = 'inline';
+                    document.getElementById('googleSpinner').style.display = 'none';
+                }
+            } catch (err) {
+                showLoginError('An error occurred starting Google sign-in.');
+                document.getElementById('googleBtnText').style.display = 'inline';
+                document.getElementById('googleSpinner').style.display = 'none';
+            }
+        });
+
+        // Enforce ADMIN_EMAIL on OAuth sign-in: auto-sign-out non-admins.
+        supabase.auth.onAuthStateChange((event, session) => {
+            if (event === 'SIGNED_IN' && session && session.user.email !== ADMIN_EMAIL) {
+                supabase.auth.signOut();
+                showLoginError('You are not authorized to access this dashboard.');
+            }
+        });
+
+        // Forgot password — sends Supabase password recovery email to the admin
+        document.getElementById('forgotPasswordLink').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try {
+                const { error } = await supabase.auth.resetPasswordForEmail(ADMIN_EMAIL, {
+                    redirectTo: window.location.origin + '/admin.html'
+                });
+                if (error) {
+                    showLoginError('Could not send reset email: ' + error.message);
+                } else {
+                    const errorDiv = document.getElementById('loginError');
+                    errorDiv.style.background = '#d4edda';
+                    errorDiv.style.color = '#155724';
+                    errorDiv.style.border = '1px solid #c3e6cb';
+                    document.getElementById('loginErrorText').textContent = 'Password reset email sent to ' + ADMIN_EMAIL + '. Check your inbox.';
+                    errorDiv.style.display = 'flex';
+                    setTimeout(() => {
+                        errorDiv.style.display = 'none';
+                        errorDiv.style.background = '';
+                        errorDiv.style.color = '';
+                        errorDiv.style.border = '';
+                    }, 8000);
+                }
+            } catch (err) {
+                showLoginError('An error occurred sending the reset email.');
+            }
+        });
+
+        // Load Dashboard
+        async function loadDashboard() {
+            await loadSubscribers();
+            await loadTeamMembers();
+            await loadBlogPosts();
+            await loadInvitations();
+            await loadActivityFeed();
+            await loadSiteSettings();
+            await loadMessages();
+            await loadBugReports();
+            if (typeof window.loadUsageLogs === "function") { await window.loadUsageLogs(); }
+            updateDashboardStats();
+            // Re-render usage section if it's currently visible
+            if (typeof renderUsageStats === 'function') { try { renderUsageStats(); } catch(e){} }
+        }
+
+        // =========================
+        // CONTACT MESSAGES
+        // =========================
+        let contactMessages = [];
+
+        async function loadMessages() {
+            try {
+                const { data, error } = await supabase
+                    .from('contact_messages')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(200);
+                contactMessages = error ? [] : (data || []);
+            } catch (err) {
+                contactMessages = [];
+            }
+            renderMessages();
+            updateMessageStats();
+        }
+
+        function updateMessageStats() {
+            const weekAgo = Date.now() - 7*24*60*60*1000;
+            const total = contactMessages.length;
+            const unread = contactMessages.filter(m => !m.read).length;
+            const pending = contactMessages.filter(m => !m.responded).length;
+            const week = contactMessages.filter(m => new Date(m.created_at).getTime() > weekAgo).length;
+            const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setText('msgTotalCount', total);
+            setText('msgUnreadCount', unread);
+            setText('msgPendingCount', pending);
+            setText('msgWeekCount', week);
+            const badge = document.getElementById('navMessagesBadge');
+            if (badge) {
+                if (unread > 0) { badge.textContent = unread; badge.style.display = 'inline-block'; }
+                else { badge.style.display = 'none'; }
+            }
+        }
+
+        function escapeHtml(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderMessages() {
+            const list = document.getElementById('messagesList');
+            if (!list) return;
+            const filter = (document.getElementById('messagesFilter')||{}).value || 'all';
+            let filtered = contactMessages;
+            if (filter === 'unread') filtered = filtered.filter(m => !m.read);
+            else if (filter === 'unresponded') filtered = filtered.filter(m => !m.responded);
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="empty-state" style="padding:60px 20px;text-align:center;color:var(--text-secondary)">
+                    <div style="font-size:48px;margin-bottom:16px">📭</div>
+                    <p>No messages ${filter !== 'all' ? 'in this filter' : 'yet'}. When users contact you from the founder-contact widget, they'll show up here.</p>
+                </div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(m => `
+                <div class="message-card ${m.read ? '' : 'unread'}" data-id="${escapeHtml(m.id)}">
+                    <div class="msg-head">
+                        <div>
+                            <span class="msg-from">${escapeHtml(m.name || 'Anonymous')}</span>
+                            <span class="msg-meta"> &lt;${escapeHtml(m.email || 'no email')}&gt;</span>
+                        </div>
+                        <div style="display:flex;gap:6px;align-items:center">
+                            ${m.read ? '<span class="badge badge-success">Read</span>' : '<span class="badge badge-primary">New</span>'}
+                            ${m.responded ? '<span class="badge badge-success">Responded</span>' : '<span class="badge badge-warning">Pending</span>'}
+                            <span class="msg-meta">${new Date(m.created_at).toLocaleString()}</span>
+                        </div>
+                    </div>
+                    <div class="msg-subject">${escapeHtml(m.subject || '(no subject)')}</div>
+                    <div class="msg-body">${escapeHtml(m.body || '')}</div>
+                    <div class="msg-actions">
+                        <a class="btn btn-small btn-primary" href="mailto:${encodeURIComponent(m.email || '')}?subject=${encodeURIComponent('Re: ' + (m.subject || ''))}&body=${encodeURIComponent('\n\n---\nOn ' + new Date(m.created_at).toLocaleString() + ' ' + (m.name || '') + ' wrote:\n' + (m.body || ''))}" onclick="markResponded('${escapeHtml(m.id)}')">✉️ Reply</a>
+                        ${m.read ? '' : `<button class="btn btn-small btn-secondary" onclick="markRead('${escapeHtml(m.id)}')">Mark as Read</button>`}
+                        ${m.responded ? '' : `<button class="btn btn-small btn-secondary" onclick="markResponded('${escapeHtml(m.id)}')">Mark as Responded</button>`}
+                        <button class="btn btn-small btn-danger" onclick="deleteMessage('${escapeHtml(m.id)}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function markRead(id) {
+            try {
+                await supabase.from('contact_messages').update({ read: true }).eq('id', id);
+                const m = contactMessages.find(x => x.id === id);
+                if (m) m.read = true;
+                renderMessages();
+                updateMessageStats();
+            } catch (err) { /* ignore */ }
+        }
+
+        async function markResponded(id) {
+            try {
+                await supabase.from('contact_messages').update({ responded: true, read: true }).eq('id', id);
+                const m = contactMessages.find(x => x.id === id);
+                if (m) { m.responded = true; m.read = true; }
+                renderMessages();
+                updateMessageStats();
+            } catch (err) { /* ignore */ }
+        }
+
+        async function deleteMessage(id) {
+            if (!confirm('Delete this message permanently?')) return;
+            try {
+                await supabase.from('contact_messages').delete().eq('id', id);
+                contactMessages = contactMessages.filter(m => m.id !== id);
+                renderMessages();
+                updateMessageStats();
+            } catch (err) { /* ignore */ }
+        }
+
+        // =========================
+        // BUG REPORTS
+        // =========================
+        let bugReports = [];
+
+        async function loadBugReports() {
+            try {
+                const { data, error } = await supabase
+                    .from('bug_reports')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(200);
+                bugReports = error ? [] : (data || []);
+            } catch (err) {
+                bugReports = [];
+            }
+            renderBugs();
+            updateBugStats();
+        }
+
+        function updateBugStats() {
+            const weekAgo = Date.now() - 7*24*60*60*1000;
+            const total = bugReports.length;
+            const open = bugReports.filter(b => b.status === 'open' || !b.status).length;
+            const resolved = bugReports.filter(b => b.status === 'resolved').length;
+            const week = bugReports.filter(b => new Date(b.created_at).getTime() > weekAgo).length;
+            const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setText('bugTotalCount', total);
+            setText('bugOpenCount', open);
+            setText('bugResolvedCount', resolved);
+            setText('bugWeekCount', week);
+            const badge = document.getElementById('navBugsBadge');
+            const unread = bugReports.filter(b => !b.read).length;
+            if (badge) {
+                if (unread > 0) { badge.textContent = unread; badge.style.display = 'inline-block'; }
+                else { badge.style.display = 'none'; }
+            }
+        }
+
+        function renderBugs() {
+            const list = document.getElementById('bugsList');
+            if (!list) return;
+            const statusFilter = (document.getElementById('bugsStatusFilter')||{}).value || 'all';
+            const catFilter = (document.getElementById('bugsCategoryFilter')||{}).value || 'all';
+            const search = ((document.getElementById('bugsSearch')||{}).value || '').toLowerCase();
+
+            let filtered = bugReports;
+            if (statusFilter !== 'all') filtered = filtered.filter(b => (b.status || 'open') === statusFilter);
+            if (catFilter !== 'all') filtered = filtered.filter(b => (b.category || 'other') === catFilter);
+            if (search) filtered = filtered.filter(b =>
+                (b.description||'').toLowerCase().includes(search) ||
+                (b.email||'').toLowerCase().includes(search) ||
+                (b.page_url||'').toLowerCase().includes(search)
+            );
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="empty-state" style="padding:60px 20px;text-align:center;color:var(--text-secondary)">
+                    <div style="font-size:48px;margin-bottom:16px">🐛</div>
+                    <p>No bug reports ${(statusFilter !== 'all' || catFilter !== 'all' || search) ? 'matching filters' : 'yet'}. When users report bugs from the founder-contact widget, they'll show up here.</p>
+                </div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(b => `
+                <div class="bug-card ${b.read ? '' : 'unread'}" data-id="${escapeHtml(b.id)}">
+                    <div class="bug-head">
+                        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                            <span class="bug-category ${escapeHtml(b.category || 'other')}">${escapeHtml(b.category || 'other')}</span>
+                            <span class="bug-from">${escapeHtml(b.email || 'anonymous')}</span>
+                        </div>
+                        <div style="display:flex;gap:6px;align-items:center">
+                            <span class="badge badge-${b.status === 'resolved' ? 'success' : 'danger'}">${escapeHtml(b.status || 'open')}</span>
+                            <span class="bug-meta">${new Date(b.created_at).toLocaleString()}</span>
+                        </div>
+                    </div>
+                    <div class="bug-body">${escapeHtml(b.description || '')}</div>
+                    ${b.page_url ? `<div class="bug-meta" style="margin-bottom:10px"><strong>Page:</strong> <a href="${escapeHtml(b.page_url)}" target="_blank" style="color:var(--primary)">${escapeHtml(b.page_url)}</a></div>` : ''}
+                    ${b.user_agent ? `<div class="bug-meta" style="margin-bottom:10px;font-size:11px;opacity:0.7"><strong>Browser:</strong> ${escapeHtml((b.user_agent||'').slice(0,120))}</div>` : ''}
+                    <div class="bug-actions">
+                        <button class="btn btn-small btn-primary" onclick="toggleBugStatus('${escapeHtml(b.id)}')">${b.status === 'resolved' ? '↩️ Reopen' : '✅ Mark Resolved'}</button>
+                        ${b.email ? `<a class="btn btn-small btn-secondary" href="mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent('Re: Bug report — MetricVault')}&body=${encodeURIComponent('Hi,\n\nThanks for reporting this.\n\n---\n' + (b.description || ''))}">✉️ Reply</a>` : ''}
+                        <button class="btn btn-small btn-danger" onclick="deleteBug('${escapeHtml(b.id)}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function toggleBugStatus(id) {
+            const b = bugReports.find(x => x.id === id);
+            if (!b) return;
+            const newStatus = (b.status === 'resolved') ? 'open' : 'resolved';
+            try {
+                await supabase.from('bug_reports').update({ status: newStatus, read: true }).eq('id', id);
+                b.status = newStatus;
+                b.read = true;
+                renderBugs();
+                updateBugStats();
+            } catch (err) { /* ignore */ }
+        }
+
+        async function deleteBug(id) {
+            if (!confirm('Delete this bug report permanently?')) return;
+            try {
+                await supabase.from('bug_reports').delete().eq('id', id);
+                bugReports = bugReports.filter(b => b.id !== id);
+                renderBugs();
+                updateBugStats();
+            } catch (err) { /* ignore */ }
+        }
+
+        // Wire up filter handlers for messages + bugs
+        document.addEventListener('DOMContentLoaded', function(){
+            const mf = document.getElementById('messagesFilter');
+            if (mf) mf.addEventListener('change', renderMessages);
+            const rmb = document.getElementById('refreshMessagesBtn');
+            if (rmb) rmb.addEventListener('click', loadMessages);
+
+            const bsf = document.getElementById('bugsStatusFilter');
+            if (bsf) bsf.addEventListener('change', renderBugs);
+            const bcf = document.getElementById('bugsCategoryFilter');
+            if (bcf) bcf.addEventListener('change', renderBugs);
+            const bs = document.getElementById('bugsSearch');
+            if (bs) bs.addEventListener('input', renderBugs);
+            const rbb = document.getElementById('refreshBugsBtn');
+            if (rbb) rbb.addEventListener('click', loadBugReports);
+
+            // Auto-mark messages as read when viewing Messages section
+            document.querySelectorAll('.nav-item').forEach(function(item){
+                item.addEventListener('click', function(){
+                    const sec = this.getAttribute('data-section');
+                    if (sec === 'messages') setTimeout(loadMessages, 100);
+                    else if (sec === 'bugs') setTimeout(loadBugReports, 100);
+                });
+            });
+        });
+
+
+        // ============================================================
+        // WORKFLOW FAILURES (v252) — owner-visible triage panel
+        // ============================================================
+        let __wfFailures = [];
+        async function loadWorkflowFailures() {
+            const listEl = document.getElementById('wfFailuresList');
+            if (!listEl) return;
+            try {
+                const filter = (document.getElementById('wfFailuresFilter') || {}).value || 'open';
+                const body = { limit: 300 };
+                if (filter === 'open') body.only_open = true;
+                const res = await fetch('/api/workflow/failures', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.error || 'load failed');
+                __wfFailures = data.rows || [];
+                const stats = data.stats || {};
+                document.getElementById('wfFailTotalCount').textContent = stats.total || 0;
+                document.getElementById('wfFailOpenCount').textContent = stats.open || 0;
+                document.getElementById('wfFail24hCount').textContent = stats.last_24h || 0;
+                document.getElementById('wfFailTimeoutCount').textContent = stats.timed_out || 0;
+                // top steps chips
+                const topEl = document.getElementById('wfFailTopSteps');
+                if (topEl) {
+                    if (stats.top_steps && stats.top_steps.length) {
+                        topEl.innerHTML = stats.top_steps.map(function(t){
+                            return '<span style="background:#ef444418;color:#ef4444;border:1px solid #ef444440;padding:5px 12px;border-radius:999px;font-weight:700;font-size:12px">' + t.step_key + ' &middot; <strong>' + t.count + '</strong></span>';
+                        }).join('');
+                    } else {
+                        topEl.innerHTML = '<span style="color:var(--text-secondary)">No failures yet.</span>';
+                    }
+                }
+                // nav badge
+                const badge = document.getElementById('navWfFailuresBadge');
+                if (badge) {
+                    if (stats.open && stats.open > 0) {
+                        badge.textContent = stats.open;
+                        badge.style.display = '';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                }
+                renderWorkflowFailures();
+            } catch (e) {
+                listEl.innerHTML = '<div style="padding:24px;color:#ef4444">Error loading failures: ' + (e.message || e) + '</div>';
+            }
+        }
+        function renderWorkflowFailures() {
+            const listEl = document.getElementById('wfFailuresList');
+            if (!listEl) return;
+            const filter = (document.getElementById('wfFailuresFilter') || {}).value || 'open';
+            const search = ((document.getElementById('wfFailuresSearch') || {}).value || '').toLowerCase();
+            let rows = __wfFailures.slice();
+            if (filter === 'resolved') rows = rows.filter(function(r){return r.resolved === 1;});
+            else if (filter === 'timeouts') rows = rows.filter(function(r){return r.timed_out === 1;});
+            else if (filter === 'open') rows = rows.filter(function(r){return r.resolved === 0;});
+            if (search) rows = rows.filter(function(r){
+                return (r.step_key + ' ' + (r.step_label||'') + ' ' + (r.input_seed||'') + ' ' + (r.error_message||'') + ' ' + (r.user_email||'')).toLowerCase().indexOf(search) >= 0;
+            });
+            if (!rows.length) {
+                listEl.innerHTML = '<div class="empty-state" style="padding:60px 20px;text-align:center;color:var(--text-secondary)"><div style="font-size:48px;margin-bottom:12px">✅</div><div style="font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:6px">No failures match</div><div>Try changing the filter.</div></div>';
+                return;
+            }
+            const esc = function(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;};
+            const fmtTime = function(sec){
+                if (!sec) return '';
+                const d = new Date(sec * 1000);
+                const now = Date.now();
+                const diff = (now - sec * 1000) / 1000;
+                if (diff < 60) return Math.round(diff) + 's ago';
+                if (diff < 3600) return Math.round(diff / 60) + 'm ago';
+                if (diff < 86400) return Math.round(diff / 3600) + 'h ago';
+                return Math.round(diff / 86400) + 'd ago';
+            };
+            listEl.innerHTML = '<div style="display:flex;flex-direction:column;gap:10px">' + rows.map(function(r){
+                const sevColor = r.timed_out ? '#f59e0b' : '#ef4444';
+                const sevLabel = r.timed_out ? 'TIMEOUT' : 'ERROR';
+                const resolvedBadge = r.resolved ? '<span style="background:#10b98118;color:#10b981;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:0.5px">RESOLVED</span>' : '<span style="background:'+sevColor+'18;color:'+sevColor+';padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:0.5px">'+sevLabel+'</span>';
+                const resolveBtn = r.resolved ? '' : '<button data-fail-id="' + r.id + '" class="btn-mark-resolved" style="background:#10b981;color:#fff;border:0;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">Mark resolved</button>';
+                return '<div class="card" style="padding:14px 18px;border-left:4px solid ' + sevColor + '">' +
+                    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">' +
+                        resolvedBadge +
+                        '<span style="font-family:JetBrains Mono,monospace;font-size:12px;color:var(--text-primary);font-weight:700">' + esc(r.step_key) + '</span>' +
+                        (r.step_label ? '<span style="font-size:12px;color:var(--text-secondary)">' + esc(r.step_label) + '</span>' : '') +
+                        '<span style="margin-left:auto;font-size:11px;color:var(--text-secondary)">' + fmtTime(r.created_at) + '</span>' +
+                    '</div>' +
+                    (r.input_seed ? '<div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px"><strong>Input:</strong> ' + esc(r.input_seed) + '</div>' : '') +
+                    (r.error_message ? '<div style="font-size:12px;color:#ef4444;background:rgba(239,68,68,0.05);padding:8px 10px;border-radius:6px;font-family:JetBrains Mono,monospace">' + esc(r.error_message) + '</div>' : '') +
+                    (r.workflow_key || r.user_email ? '<div style="font-size:11px;color:var(--text-secondary);margin-top:6px">' + (r.workflow_key ? '<strong>Workflow:</strong> ' + esc(r.workflow_key) + ' &nbsp; ' : '') + (r.user_email ? '<strong>User:</strong> ' + esc(r.user_email) : '') + '</div>' : '') +
+                    (resolveBtn ? '<div style="margin-top:8px">' + resolveBtn + '</div>' : '') +
+                '</div>';
+            }).join('') + '</div>';
+            // wire resolve buttons
+            listEl.querySelectorAll('.btn-mark-resolved').forEach(function(btn){
+                btn.addEventListener('click', async function(){
+                    const id = btn.getAttribute('data-fail-id');
+                    btn.disabled = true; btn.textContent = 'Resolving…';
+                    try {
+                        await fetch('/api/workflow/failure/resolve', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:Number(id)})});
+                        await loadWorkflowFailures();
+                    } catch (e) { btn.disabled = false; btn.textContent = 'Retry'; }
+                });
+            });
+        }
+        // Auto-load on tab switch + initial
+        document.addEventListener('DOMContentLoaded', function(){
+            const sel = document.getElementById('wfFailuresFilter');
+            if (sel) sel.addEventListener('change', renderWorkflowFailures);
+            const inp = document.getElementById('wfFailuresSearch');
+            if (inp) inp.addEventListener('input', renderWorkflowFailures);
+            const rbtn = document.getElementById('refreshWfFailuresBtn');
+            if (rbtn) rbtn.addEventListener('click', loadWorkflowFailures);
+            document.querySelectorAll('.nav-item').forEach(function(item){
+                item.addEventListener('click', function(){
+                    if (this.getAttribute('data-section') === 'workflow-failures') setTimeout(loadWorkflowFailures, 80);
+                });
+            });
+            // Load once on page open so the nav badge fills immediately
+            setTimeout(loadWorkflowFailures, 1200);
+            // v254: real-time polling — check every 25s. New failures pulse the
+            // badge + slide in a toast notification so the owner sees breakage
+            // the moment it happens, without having to refresh.
+            setInterval(pollWorkflowFailures, 25000);
+        });
+
+        // -------- live polling + toast notifications --------
+        let __wfLastSeenId = 0;
+        let __wfFirstPollSkipped = false;
+        async function pollWorkflowFailures() {
+            try {
+                const res = await fetch('/api/workflow/failures', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ limit: 50, only_open: true })
+                });
+                const data = await res.json();
+                if (!data.ok) return;
+                const rows = data.rows || [];
+                const stats = data.stats || {};
+                // Update KPI counts + nav badge LIVE (don't replace the full list
+                // because the user might be reading a row)
+                const totalEl = document.getElementById('wfFailTotalCount'); if (totalEl) totalEl.textContent = stats.total || 0;
+                const openEl = document.getElementById('wfFailOpenCount'); if (openEl) openEl.textContent = stats.open || 0;
+                const last24El = document.getElementById('wfFail24hCount'); if (last24El) last24El.textContent = stats.last_24h || 0;
+                const toEl = document.getElementById('wfFailTimeoutCount'); if (toEl) toEl.textContent = stats.timed_out || 0;
+                const badge = document.getElementById('navWfFailuresBadge');
+                if (badge) {
+                    if (stats.open && stats.open > 0) {
+                        badge.textContent = stats.open;
+                        badge.style.display = '';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                }
+                // Find rows newer than last seen
+                const newest = rows[0];
+                if (!newest) return;
+                if (!__wfFirstPollSkipped) {
+                    __wfLastSeenId = newest.id;
+                    __wfFirstPollSkipped = true;
+                    return;
+                }
+                const fresh = rows.filter(function(r){ return r.id > __wfLastSeenId; });
+                if (fresh.length === 0) return;
+                __wfLastSeenId = newest.id;
+                // Pulse the badge
+                if (badge) {
+                    badge.style.animation = 'none';
+                    void badge.offsetWidth;
+                    badge.style.animation = 'wfPulse 1.4s ease-in-out 3';
+                }
+                // Slide in a toast for each new failure (max 3)
+                fresh.slice(0, 3).forEach(function(r, idx){
+                    setTimeout(function(){ showWorkflowFailureToast(r); }, idx * 250);
+                });
+                // Refresh the list silently in the background so the row appears
+                if (document.getElementById('section-workflow-failures')?.classList.contains('active')) {
+                    loadWorkflowFailures();
+                }
+            } catch (e) { /* swallow polling errors */ }
+        }
+        function showWorkflowFailureToast(r) {
+            // Build toast container if missing
+            let container = document.getElementById('wfFailToastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'wfFailToastContainer';
+                container.style.cssText = 'position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:10px;max-width:380px;pointer-events:none';
+                document.body.appendChild(container);
+                // Inject keyframes once
+                if (!document.getElementById('wfFailToastStyle')) {
+                    const s = document.createElement('style');
+                    s.id = 'wfFailToastStyle';
+                    s.textContent = '@keyframes wfToastIn { from { transform: translateX(420px); opacity:0; } to { transform: translateX(0); opacity:1; } }' +
+                                    '@keyframes wfToastOut { from { transform: translateX(0); opacity:1; } to { transform: translateX(420px); opacity:0; } }' +
+                                    '@keyframes wfPulse { 0%,100% { transform: scale(1); box-shadow:0 0 0 0 rgba(239,68,68,0.6); } 50% { transform: scale(1.15); box-shadow:0 0 0 8px rgba(239,68,68,0); } }';
+                    document.head.appendChild(s);
+                }
+            }
+            const sevColor = r.timed_out ? '#f59e0b' : '#ef4444';
+            const sevIcon = r.timed_out ? '⌛' : '🚨';
+            const sevLabel = r.timed_out ? 'Timeout' : 'Error';
+            const esc = function(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;};
+            const toast = document.createElement('div');
+            toast.style.cssText = 'pointer-events:auto;background:#fff;color:#0f172a;border:1px solid '+sevColor+'66;border-left:4px solid '+sevColor+';border-radius:12px;padding:14px 16px;box-shadow:0 12px 28px rgba(15,23,42,0.18);font-family:inherit;animation:wfToastIn .35s cubic-bezier(.2,.9,.3,1.2);max-width:380px;cursor:pointer';
+            toast.innerHTML = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">' +
+                '<span style="font-size:18px">' + sevIcon + '</span>' +
+                '<span style="font-weight:800;font-size:11px;color:' + sevColor + ';letter-spacing:0.6px;text-transform:uppercase">' + sevLabel + ' — Workflow Step Failed</span>' +
+                '<span style="margin-left:auto;color:#94a3b8;font-size:18px;line-height:1;cursor:pointer" data-close>&times;</span>' +
+            '</div>' +
+            '<div style="font-family:JetBrains Mono,monospace;font-size:13px;font-weight:700;color:#0f172a;margin-bottom:4px">' + esc(r.step_key) + (r.step_label ? ' <span style="color:#64748b;font-weight:500">· ' + esc(r.step_label) + '</span>' : '') + '</div>' +
+            (r.input_seed ? '<div style="font-size:11.5px;color:#64748b;margin-bottom:6px">Input: <strong>' + esc(r.input_seed) + '</strong></div>' : '') +
+            (r.error_message ? '<div style="font-size:11.5px;color:#dc2626;background:rgba(239,68,68,0.05);padding:6px 8px;border-radius:6px;font-family:JetBrains Mono,monospace;max-height:60px;overflow:hidden;text-overflow:ellipsis">' + esc(r.error_message.slice(0,140)) + (r.error_message.length>140?'…':'') + '</div>' : '') +
+            '<div style="margin-top:8px;display:flex;gap:6px"><span style="font-size:11px;color:#64748b;flex:1">Click to view in Workflow Failures</span></div>';
+            container.appendChild(toast);
+            // Close button
+            const closeBtn = toast.querySelector('[data-close]');
+            const dismiss = function(){
+                toast.style.animation = 'wfToastOut .25s ease-in forwards';
+                setTimeout(function(){ if (toast.parentNode) toast.parentNode.removeChild(toast); }, 260);
+            };
+            if (closeBtn) closeBtn.addEventListener('click', function(e){ e.stopPropagation(); dismiss(); });
+            toast.addEventListener('click', function(){
+                const nav = document.querySelector('[data-section="workflow-failures"]');
+                if (nav) nav.click();
+                dismiss();
+            });
+            // Auto-dismiss after 10s
+            setTimeout(dismiss, 10000);
+        }
+
+                // Load Subscribers
+        // Shared fetch of real subscriber + usage data from the worker
+        // (MONITOR_DB: usage_counters + user_plans). Cached per page load.
+        let __adminRealData = null;
+        async function fetchAdminRealData(force) {
+            if (__adminRealData && !force) return __adminRealData;
+            try {
+                const { data: { session } } = await supabase.auth.getSession();
+                const token = session && session.access_token;
+                if (!token) return null;
+                const res = await fetch('/api/admin/data', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token })
+                });
+                if (!res.ok) return null;
+                __adminRealData = await res.json();
+                return __adminRealData;
+            } catch (e) { return null; }
+        }
+        window.fetchAdminRealData = fetchAdminRealData;
+
+        async function loadSubscribers() {
+            try {
+                const d = await fetchAdminRealData();
+                if (d && d.ok && Array.isArray(d.subscribers)) {
+                    subscribers = d.subscribers;
+                } else {
+                    showAlert('subscribersAlerts', 'Unable to load subscriber data right now.', 'warning');
+                    subscribers = [];
+                }
+                renderSubscribers();
+            } catch (err) {
+                subscribers = [];
+                renderSubscribers();
+            }
+        }
+
+        // Friendly, colour-coded plan badge — tiers: starter / pro / agency / enterprise
+        function planBadge(plan) {
+            var p = String(plan || 'starter').toLowerCase();
+            var label = p.charAt(0).toUpperCase() + p.slice(1);
+            var colors = {
+                starter: 'background:rgba(107,114,128,0.15);color:#9ca3af',
+                pro: 'background:rgba(124,92,252,0.18);color:#a78bfa',
+                agency: 'background:rgba(245,158,11,0.18);color:#f59e0b',
+                enterprise: 'background:rgba(217,70,168,0.18);color:#d946a8'
+            };
+            return '<span class="badge" style="' + (colors[p] || colors.starter) + '">' + label + '</span>';
+        }
+
+        function renderSubscribers() {
+            const tbody = document.getElementById('subscribersTable');
+            const searchTerm = document.getElementById('subscriberSearch').value.toLowerCase();
+            const planFilter = document.getElementById('subscriberFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            let filtered = subscribers.filter(s => {
+                const matchesSearch = s.email.toLowerCase().includes(searchTerm) ||
+                                     (s.name && s.name.toLowerCase().includes(searchTerm));
+                const matchesPlan = !planFilter || s.plan === planFilter;
+                const matchesStatus = !statusFilter || s.status === statusFilter;
+                return matchesSearch && matchesPlan && matchesStatus;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 40px;">No subscribers found</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(s => `
+                <tr>
+                    <td>${s.email}</td>
+                    <td>${s.name || '-'}</td>
+                    <td>${planBadge(s.plan)}</td>
+                    <td><span class="badge badge-${s.status === 'active' ? 'success' : 'warning'}">${s.status || 'active'}</span></td>
+                    <td>${new Date(s.created_at).toLocaleDateString()}</td>
+                    <td>
+                        <button class="btn btn-small btn-secondary" onclick="viewSubscriber('${s.id}')">View</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function viewSubscriber(id) {
+            const sub = subscribers.find(s => s.id === id);
+            if (!sub) return;
+
+            document.getElementById('detailEmail').textContent = sub.email;
+            document.getElementById('detailName').textContent = sub.name || '-';
+            document.getElementById('detailPlan').textContent = sub.plan || 'free';
+            document.getElementById('detailStatus').textContent = sub.status || 'active';
+            document.getElementById('detailJoined').textContent = new Date(sub.created_at).toLocaleDateString();
+
+            document.getElementById('subscriberDetailModal').classList.add('active');
+        }
+
+        function closeSubscriberModal() {
+            document.getElementById('subscriberDetailModal').classList.remove('active');
+        }
+
+        // Export CSV
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+            const csv = [
+                ['Email', 'Name', 'Plan', 'Status', 'Joined'],
+                ...subscribers.map(s => [
+                    s.email,
+                    s.name || '',
+                    s.plan || 'starter',
+                    s.status || 'active',
+                    new Date(s.created_at).toLocaleDateString()
+                ])
+            ].map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'subscribers.csv';
+            a.click();
+        });
+
+        // Search and filter
+        document.getElementById('subscriberSearch').addEventListener('input', renderSubscribers);
+        document.getElementById('subscriberFilter').addEventListener('change', renderSubscribers);
+        document.getElementById('statusFilter').addEventListener('change', renderSubscribers);
+
+        // Load Team Members
+        async function loadTeamMembers() {
+            try {
+                const { data, error } = await supabase
+                    .from('team_members')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    teamMembers = [];
+                } else {
+                    teamMembers = data || [];
+                }
+                renderTeamMembers();
+            } catch (err) {
+                teamMembers = [];
+            }
+        }
+
+        function renderTeamMembers() {
+            const tbody = document.getElementById('teamMembersTable');
+            if (teamMembers.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 40px;">No team members yet</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = teamMembers.map(m => `
+                <tr>
+                    <td>${m.email}</td>
+                    <td><span class="badge badge-primary">${m.role}</span></td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>${new Date(m.created_at).toLocaleDateString()}</td>
+                    <td>
+                        <button class="btn btn-small btn-danger" onclick="removeTeamMember('${m.id}')">Remove</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Invite Team Member
+        document.getElementById('inviteForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('inviteEmail').value;
+            const role = document.getElementById('inviteRole').value;
+            const permissions = {
+                view_analytics: document.getElementById('perm-analytics').checked,
+                manage_subscribers: document.getElementById('perm-subscribers').checked,
+                write_blogs: document.getElementById('perm-blogs').checked,
+                edit_settings: document.getElementById('perm-settings').checked
+            };
+
+            try {
+                const { data, error } = await supabase
+                    .from('invitations')
+                    .insert([{
+                        email,
+                        role,
+                        permissions,
+                        status: 'pending'
+                    }]);
+
+                if (error) {
+                    showAlert('teamAlerts', 'Failed to send invitation.', 'error');
+                } else {
+                    showAlert('teamAlerts', 'Invitation sent successfully!', 'success');
+                    document.getElementById('inviteForm').reset();
+                    await loadInvitations();
+                }
+            } catch (err) {
+                showAlert('teamAlerts', 'An error occurred.', 'error');
+            }
+        });
+
+        // Load Invitations
+        async function loadInvitations() {
+            try {
+                const { data, error } = await supabase
+                    .from('invitations')
+                    .select('*')
+                    .eq('status', 'pending')
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    invitations = [];
+                } else {
+                    invitations = data || [];
+                }
+                renderInvitations();
+            } catch (err) {
+                invitations = [];
+            }
+        }
+
+        function renderInvitations() {
+            const tbody = document.getElementById('invitationsTable');
+            if (invitations.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 40px;">No pending invitations</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = invitations.map(i => `
+                <tr>
+                    <td>${i.email}</td>
+                    <td><span class="badge badge-primary">${i.role}</span></td>
+                    <td>${new Date(i.created_at).toLocaleDateString()}</td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                    <td>
+                        <button class="btn btn-small btn-danger" onclick="revokeInvitation('${i.id}')">Revoke</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function removeTeamMember(id) {
+            if (!confirm('Are you sure you want to remove this team member?')) return;
+
+            try {
+                const { error } = await supabase
+                    .from('team_members')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) {
+                    showAlert('teamAlerts', 'Failed to remove team member.', 'error');
+                } else {
+                    showAlert('teamAlerts', 'Team member removed.', 'success');
+                    await loadTeamMembers();
+                }
+            } catch (err) {
+                showAlert('teamAlerts', 'An error occurred.', 'error');
+            }
+        }
+
+        async function revokeInvitation(id) {
+            if (!confirm('Are you sure you want to revoke this invitation?')) return;
+
+            try {
+                const { error } = await supabase
+                    .from('invitations')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) {
+                    showAlert('teamAlerts', 'Failed to revoke invitation.', 'error');
+                } else {
+                    showAlert('teamAlerts', 'Invitation revoked.', 'success');
+                    await loadInvitations();
+                }
+            } catch (err) {
+                showAlert('teamAlerts', 'An error occurred.', 'error');
+            }
+        }
+
+        // Load Blog Posts
+        async function loadBlogPosts() {
+            try {
+                const { data, error } = await supabase
+                    .from('blog_posts')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    showAlert('blogAlerts', 'Unable to load blog posts. Table may not exist yet.', 'warning');
+                    blogPosts = [];
+                } else {
+                    blogPosts = data || [];
+                }
+                renderBlogPosts();
+            } catch (err) {
+                blogPosts = [];
+            }
+        }
+
+        function renderBlogPosts() {
+            const tbody = document.getElementById('blogTable');
+            const searchTerm = document.getElementById('blogSearch').value.toLowerCase();
+            const statusFilter = document.getElementById('blogStatusFilter').value;
+
+            let filtered = blogPosts.filter(p => {
+                const matchesSearch = p.title.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || p.status === statusFilter;
+                return matchesSearch && matchesStatus;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 40px;">No blog posts found</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => `
+                <tr>
+                    <td>${p.title}</td>
+                    <td>${p.author || 'Unknown'}</td>
+                    <td><span class="badge badge-${p.status === 'published' ? 'success' : 'warning'}">${p.status}</span></td>
+                    <td>${new Date(p.created_at).toLocaleDateString()}</td>
+                    <td>
+                        <button class="btn btn-small btn-secondary" onclick="editBlog('${p.id}')">Edit</button>
+                        <button class="btn btn-small btn-danger" onclick="deleteBlog('${p.id}')">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Blog Editor Modal
+        const blogEditorModal = document.getElementById('blogEditorModal');
+        const blogEditorForm = document.getElementById('blogEditorForm');
+
+        document.getElementById('newBlogBtn').addEventListener('click', openNewBlogModal);
+        document.getElementById('newBlogBtnHeader').addEventListener('click', openNewBlogModal);
+
+        function openNewBlogModal() {
+            document.getElementById('blogPostId').value = '';
+            document.getElementById('blogModalTitle').textContent = 'New Blog Post';
+            document.getElementById('blogTitle').value = '';
+            document.getElementById('blogContent').innerHTML = '';
+            document.getElementById('blogTags').value = '';
+            document.getElementById('blogStatus').value = 'draft';
+            blogEditorModal.classList.add('active');
+        }
+
+        function editBlog(id) {
+            const post = blogPosts.find(p => p.id === id);
+            if (!post) return;
+
+            document.getElementById('blogPostId').value = post.id;
+            document.getElementById('blogModalTitle').textContent = 'Edit Blog Post';
+            document.getElementById('blogTitle').value = post.title;
+            document.getElementById('blogContent').innerHTML = post.content || '';
+            document.getElementById('blogTags').value = post.tags || '';
+            document.getElementById('blogStatus').value = post.status;
+            blogEditorModal.classList.add('active');
+        }
+
+        function closeBlogModal() {
+            blogEditorModal.classList.remove('active');
+        }
+
+        function insertImage() {
+            const url = prompt('Enter image URL:');
+            if (url) {
+                document.execCommand('insertImage', false, url);
+            }
+        }
+
+        blogEditorForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const id = document.getElementById('blogPostId').value;
+            const title = document.getElementById('blogTitle').value;
+            const content = document.getElementById('blogContent').innerHTML;
+            const tags = document.getElementById('blogTags').value;
+            const status = document.getElementById('blogStatus').value;
+
+            try {
+                if (id) {
+                    // Update
+                    const { error } = await supabase
+                        .from('blog_posts')
+                        .update({ title, content, tags, status, updated_at: new Date() })
+                        .eq('id', id);
+
+                    if (error) {
+                        showAlert('blogAlerts', 'Failed to update post.', 'error');
+                    } else {
+                        showAlert('blogAlerts', 'Post updated successfully!', 'success');
+                        await loadBlogPosts();
+                        closeBlogModal();
+                    }
+                } else {
+                    // Create
+                    const { error } = await supabase
+                        .from('blog_posts')
+                        .insert([{
+                            title,
+                            content,
+                            tags,
+                            status,
+                            author: currentUser.email
+                        }]);
+
+                    if (error) {
+                        showAlert('blogAlerts', 'Failed to create post.', 'error');
+                    } else {
+                        showAlert('blogAlerts', 'Post created successfully!', 'success');
+                        await loadBlogPosts();
+                        closeBlogModal();
+                    }
+                }
+            } catch (err) {
+                showAlert('blogAlerts', 'An error occurred.', 'error');
+            }
+        });
+
+        async function deleteBlog(id) {
+            if (!confirm('Are you sure you want to delete this post?')) return;
+
+            try {
+                const { error } = await supabase
+                    .from('blog_posts')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) {
+                    showAlert('blogAlerts', 'Failed to delete post.', 'error');
+                } else {
+                    showAlert('blogAlerts', 'Post deleted.', 'success');
+                    await loadBlogPosts();
+                }
+            } catch (err) {
+                showAlert('blogAlerts', 'An error occurred.', 'error');
+            }
+        }
+
+        document.getElementById('blogSearch').addEventListener('input', renderBlogPosts);
+        document.getElementById('blogStatusFilter').addEventListener('change', renderBlogPosts);
+
+        // Load Activity Feed
+        async function loadActivityFeed() {
+            try {
+                const { data, error } = await supabase
+                    .from('admin_activity')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(10);
+
+                if (error) {
+                    document.getElementById('activityFeed').innerHTML = '<div class="empty-state"><p>No activity found</p></div>';
+                } else if (data && data.length > 0) {
+                    document.getElementById('activityFeed').innerHTML = data.map(a => `
+                        <div class="activity-item">
+                            <div class="activity-icon">${a.icon || '📋'}</div>
+                            <div class="activity-content">
+                                <div class="activity-text">${a.description}</div>
+                                <div class="activity-time">${new Date(a.created_at).toLocaleString()}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    document.getElementById('activityFeed').innerHTML = '<div class="empty-state"><p>No activity yet</p></div>';
+                }
+            } catch (err) {
+                document.getElementById('activityFeed').innerHTML = '<div class="empty-state"><p>Unable to load activity</p></div>';
+            }
+        }
+
+        // Load Site Settings
+        async function loadSiteSettings() {
+            try {
+                const { data, error } = await supabase
+                    .from('site_settings')
+                    .select('*')
+                    .single();
+
+                if (data) {
+                    document.getElementById('siteName').value = data.site_name || '';
+                    document.getElementById('siteTagline').value = data.tagline || '';
+                    document.getElementById('siteDescription').value = data.description || '';
+                    document.getElementById('contactEmail').value = data.contact_email || '';
+                    document.getElementById('socialTwitter').value = data.social_twitter || '';
+                    document.getElementById('socialLinkedin').value = data.social_linkedin || '';
+                    document.getElementById('socialGithub').value = data.social_github || '';
+                    document.getElementById('socialDiscord').value = data.social_discord || '';
+                    document.getElementById('maintenanceMode').checked = data.maintenance_mode || false;
+                }
+            } catch (err) {
+                // Settings may not exist yet
+            }
+        }
+
+        // Save Settings
+        document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const settings = {
+                site_name: document.getElementById('siteName').value,
+                tagline: document.getElementById('siteTagline').value,
+                description: document.getElementById('siteDescription').value,
+                contact_email: document.getElementById('contactEmail').value,
+                social_twitter: document.getElementById('socialTwitter').value,
+                social_linkedin: document.getElementById('socialLinkedin').value,
+                social_github: document.getElementById('socialGithub').value,
+                social_discord: document.getElementById('socialDiscord').value,
+                maintenance_mode: document.getElementById('maintenanceMode').checked,
+                updated_at: new Date()
+            };
+
+            try {
+                const { error } = await supabase
+                    .from('site_settings')
+                    .upsert([settings], { onConflict: 'id' });
+
+                if (error) {
+                    showAlert('settingsAlerts', 'Failed to save settings.', 'error');
+                } else {
+                    showAlert('settingsAlerts', 'Settings saved successfully!', 'success');
+                }
+            } catch (err) {
+                showAlert('settingsAlerts', 'An error occurred.', 'error');
+            }
+        });
+
+        // Update Dashboard Stats — all counts come from REAL Supabase data loaded by loadX() functions
+        function updateDashboardStats() {
+            // Total subscribers
+            document.getElementById('totalSubscribers').textContent = subscribers.length;
+
+            // Subscribers added this calendar month (real count, not fake math)
+            const monthStart = new Date();
+            monthStart.setDate(1);
+            monthStart.setHours(0, 0, 0, 0);
+            const newThisMonth = subscribers.filter(s => new Date(s.created_at) >= monthStart).length;
+            document.getElementById('activeUsers').textContent = newThisMonth;
+
+            // Published blog posts
+            document.getElementById('blogPostCount').textContent = blogPosts.filter(p => p.status === 'published').length;
+
+            // Team members + 1 for the owner (Albert)
+            document.getElementById('teamMemberCount').textContent = teamMembers.length + 1;
+        }
+
+        // Setup Database
+        document.getElementById('setupDbBtn').addEventListener('click', () => {
+            const sqlStatements = `
+-- Create tables for MetricVault Admin Dashboard
+
+CREATE TABLE IF NOT EXISTS subscribers (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  email VARCHAR(255) NOT NULL UNIQUE,
+  name VARCHAR(255),
+  plan VARCHAR(50) DEFAULT 'free',
+  status VARCHAR(50) DEFAULT 'active',
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS team_members (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  email VARCHAR(255) NOT NULL UNIQUE,
+  role VARCHAR(50),
+  permissions JSONB,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS invitations (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  email VARCHAR(255) NOT NULL,
+  role VARCHAR(50),
+  permissions JSONB,
+  status VARCHAR(50) DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS blog_posts (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title VARCHAR(500) NOT NULL,
+  content TEXT,
+  author VARCHAR(255),
+  tags VARCHAR(500),
+  status VARCHAR(50) DEFAULT 'draft',
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS admin_activity (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  description TEXT NOT NULL,
+  icon VARCHAR(50),
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS site_settings (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  site_name VARCHAR(255),
+  tagline VARCHAR(500),
+  description TEXT,
+  contact_email VARCHAR(255),
+  social_twitter VARCHAR(500),
+  social_linkedin VARCHAR(500),
+  social_github VARCHAR(500),
+  social_discord VARCHAR(500),
+  maintenance_mode BOOLEAN DEFAULT FALSE,
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+            `;
+
+            alert('Copy the following SQL and run it in your Supabase SQL editor:\n\n' + sqlStatements);
+        });
+
+        // Quick action buttons
+        document.getElementById('inviteTeamBtn').addEventListener('click', () => {
+            document.querySelector('[data-section="team"]').click();
+        });
+
+        document.getElementById('viewAnalyticsBtn').addEventListener('click', () => {
+        });
+
+        // Refresh button
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            loadDashboard();
+            showAlert('dashboardAlerts', 'Dashboard refreshed!', 'success');
+        });
+
+        // Utility function to show alerts
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `
+                <span>${message}</span>
+                <span class="alert-close" onclick="this.parentElement.remove()">×</span>
+            `;
+            container.appendChild(alertDiv);
+
+            setTimeout(() => {
+                if (alertDiv.parentElement) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Mobile sidebar toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.innerWidth < 768) {
+                document.getElementById('sidebar').addEventListener('click', (e) => {
+                    if (e.target.classList.contains('sidebar-header')) {
+                        document.getElementById('sidebar').classList.toggle('active');
+                    }
+                });
+            }
+        });
+
+        // Check if user is already logged in
+        supabase.auth.getSession().then(({ data: { session } }) => {
+            if (session && session.user.email === ADMIN_EMAIL) {
+                currentUser = session.user;
+                userEmail.textContent = currentUser.email;
+                loginContainer.classList.remove('active');
+                mainContainer.classList.add('active');
+                loadDashboard();
+            } else {
+                // Not logged in (or not the admin) — show the login screen
+                loginContainer.classList.add('active');
+                mainContainer.classList.remove('active');
+            }
+        }).catch(() => {
+            // Session lookup failed — fall back to the login screen so the page is never blank
+            loginContainer.classList.add('active');
+            mainContainer.classList.remove('active');
+        });
+
+        // PWA Install Banner
+        let deferredPrompt;
+        const installBanner = document.getElementById('installBanner');
+        const installBtn = document.getElementById('installBtn');
+        const dismissBtn = document.getElementById('dismissBtn');
+        const bannerText = document.getElementById('bannerText');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallBanner();
+        });
+
+        function showInstallBanner() {
+            const dismissed = sessionStorage.getItem('install-banner-dismissed');
+            if (!dismissed) {
+                installBanner.classList.add('show');
+                document.body.classList.add('install-banner-active');
+            }
+        }
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    deferredPrompt = null;
+                    installBanner.classList.remove('show');
+                    document.body.classList.remove('install-banner-active');
+                }
+            }
+        });
+
+        dismissBtn.addEventListener('click', () => {
+            sessionStorage.setItem('install-banner-dismissed', 'true');
+            installBanner.classList.remove('show');
+            document.body.classList.remove('install-banner-active');
+        });
+
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        if (isMobile && !deferredPrompt) {
+            bannerText.textContent = 'Add MetricVault AI to your Home Screen for the best experience';
+            setTimeout(showInstallBanner, 2000);
+        }
+    })();
+    </script>
+
+
+    <!-- Gmail Integration (uses Google Identity Services directly, separate from admin login) -->
+    <script>
+    (function(){
+        const GMAIL_CLIENT_ID = '144408220613-bf9iogfsu6i6bflpiuvap3323ffsr69v.apps.googleusercontent.com';
+        const GMAIL_SCOPES = [
+            'https://www.googleapis.com/auth/gmail.readonly',
+            'https://www.googleapis.com/auth/gmail.send',
+            'https://www.googleapis.com/auth/gmail.modify'
+        ].join(' ');
+        const TOKEN_KEY = 'mvai_gmail_token';
+        const EMAIL_KEY = 'mvai_gmail_email';
+
+        let emailMessages = [];      // current page of inbox
+        let emailNextPageToken = null;
+        let currentUserEmail = null;
+
+        function escapeHtml(s){ if(s==null) return ''; return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])); }
+
+        function getStoredToken(){
+            try {
+                const raw = localStorage.getItem(TOKEN_KEY);
+                if (!raw) return null;
+                const t = JSON.parse(raw);
+                if (t.expires_at && Date.now() > t.expires_at) return null;
+                return t;
+            } catch(e){ return null; }
+        }
+        function saveToken(token, expires_in){
+            const obj = { access_token: token, expires_at: Date.now() + (expires_in - 60) * 1000 };
+            localStorage.setItem(TOKEN_KEY, JSON.stringify(obj));
+        }
+        function clearToken(){ localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(EMAIL_KEY); }
+
+        function showError(msg){
+            const el = document.getElementById('gmailConnectError');
+            if (el) { el.textContent = msg; el.style.display = 'block'; }
+        }
+        function hideError(){
+            const el = document.getElementById('gmailConnectError');
+            if (el) el.style.display = 'none';
+        }
+
+        function showInbox(){
+            document.getElementById('emailSetupPanel').style.display = 'none';
+            document.getElementById('emailInboxPanel').style.display = 'block';
+            document.getElementById('emailRefreshBtn').style.display = 'inline-block';
+            document.getElementById('emailDisconnectBtn').style.display = 'inline-block';
+            const badge = document.getElementById('emailStatusBadge');
+            badge.textContent = currentUserEmail ? 'Connected: ' + currentUserEmail : 'Connected';
+            badge.className = 'badge badge-success';
+        }
+        function showSetup(){
+            document.getElementById('emailSetupPanel').style.display = 'block';
+            document.getElementById('emailInboxPanel').style.display = 'none';
+            document.getElementById('emailRefreshBtn').style.display = 'none';
+            document.getElementById('emailDisconnectBtn').style.display = 'none';
+            const badge = document.getElementById('emailStatusBadge');
+            badge.textContent = 'Not Connected';
+            badge.className = 'badge badge-warning';
+        }
+
+        async function gmailFetch(url, options){
+            const t = getStoredToken();
+            if (!t) { showSetup(); throw new Error('not connected'); }
+            options = options || {};
+            options.headers = Object.assign({}, options.headers, { 'Authorization': 'Bearer ' + t.access_token });
+            const r = await fetch(url, options);
+            if (r.status === 401) {
+                clearToken();
+                showSetup();
+                showError('Gmail token expired — please re-connect.');
+                throw new Error('token expired');
+            }
+            if (!r.ok) {
+                const txt = await r.text();
+                throw new Error('Gmail API error ' + r.status + ': ' + txt.substring(0, 200));
+            }
+            return r.json();
+        }
+
+        async function loadInbox(pageToken){
+            try {
+                const url = new URL('https://gmail.googleapis.com/gmail/v1/users/me/messages');
+                url.searchParams.set('maxResults', '25');
+                url.searchParams.set('q', 'in:inbox');
+                if (pageToken) url.searchParams.set('pageToken', pageToken);
+                const list = await gmailFetch(url.toString());
+
+                if (!list.messages || list.messages.length === 0) {
+                    if (!pageToken) {
+                        document.getElementById('emailList').innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-secondary)">Inbox is empty</div>';
+                    }
+                    document.getElementById('emailLoadMoreBtn').style.display = 'none';
+                    return;
+                }
+
+                emailNextPageToken = list.nextPageToken || null;
+                document.getElementById('emailLoadMoreBtn').style.display = emailNextPageToken ? 'inline-block' : 'none';
+
+                // Fetch metadata for each message in parallel
+                const details = await Promise.all(list.messages.map(m =>
+                    gmailFetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${m.id}?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date`).catch(() => null)
+                ));
+                const newMsgs = details.filter(Boolean).map(d => {
+                    const headers = {};
+                    (d.payload?.headers || []).forEach(h => headers[h.name.toLowerCase()] = h.value);
+                    return {
+                        id: d.id,
+                        threadId: d.threadId,
+                        from: headers.from || 'Unknown',
+                        subject: headers.subject || '(no subject)',
+                        date: headers.date || '',
+                        snippet: d.snippet || '',
+                        unread: (d.labelIds || []).includes('UNREAD')
+                    };
+                });
+                if (pageToken) emailMessages = emailMessages.concat(newMsgs);
+                else emailMessages = newMsgs;
+                renderEmailList();
+            } catch(err) {
+                console.error(err);
+                if (err.message !== 'token expired' && err.message !== 'not connected') {
+                    document.getElementById('emailList').innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-secondary)">Failed to load inbox: ' + escapeHtml(err.message) + '</div>';
+                }
+            }
+        }
+
+        function renderEmailList(){
+            const search = (document.getElementById('emailSearch').value || '').toLowerCase();
+            const filtered = emailMessages.filter(m =>
+                !search || m.from.toLowerCase().includes(search) || m.subject.toLowerCase().includes(search) || m.snippet.toLowerCase().includes(search)
+            );
+            if (filtered.length === 0) {
+                document.getElementById('emailList').innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-secondary)">No matching messages</div>';
+                return;
+            }
+            document.getElementById('emailList').innerHTML = filtered.map(m => `
+                <div class="email-list-item" data-id="${escapeHtml(m.id)}" style="padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer;${m.unread ? 'background:var(--surface);font-weight:600' : ''}">
+                    <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:4px">
+                        <span style="color:var(--text-primary);font-size:14px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(m.from)}</span>
+                        ${m.unread ? '<span style="background:var(--primary);color:white;padding:2px 6px;border-radius:10px;font-size:10px;margin-left:8px">NEW</span>' : ''}
+                    </div>
+                    <div style="color:var(--text-primary);font-size:13px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(m.subject)}</div>
+                    <div style="color:var(--text-secondary);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(m.snippet)}</div>
+                </div>
+            `).join('');
+            // Wire click handlers
+            document.querySelectorAll('.email-list-item').forEach(el => {
+                el.addEventListener('click', () => loadEmailDetail(el.getAttribute('data-id')));
+            });
+        }
+
+        function decodeBody(payload){
+            // Walk MIME parts to find text/plain or text/html
+            function walk(p){
+                if (p.body && p.body.data) {
+                    const decoded = atob(p.body.data.replace(/-/g, '+').replace(/_/g, '/'));
+                    return { mime: p.mimeType, content: decoded };
+                }
+                if (p.parts) {
+                    for (const part of p.parts) {
+                        const r = walk(part);
+                        if (r) return r;
+                    }
+                }
+                return null;
+            }
+            // Prefer plain text
+            function findByMime(p, mime){
+                if (p.mimeType === mime && p.body && p.body.data) {
+                    return atob(p.body.data.replace(/-/g, '+').replace(/_/g, '/'));
+                }
+                if (p.parts) {
+                    for (const part of p.parts) {
+                        const r = findByMime(part, mime);
+                        if (r) return r;
+                    }
+                }
+                return null;
+            }
+            return findByMime(payload, 'text/plain') || findByMime(payload, 'text/html') || (walk(payload) || {}).content || '';
+        }
+
+        async function loadEmailDetail(id){
+            try {
+                document.getElementById('emailDetail').innerHTML = '<p style="color:var(--text-secondary);text-align:center;padding:40px">Loading...</p>';
+                const msg = await gmailFetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${id}?format=full`);
+                const headers = {};
+                (msg.payload?.headers || []).forEach(h => headers[h.name.toLowerCase()] = h.value);
+                let body = decodeBody(msg.payload || {});
+                // Crude HTML stripper for preview if html
+                const isHtml = /<[a-z][\s\S]*>/i.test(body);
+                document.getElementById('emailDetail').innerHTML = `
+                    <div style="border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px">
+                        <div style="font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:8px">${escapeHtml(headers.subject || '(no subject)')}</div>
+                        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px"><strong>From:</strong> ${escapeHtml(headers.from || '')}</div>
+                        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px"><strong>To:</strong> ${escapeHtml(headers.to || '')}</div>
+                        <div style="font-size:12px;color:var(--text-secondary)">${escapeHtml(headers.date || '')}</div>
+                    </div>
+                    <div style="white-space:pre-wrap;font-size:14px;color:var(--text-primary);line-height:1.6;max-height:300px;overflow-y:auto;padding:12px;background:var(--surface);border-radius:8px">${isHtml ? body : escapeHtml(body)}</div>
+                    <div style="margin-top:20px">
+                        <textarea id="emailReplyText" placeholder="Type your reply..." style="width:100%;min-height:120px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-primary);font-family:inherit;font-size:14px;resize:vertical"></textarea>
+                        <div style="margin-top:10px;display:flex;gap:10px">
+                            <button class="btn btn-primary" id="emailSendReplyBtn">📨 Send Reply</button>
+                            <span id="emailSendStatus" style="align-self:center;color:var(--text-secondary);font-size:13px"></span>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('emailSendReplyBtn').onclick = () => sendReply(msg, headers);
+
+                // Mark as read (gmail.modify scope)
+                gmailFetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${id}/modify`, {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({ removeLabelIds: ['UNREAD'] })
+                }).then(() => {
+                    // Update local state
+                    const m = emailMessages.find(x => x.id === id);
+                    if (m) { m.unread = false; renderEmailList(); }
+                }).catch(()=>{});
+            } catch(err) {
+                document.getElementById('emailDetail').innerHTML = '<p style="color:#900;text-align:center;padding:40px">Failed to load: ' + escapeHtml(err.message) + '</p>';
+            }
+        }
+
+        async function sendReply(originalMsg, originalHeaders){
+            const reply = document.getElementById('emailReplyText').value.trim();
+            if (!reply) { document.getElementById('emailSendStatus').textContent = 'Type a reply first.'; return; }
+            const sendBtn = document.getElementById('emailSendReplyBtn');
+            sendBtn.disabled = true;
+            document.getElementById('emailSendStatus').textContent = 'Sending...';
+            try {
+                // Determine reply-to address (Reply-To header > From header)
+                const replyTo = originalHeaders['reply-to'] || originalHeaders.from;
+                const subject = (originalHeaders.subject || '').startsWith('Re:') ? originalHeaders.subject : 'Re: ' + (originalHeaders.subject || '');
+                const messageId = originalHeaders['message-id'] || '';
+                const refs = originalHeaders.references ? originalHeaders.references + ' ' + messageId : messageId;
+
+                const rawLines = [
+                    'To: ' + replyTo,
+                    'Subject: ' + subject,
+                    'In-Reply-To: ' + messageId,
+                    'References: ' + refs,
+                    'Content-Type: text/plain; charset="UTF-8"',
+                    '',
+                    reply
+                ];
+                const raw = btoa(unescape(encodeURIComponent(rawLines.join('\r\n'))))
+                    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+                await gmailFetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({ raw, threadId: originalMsg.threadId })
+                });
+                document.getElementById('emailSendStatus').textContent = '✅ Sent!';
+                document.getElementById('emailReplyText').value = '';
+            } catch(err) {
+                document.getElementById('emailSendStatus').textContent = 'Failed: ' + err.message;
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        async function whoAmI(){
+            try {
+                const r = await gmailFetch('https://gmail.googleapis.com/gmail/v1/users/me/profile');
+                if (r.emailAddress) {
+                    currentUserEmail = r.emailAddress;
+                    localStorage.setItem(EMAIL_KEY, currentUserEmail);
+                }
+            } catch(e){}
+        }
+
+        // Use OAuth implicit redirect flow (more reliable than popup, never blocked)
+        function startGmailOAuth(){
+            const params = new URLSearchParams({
+                client_id: GMAIL_CLIENT_ID,
+                redirect_uri: window.location.origin + '/admin.html',
+                response_type: 'token',
+                scope: GMAIL_SCOPES,
+                prompt: 'select_account',
+                include_granted_scopes: 'true',
+                state: 'gmail_' + Date.now()
+            });
+            // Stash where to return so we can come back to the email tab
+            sessionStorage.setItem('mvai_post_oauth_return', 'email');
+            window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString();
+        }
+
+        // Wire UI buttons
+        document.getElementById('connectGmailBtn').addEventListener('click', () => {
+            hideError();
+            startGmailOAuth();
+        });
+        document.getElementById('emailRefreshBtn').addEventListener('click', () => loadInbox());
+        document.getElementById('emailDisconnectBtn').addEventListener('click', () => {
+            clearToken();
+            currentUserEmail = null;
+            emailMessages = [];
+            showSetup();
+            document.getElementById('emailList').innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-secondary)">Loading messages...</div>';
+            document.getElementById('emailDetail').innerHTML = '<p style="color:var(--text-secondary);text-align:center;padding:60px 0">Select an email to view</p>';
+        });
+        document.getElementById('emailSearch').addEventListener('input', renderEmailList);
+        document.getElementById('emailLoadMoreBtn').addEventListener('click', () => {
+            if (emailNextPageToken) loadInbox(emailNextPageToken);
+        });
+
+        // After OAuth redirect, Google sends us back with #access_token=... in URL hash
+        function consumeOAuthHashIfPresent(){
+            const hash = window.location.hash;
+            if (!hash || hash.indexOf('access_token=') === -1) return false;
+            const params = new URLSearchParams(hash.substring(1));
+            const at = params.get('access_token');
+            const expIn = parseInt(params.get('expires_in') || '3600', 10);
+            const state = params.get('state') || '';
+            if (!at || !state.startsWith('gmail_')) return false;
+            saveToken(at, expIn);
+            // Clean URL: remove the hash so token doesn't linger in history
+            const cleanUrl = window.location.pathname + window.location.search;
+            window.history.replaceState({}, '', cleanUrl);
+            // Return to email tab if we stashed that intent
+            const ret = sessionStorage.getItem('mvai_post_oauth_return');
+            sessionStorage.removeItem('mvai_post_oauth_return');
+            if (ret === 'email') {
+                setTimeout(() => {
+                    const item = document.querySelector('[data-section="email"]');
+                    item && item.click();
+                }, 100);
+            }
+            return true;
+        }
+
+        // Auto-restore on load if we have a valid token
+        async function gmailBoot(){
+            const consumed = consumeOAuthHashIfPresent();
+            const stored = getStoredToken();
+            if (stored) {
+                currentUserEmail = localStorage.getItem(EMAIL_KEY);
+                if (consumed) await whoAmI();
+                showInbox();
+                loadInbox();
+            }
+        }
+        gmailBoot();
+    })();
+    </script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((reg) => {
+                        console.log('Service Worker registered successfully:', reg);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+
+                setInterval(() => {
+                    navigator.serviceWorker.getRegistrations().then((registrations) => {
+                        registrations.forEach((reg) => {
+                            reg.update();
+                        });
+                    });
+                }, 60000);
+            });
+
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                console.log('New Service Worker activated');
+            });
+        }
+    </script>
+
+    <!-- Usage Dashboard Logic -->
+    <script>
+    (function(){
+        // Usage data management
+        // Usage logs come from REAL Supabase 'usage_logs' table.
+        // We keep an in-memory cache so existing renderers (which expect a sync getUsageLogs())
+        // continue to work; loadUsageLogs() refreshes the cache from Supabase.
+        let _usageLogsCache = [];
+        function getUsageLogs(){ return _usageLogsCache; }
+        async function loadUsageLogs(){
+            try {
+                const d = await fetchAdminRealData();
+                const usage = (d && d.usage) || [];
+                // Map worker usage rows into the log shape the renderer expects.
+                _usageLogsCache = usage.map(u => ({
+                    email: u.email,
+                    action: u.action || 'usage',
+                    details: u.details || '',
+                    plan: u.plan || 'starter',
+                    stripe_customer_id: u.stripe_customer_id || null,
+                    device: u.device || null,
+                    timestamp: u.last_run_at || (u.created_at ? new Date(u.created_at).getTime() : Date.now())
+                }));
+            } catch (err) { _usageLogsCache = []; }
+        }
+        // Expose so the main IIFE's loadDashboard() can call us
+        window.loadUsageLogs = loadUsageLogs;
+
+        function getUsersDB(){
+            // Build users list from real subscribers (exposed by main IIFE on demand)
+            const subs = (typeof window.__getSubscribers === 'function') ? window.__getSubscribers() : [];
+            const u = {};
+            subs.forEach(s => { u[s.email] = { email: s.email, name: s.name, plan: s.plan, status: s.status, joined: s.created_at, last_login: s.last_login }; });
+            return Object.values(u);
+        }
+
+        // No demo seed — initial load happens after auth (loadDashboard awaits us)
+
+        function formatTs(ts){
+            var d=new Date(ts);
+            var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            var h=d.getHours(),m=d.getMinutes(),ampm=h>=12?'PM':'AM';
+            h=h%12||12;
+            return months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+' '+h+':'+(m<10?'0':'')+m+' '+ampm;
+        }
+
+        function getActionBadge(action){
+            var colors = {login:'#22c55e',analysis:'#7c5cfc',page_view:'#3b82f6',export:'#f59e0b',settings_change:'#8b5cf6',team_action:'#ec4899',blog_action:'#06b6d4'};
+            var c = colors[action]||'#6b7280';
+            return '<span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;background:'+c+'22;color:'+c+';">'+action.replace('_',' ')+'</span>';
+        }
+
+        function loadUsageData(){
+            var logs = getUsageLogs();
+            var search = (document.getElementById('usageSearch')||{}).value||'';
+            var actionFilter = (document.getElementById('usageActionFilter')||{}).value||'';
+            var dateFilter = (document.getElementById('usageDateFilter')||{}).value||'today';
+            var now = Date.now();
+            var cutoff = {today:86400000,'7d':604800000,'30d':2592000000,all:Infinity}[dateFilter]||86400000;
+
+            var filtered = logs.filter(function(l){
+                if(now - l.timestamp > cutoff) return false;
+                if(actionFilter && l.action !== actionFilter) return false;
+                if(search){
+                    var s=search.toLowerCase();
+                    if(!(l.email||'').toLowerCase().includes(s) && !(l.action||'').toLowerCase().includes(s) && !(l.details||'').toLowerCase().includes(s)) return false;
+                }
+                return true;
+            }).sort(function(a,b){return b.timestamp-a.timestamp;});
+
+            // Update stats
+            var todayLogs = logs.filter(function(l){return now-l.timestamp<86400000;});
+            var el;
+            el=document.getElementById('usageTodayCount'); if(el) el.textContent=todayLogs.length;
+            var uniqueEmails = {};todayLogs.forEach(function(l){uniqueEmails[l.email]=1;});
+            el=document.getElementById('usageActiveUsers'); if(el) el.textContent=Object.keys(uniqueEmails).length;
+            var analyses = todayLogs.filter(function(l){return l.action==='analysis';});
+            el=document.getElementById('usageAnalysesCount'); if(el) el.textContent=analyses.length;
+            var stripeUsers = {};logs.forEach(function(l){if(l.stripe_customer_id)stripeUsers[l.email]=1;});
+            el=document.getElementById('usageStripeCount'); if(el) el.textContent=Object.keys(stripeUsers).length;
+
+            // Render table
+            var tbody=document.getElementById('usageTable');
+            if(!tbody) return;
+            if(filtered.length===0){
+                tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-tertiary);">No usage data found</td></tr>';
+                return;
+            }
+            tbody.innerHTML=filtered.slice(0,100).map(function(l){
+                return '<tr>'+
+                    '<td style="font-weight:500;">'+l.email+'</td>'+
+                    '<td>'+getActionBadge(l.action)+'</td>'+
+                    '<td style="color:var(--text-secondary);font-size:13px;">'+l.details+'</td>'+
+                    '<td style="font-family:monospace;font-size:12px;color:'+(l.stripe_customer_id?'#22c55e':'var(--text-tertiary)')+';">'+(l.stripe_customer_id||'—')+'</td>'+
+                    '<td>'+(l.plan?'<span style="padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;background:'+(l.plan==='enterprise'?'#f59e0b22;color:#f59e0b':l.plan==='pro'?'#7c5cfc22;color:#7c5cfc':'#6b728022;color:#6b7280')+';">'+l.plan+'</span>':'—')+'</td>'+
+                    '<td style="font-size:12px;color:var(--text-tertiary);">'+(l.device||l.ip||'—')+'</td>'+
+                    '<td style="font-size:12px;color:var(--text-tertiary);white-space:nowrap;">'+formatTs(l.timestamp)+'</td>'+
+                '</tr>';
+            }).join('');
+
+            // Render charts
+            renderUsageChart(logs);
+            renderTopActions(todayLogs);
+        }
+
+        function renderUsageChart(logs){
+            var chart=document.getElementById('usageChart');
+            var labels=document.getElementById('usageChartLabels');
+            if(!chart) return;
+            var days=[];var now=Date.now();
+            var dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+            for(var i=6;i>=0;i--){
+                var dayStart=now-(i*86400000);
+                var d=new Date(dayStart);
+                var count=logs.filter(function(l){return Math.abs(l.timestamp-dayStart)<86400000;}).length;
+                days.push({label:dayNames[d.getDay()],count:count});
+            }
+            var max=Math.max.apply(null,days.map(function(d){return d.count;}))||1;
+            chart.innerHTML=days.map(function(d){
+                var h=Math.max(4,(d.count/max)*180);
+                return '<div style="flex:1;background:linear-gradient(to top,#7c5cfc,#D946A8);border-radius:4px 4px 0 0;height:'+h+'px;min-width:20px;position:relative;" title="'+d.count+' actions">'+
+                    '<span style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--text-secondary);font-weight:600;">'+d.count+'</span></div>';
+            }).join('');
+            if(labels) labels.innerHTML=days.map(function(d){return '<span>'+d.label+'</span>';}).join('');
+        }
+
+        function renderTopActions(logs){
+            var el=document.getElementById('topActionsChart');
+            if(!el) return;
+            var counts={};logs.forEach(function(l){counts[l.action]=(counts[l.action]||0)+1;});
+            var sorted=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];});
+            var total=logs.length||1;
+            el.innerHTML=sorted.slice(0,6).map(function(a){
+                var pct=Math.round(counts[a]/total*100);
+                return '<div style="margin-bottom:12px;">'+
+                    '<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;">'+
+                        '<span style="color:var(--text);text-transform:capitalize;">'+a.replace('_',' ')+'</span>'+
+                        '<span style="color:var(--text-secondary);">'+counts[a]+' ('+pct+'%)</span></div>'+
+                    '<div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;">'+
+                        '<div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#7c5cfc,#D946A8);border-radius:3px;"></div></div></div>';
+            }).join('');
+        }
+
+        function exportUsageCSV(){
+            var logs=getUsageLogs();
+            var csv='Email,Action,Details,Stripe Customer ID,Plan,Device,Timestamp\n';
+            logs.forEach(function(l){
+                csv+='"'+l.email+'","'+l.action+'","'+l.details+'","'+(l.stripe_customer_id||'')+'","'+(l.plan||'')+'","'+(l.device||'')+'","'+formatTs(l.timestamp)+'"\n';
+            });
+            var blob=new Blob([csv],{type:'text/csv'});
+            var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='metricvault-usage-'+new Date().toISOString().split('T')[0]+'.csv';a.click();
+        }
+
+        // Wire up event listeners
+        document.addEventListener('DOMContentLoaded', function(){
+            var searchEl=document.getElementById('usageSearch');
+            var actionEl=document.getElementById('usageActionFilter');
+            var dateEl=document.getElementById('usageDateFilter');
+            if(searchEl) searchEl.addEventListener('input', loadUsageData);
+            if(actionEl) actionEl.addEventListener('change', loadUsageData);
+            if(dateEl) dateEl.addEventListener('change', loadUsageData);
+            var exportBtn=document.getElementById('exportUsageBtn');
+            if(exportBtn) exportBtn.addEventListener('click', exportUsageCSV);
+            var refreshBtn=document.getElementById('refreshUsageBtn');
+            if(refreshBtn) refreshBtn.addEventListener('click', loadUsageData);
+        });
+
+        // Hook into nav to load data when Usage section is shown
+        var origNavHandler = null;
+        document.addEventListener('DOMContentLoaded', function(){
+            document.querySelectorAll('.nav-item').forEach(function(item){
+                item.addEventListener('click', function(){
+                    if(this.getAttribute('data-section')==='usage'){
+                        setTimeout(loadUsageData, 100);
+                    }
+                });
+            });
+        });
+
+        // Global function for external logging
+        // window.mvaiLogUsage — call from any page (e.g. dashboard.html) to log a real usage event
+        // Posts directly to Supabase usage_logs via anon key (RLS allows anon INSERT).
+        window.mvaiLogUsage = async function(email, action, details, plan){
+            try {
+                await supabase.from('usage_logs').insert([{
+                    email: email || null,
+                    action: action || 'unknown',
+                    details: details || '',
+                    plan: plan || null,
+                    device: navigator.userAgent.includes('Mobile') ? 'Mobile' : 'Desktop',
+                    page_url: window.location.href,
+                    referrer: document.referrer || null
+                }]);
+            } catch (err) { /* silent - logging must never break the host page */ }
+        };
+    })();
+    </script>
+
+    <!-- Mobile Responsive CSS -->
+    <link rel="stylesheet" href="/mobile.css">
+    <!-- AI Chat Widget -->
+    <script src="/chat-widget.js" defer></script>
+    <!-- PWA Install Banner -->
+    <script src="/pwa-install.js" defer></script>
+</body>
+</html>
